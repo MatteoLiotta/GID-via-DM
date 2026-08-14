@@ -1,2 +1,21 @@
-# GID-via-DM
-Generative Image Denoising via Diffusion Models
+# Generative Image Denoising via Diffusion Models
+
+</br> 
+
+<table>
+  <tr>
+  <td bgcolor="#f6f8fa">
+    <h3>Project Abstract</h3>
+    The project starts from the classical theory about the generative purposes of diffusion models ( noise injection + reverse process ) to extend it's purpose to the specific case of noise reduction on real world noisy images.    
+    <br><br>
+    Despite the classical conditioning to both <b>clear</b> and <b>noisy</b> image, in this case we can only condition to the noisy image to then reconstruct the clear correspondent cleared image. Different kind of noise considered.
+    <br><br>
+    </td>
+  </tr>
+</table>
+
+</br> 
+
+### Problem Formulation
+
+#### About data used
