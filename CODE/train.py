@@ -17,12 +17,14 @@ from torch.utils.data import DataLoader
 try:
     from .checkpoint import read_checkpoint, save_checkpoint
     from .dataset import ImagePatchDataset
+    from .download_dataset import DEFAULT_DRIVE_URL, ensure_dataset
     from .diffusion import DiffusionProcess
     from .model import build_model, count_parameters
     from .parameters import ModelConfig, NoiseConfig, TrainConfig
 except ImportError:  # Direct execution from CODE/.
     from checkpoint import read_checkpoint, save_checkpoint
     from dataset import ImagePatchDataset
+    from download_dataset import DEFAULT_DRIVE_URL, ensure_dataset
     from diffusion import DiffusionProcess
     from model import build_model, count_parameters
     from parameters import ModelConfig, NoiseConfig, TrainConfig
@@ -41,6 +43,12 @@ def parse_int_tuple(value: str) -> tuple[int, ...]:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-root", action="append", dest="data_roots")
+    parser.add_argument("--dataset-url", default=DEFAULT_DRIVE_URL)
+    parser.add_argument(
+        "--no-auto-download",
+        action="store_true",
+        help="Fail instead of downloading the shared Dataset folder when data is missing",
+    )
     parser.add_argument("--checkpoint-dir", default="checkpoints")
     parser.add_argument("--resume")
     parser.add_argument("--noise", choices=("gaussian", "gamma", "poisson"), default="gaussian")
@@ -89,7 +97,10 @@ def config_from_args(args: argparse.Namespace) -> TrainConfig:
         gradient_checkpointing=args.gradient_checkpointing,
     )
     config = TrainConfig(
-        data_roots=tuple(args.data_roots or ("../dataset/DIV2K_train_HR",)),
+        data_roots=tuple(
+            args.data_roots
+            or (str(Path(__file__).resolve().parent.parent / "Dataset" / "DIV2K_train_HR"),)
+        ),
         checkpoint_dir=args.checkpoint_dir,
         image_size=args.image_size,
         patches_per_image=args.patches_per_image,
@@ -130,7 +141,8 @@ def create_scaler(enabled: bool) -> Any:
 
 
 def main() -> None:
-    config = config_from_args(build_parser().parse_args())
+    args = build_parser().parse_args()
+    config = config_from_args(args)
     random.seed(config.seed)
     np.random.seed(config.seed)
     torch.manual_seed(config.seed)
@@ -139,6 +151,14 @@ def main() -> None:
 
     device = resolve_device(config.device)
     amp_enabled = config.mixed_precision and device.type == "cuda"
+    missing_roots = [root for root in config.data_roots if not Path(root).expanduser().exists()]
+    if missing_roots and not args.no_auto_download:
+        ensure_dataset(Path(__file__).resolve().parent.parent, args.dataset_url)
+        missing_roots = [
+            root for root in config.data_roots if not Path(root).expanduser().exists()
+        ]
+    if missing_roots:
+        raise FileNotFoundError(f"Training data paths do not exist: {missing_roots}")
     dataset = ImagePatchDataset(
         config.data_roots,
         patch_size=config.image_size,

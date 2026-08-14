@@ -8,10 +8,12 @@ paper's representative low-noise settings (N=20).
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+from pathlib import Path
 from typing import Any, Dict, Tuple
 
 
 SUPPORTED_NOISE_TYPES = ("gaussian", "gamma", "poisson")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
 @dataclass
@@ -84,7 +86,7 @@ class NoiseConfig:
 
 @dataclass
 class TrainConfig:
-    data_roots: Tuple[str, ...] = ("../dataset/DIV2K_train_HR",)
+    data_roots: Tuple[str, ...] = (str(PROJECT_ROOT / "Dataset" / "DIV2K_train_HR"),)
     checkpoint_dir: str = "checkpoints"
     image_size: int = 128
     patches_per_image: int = 8

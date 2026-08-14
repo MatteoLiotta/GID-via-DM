@@ -20,6 +20,8 @@ cd "$SCRIPT_DIR"
 source "$PROJECT_ROOT/py_env/bin/activate"
 
 echo "Job ID: $SLURM_JOB_ID"
+python -u download_dataset.py --project-root "$PROJECT_ROOT"
+
 echo "Starting Gaussian generative denoising training"
 RESUME_ARGS=()
 if [[ -f "$SCRIPT_DIR/checkpoints/checkpoint_latest.pt" ]]; then
@@ -28,7 +30,7 @@ if [[ -f "$SCRIPT_DIR/checkpoints/checkpoint_latest.pt" ]]; then
 fi
 
 python -u train.py \
-  --data-root "$PROJECT_ROOT/dataset/DIV2K_train_HR" \
+  --data-root "$PROJECT_ROOT/Dataset/DIV2K_train_HR" \
   --noise gaussian \
   --gaussian-sigma 25 \
   --diffusion-steps 20 \

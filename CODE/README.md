@@ -37,22 +37,40 @@ size 32, AdamW, learning rate `1e-4`, gradient accumulation, and mixed
 precision. The defaults match these settings. `--data-root` accepts a directory,
 one image, or a text manifest; repeat it to combine datasets.
 
+## Dataset download
+
+The dataset is not stored in Git. On the first run, `train.py` downloads the
+public Google Drive folder into `Dataset/`. Later runs detect the local images
+and skip the download. Interrupted downloads remain in a hidden staging folder
+and resume automatically; `Dataset/` is exposed only after a successful
+download.
+
+Download explicitly if desired:
+
+```bash
+python download_dataset.py
+```
+
+The configured Drive parent folder must contain a non-empty folder named
+`Dataset`, including `Dataset/DIV2K_train_HR`. Use `--no-auto-download` with
+`train.py` to disable this behavior, or `--dataset-url` to override the link.
+
 ## Train
 
 Representative paper settings:
 
 ```bash
 # Gaussian: sigma=25, N=20
-python train.py --data-root ../dataset/DIV2K_train_HR \
-  --data-root ../dataset/CBSD500 --noise gaussian \
+python train.py --data-root ../Dataset/DIV2K_train_HR \
+  --data-root ../Dataset/CBSD500 --noise gaussian \
   --gaussian-sigma 25 --diffusion-steps 20
 
 # Gamma: alpha=26, N=20
-python train.py --data-root ../dataset/DIV2K_train_HR \
+python train.py --data-root ../Dataset/DIV2K_train_HR \
   --noise gamma --gamma-alpha 26 --diffusion-steps 20
 
 # Poisson: lambda=0.2, N=20
-python train.py --data-root ../dataset/DIV2K_train_HR \
+python train.py --data-root ../Dataset/DIV2K_train_HR \
   --noise poisson --poisson-lambda 0.2 --diffusion-steps 20
 ```
 
@@ -62,7 +80,7 @@ inference `model_final.pt`, and JSON-lines history. Resume with the same model
 and noise arguments:
 
 ```bash
-python train.py --data-root ../dataset/DIV2K_train_HR \
+python train.py --data-root ../Dataset/DIV2K_train_HR \
   --resume checkpoints/checkpoint_latest.pt --noise gaussian
 ```
 
@@ -79,14 +97,14 @@ are padded and processed in real batches, then cropped back to their originals.
 
 ```bash
 python usage.py --checkpoint checkpoints/model_final.pt \
-  --input ../dataset/test_noisy --output-dir outputs --batch-size 4
+  --input ../Dataset/test_noisy --output-dir outputs --batch-size 4
 ```
 
 Generate several posterior samples and their mean (the paper averages 100):
 
 ```bash
 python usage.py --checkpoint checkpoints/model_final.pt \
-  --input ../dataset/test_noisy --num-samples 100 --save-samples
+  --input ../Dataset/test_noisy --num-samples 100 --save-samples
 ```
 
 For an end-to-end sanity check from clean images, add `--clean-input` and
@@ -97,6 +115,7 @@ means instead of sampling.
 
 ```bash
 python -m unittest discover -s tests -v
+python -m unittest discover -s tests -p 'test_download_dataset.py' -v
 sbatch SBATCH.sh
 ```
 
@@ -107,6 +126,7 @@ inference command reads those values automatically.
 ## Files
 
 - `parameters.py`: central model/noise/training configuration.
+- `download_dataset.py`: one-time, resumable Google Drive dataset bootstrap.
 - `dataset.py`: image discovery, random crops, augmentation, batched padding.
 - `model.py`: time-conditioned U-Net.
 - `diffusion.py`: paper forward processes, L2 loss, and reverse samplers.
