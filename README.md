@@ -19,3 +19,8 @@
 ### Problem Formulation
 
 #### About data used
+
+### References
+
+* Contour Detection and Hierarchical Image Segmentation, P. Arbelaez, M. Maire, C. Fowlkes and J. Malik. , IEEE TPAMI, Vol. 33, No. 5, pp. 898-916, May 2011.
+
