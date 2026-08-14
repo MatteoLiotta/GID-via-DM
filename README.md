@@ -1,4 +1,4 @@
-# Generative Image Denoising via Diffusion Models
+## Generative Image Denoising via Diffusion Models
 
 </br> 
 
