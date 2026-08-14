@@ -24,3 +24,4 @@
 
 * Contour Detection and Hierarchical Image Segmentation, P. Arbelaez, M. Maire, C. Fowlkes and J. Malik. , IEEE TPAMI, Vol. 33, No. 5, pp. 898-916, May 2011.
 
+* NTIRE 2017 Challenge on Single Image Super-Resolution: Dataset and Study, Agustsson, Eirikur and Timofte, Radu, The IEEE Conference on Computer Vision and Pattern Recognition (CVPR) Workshops.
