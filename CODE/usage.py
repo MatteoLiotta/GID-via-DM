@@ -2,25 +2,17 @@
 """Batch denoise one image or a directory using a locally saved checkpoint."""
 
 from __future__ import annotations
-
 import argparse
 from functools import partial
 from pathlib import Path
 from typing import Optional, Sequence
-
 import torch
 from PIL import Image
+
 from torch.utils.data import DataLoader
-
-try:
-    from .checkpoint import load_for_inference
-    from .dataset import InferenceImageDataset, padded_inference_collate
-    from .train import resolve_device
-except ImportError:  # Direct execution from CODE/.
-    from checkpoint import load_for_inference
-    from dataset import InferenceImageDataset, padded_inference_collate
-    from train import resolve_device
-
+from checkpoint import *
+from dataset import *
+from train import *
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)

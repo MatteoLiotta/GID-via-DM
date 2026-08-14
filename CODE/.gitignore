@@ -1,7 +1,0 @@
-__pycache__/
-*.py[cod]
-checkpoints/
-outputs/
-RESULTS/*.out
-RESULTS/*.err
-training_history.jsonl

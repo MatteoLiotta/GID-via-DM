@@ -3,82 +3,27 @@
 
 from __future__ import annotations
 
+## Import libraries
 import argparse
 import json
 import random
 import time
 from pathlib import Path
 from typing import Any
-
 import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-try:
-    from .checkpoint import read_checkpoint, save_checkpoint
-    from .dataset import ImagePatchDataset
-    from .download_dataset import DEFAULT_DRIVE_URL, ensure_dataset
-    from .diffusion import DiffusionProcess
-    from .model import build_model, count_parameters
-    from .parameters import ModelConfig, NoiseConfig, TrainConfig
-except ImportError:  # Direct execution from CODE/.
-    from checkpoint import read_checkpoint, save_checkpoint
-    from dataset import ImagePatchDataset
-    from download_dataset import DEFAULT_DRIVE_URL, ensure_dataset
-    from diffusion import DiffusionProcess
-    from model import build_model, count_parameters
-    from parameters import ModelConfig, NoiseConfig, TrainConfig
+## Import local modules
+from checkpoint import *
+from dataset import *
+from download_dataset import *
+from diffusion import *
+from model import *
+from parameters import *
 
-
-def parse_int_tuple(value: str) -> tuple[int, ...]:
-    try:
-        result = tuple(int(item.strip()) for item in value.split(",") if item.strip())
-    except ValueError as error:
-        raise argparse.ArgumentTypeError("Expected comma-separated integers.") from error
-    if not result:
-        raise argparse.ArgumentTypeError("At least one integer is required.")
-    return result
-
-
-def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-root", action="append", dest="data_roots")
-    parser.add_argument("--dataset-url", default=DEFAULT_DRIVE_URL)
-    parser.add_argument(
-        "--no-auto-download",
-        action="store_true",
-        help="Fail instead of downloading the shared Dataset folder when data is missing",
-    )
-    parser.add_argument("--checkpoint-dir", default="checkpoints")
-    parser.add_argument("--resume")
-    parser.add_argument("--noise", choices=("gaussian", "gamma", "poisson"), default="gaussian")
-    parser.add_argument("--diffusion-steps", type=int, default=20)
-    parser.add_argument("--gaussian-sigma", type=float, default=25.0)
-    parser.add_argument("--gamma-alpha", type=float, default=26.0)
-    parser.add_argument("--poisson-lambda", type=float, default=0.2)
-    parser.add_argument("--image-size", type=int, default=128)
-    parser.add_argument("--patches-per-image", type=int, default=8)
-    parser.add_argument("--batch-size", type=int, default=32)
-    parser.add_argument("--num-workers", type=int, default=4)
-    parser.add_argument("--learning-rate", type=float, default=1e-4)
-    parser.add_argument("--weight-decay", type=float, default=1e-4)
-    parser.add_argument("--max-train-steps", type=int, default=500_000)
-    parser.add_argument("--gradient-accumulation-steps", type=int, default=1)
-    parser.add_argument("--save-every-steps", type=int, default=5_000)
-    parser.add_argument("--log-every-steps", type=int, default=50)
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--device", default="auto")
-    parser.add_argument("--no-mixed-precision", action="store_true")
-    parser.add_argument("--base-channels", type=int, default=64)
-    parser.add_argument("--channel-multipliers", type=parse_int_tuple, default=(1, 2, 4, 8))
-    parser.add_argument("--num-res-blocks", type=int, default=2)
-    parser.add_argument("--attention-levels", type=parse_int_tuple, default=(3,))
-    parser.add_argument("--attention-heads", type=int, default=4)
-    parser.add_argument("--dropout", type=float, default=0.0)
-    parser.add_argument("--gradient-checkpointing", action="store_true")
-    return parser
-
-
+### We define a function to create a TrainConfig object from the parsed command 
+#   line arguments. This function is useful for testing and for separating the configuration logic from the main training loop.
 def config_from_args(args: argparse.Namespace) -> TrainConfig:
     noise = NoiseConfig(
         noise_type=args.noise,
@@ -141,8 +86,8 @@ def create_scaler(enabled: bool) -> Any:
 
 
 def main() -> None:
-    args = build_parser().parse_args()
-    config = config_from_args(args)
+    
+    config = TrainConfig()
     random.seed(config.seed)
     np.random.seed(config.seed)
     torch.manual_seed(config.seed)
