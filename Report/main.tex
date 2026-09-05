@@ -1,0 +1,214 @@
+\documentclass[10pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} % Simula Times New Roman
+\usepackage{geometry}
+\usepackage{mathpazo}
+\usepackage{multicol} % Per il layout a colonne
+\usepackage{titlesec} % Per personalizzare i titoli
+\usepackage{fancyhdr} % Per intestazioni e piè di pagina
+\usepackage{microtype} % Migliora la giustificazione del testo
+\usepackage{tcolorbox}
+\usepackage{xcolor}
+\usepackage{booktabs} 
+\usepackage{minted}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\usepackage{svg}
+\usepackage{listings}
+\usepackage{amssymb}
+\usepackage{xcolor} % This must come first
+\usepackage{minted}
+\usepackage{hhline}
+\usepackage{algorithm}
+\usepackage{tabularx,array}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\usepackage{algpseudocode}
+\usemintedstyle{tango}
+\usepackage{fancyvrb}
+\usepackage{draftwatermark}
+\usepackage{enumitem}
+\usepackage[colorlinks=true, linkcolor=olive]{hyperref}
+\bibliographystyle{unsrt}
+\usepackage[numbers, square]{natbib}
+\definecolor{mypink}{HTML}{CF6799}
+\usepackage{xspace}
+\definecolor{midgrey}{gray}{0.92}
+\definecolor{mypurple}{HTML}{645394}
+\newcommand{\oldOlmo}{OLMo\xspace}
+\newcommand{\newOlmo}{Olmo\xspace}
+\newcommand{\olmothree}{\textsc{\newOlmo~3}\xspace}
+\definecolor{amber}{rgb}{1.0, 0.49, 0.0}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=olive,      % Colora il testo invece di mettere i riquadri
+    citecolor=olive,       % Colore delle citazioni bibliografiche [1]
+    linkcolor=olive,       % Colore dei link interni (es. Indice, rinvii a Figure)
+    urlcolor=blue         % Colore dei link web (URL)
+}
+
+% Impostazioni margini simili all'originale
+\geometry{top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm}
+
+% Stile della pagina (Intestazione e numero pagina)
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\lhead{\textit{\textcolor{gray}{Probabilistic Machine Learning}}}
+\rhead{\textit{\textcolor{gray}{M. Liotta - D. Martinelli}}}
+\cfoot{\thepage}
+
+% Definizione comandi per formattazione autori
+\newcommand{\affil}[1]{\textit{\centering \small #1 \\}}
+
+\usepackage{amsmath}
+\DeclareMathOperator*{\argmin}{argmin}
+\DeclareMathOperator*{\argmax}{argmax}
+
+
+\newtcolorbox{graybox}{
+    colback=gray!10,      % Colore sfondo
+    colframe=gray!10,     % Colore bordo
+    arc=0mm,              % Angoli
+    boxrule=0pt,          % Spessore
+    left=15pt, right=15pt, top=10pt, bottom=10pt, % Margini
+    fontupper=\footnotesize
+}
+
+
+\newtcolorbox{codebox}{
+    colback=mypurple!15,      % Colore sfondo
+    colframe=mypurple!15,     % Colore bordo
+    arc=0mm,              % Angoli
+    boxrule=0pt,          % Spessore
+    left=15pt, right=15pt, top=10pt, bottom=10pt, % Margini
+    fontupper=\footnotesize
+}
+
+
+\newtcolorbox{redbox}{
+    colback=mypink!15,      % Colore sfondo
+    colframe=mypink!15,     % Colore bordo
+    arc=0mm,              % Angoli
+    boxrule=0pt,          % Spessore
+    left=15pt, right=15pt, top=10pt, bottom=10pt, % Margini
+    fontupper=\footnotesize
+}
+
+\newtcolorbox{whitebox}{
+    colback=white!15,      % Colore sfondo
+    colframe=white!15,     % Colore bordo
+    arc=0mm,              % Angoli
+    boxrule=0pt,          % Spessore
+    left=15pt, right=15pt, top=10pt, bottom=10pt, % Margini
+    fontupper=\footnotesize
+}
+
+\titleformat{\section}
+  {\normalfont\bfseries\scshape}
+  {\thesection.}
+  {0.5em}
+  {}               % Trasforma il titolo in MAIUSCOLO automaticamente
+
+% --- Subsection (Es. 1.1 Titolo) ---
+\titleformat{\subsection}
+  {\normalfont\bfseries}
+  {\thesubsection.}
+  {0.5em}
+  {}                      % Nessuna trasformazione (lascia maiuscole/minuscole come scritte)
+
+% --- Subsubsection (Es. 1.1.1 Titolo) ---
+\titleformat{\subsubsection}
+  {\normalfont\bfseries}
+  {\thesubsubsection.}
+  {0.5em}
+  {}                           % Nessuna trasformazione
+
+
+
+\begin{document}
+
+%% DRAFT %%%%
+\SetWatermarkText{}%\textbf{\textit{Draft Draft Draft Draft Draft Draft Draft Draft Draft Draft Draft Draft Draft Draft Draft Draft Draft Draft Draft Draft}}}
+\SetWatermarkScale{0.2}
+\SetWatermarkColor[gray]{0.95}
+\SetWatermarkAngle{90}
+\SetWatermarkHorCenter{1.1cm}
+\SetWatermarkVerCenter{1.1cm}
+%%%%%%%%%%%%%
+
+\small 
+% --- INTESTAZIONE ---
+\begin{center}
+    \vspace*{0.05cm}
+    {\Large \textbf{Generative Image Denoising with Diffusion Models}\\[0.2cm]}
+    \vspace{0.6cm}
+    
+    {\large \textsc{M. Liotta, \quad D. Martinelli}}
+    \vspace{0.2cm}
+    
+    \affil{Università degli Studi di Trieste, Trieste, Italy}
+    \affil{Department of Mathematics, Informatics and Geosciences}
+    
+    %\vspace{0.3cm}
+    \small \textit{\footnotesize Probabilistic Machine Learning - Final Project}
+    \vspace{0.3cm}
+\end{center}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ABSTRACT
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{tcolorbox}[
+    colback=gray!10,      % Colore sfondo (10% di grigio)
+    colframe=gray!10,     % Colore bordo (uguale allo sfondo per non vederlo)
+    arc=0mm,              % Rende gli angoli quadrati (mettilo >0mm se li vuoi tondi)
+    boxrule=0pt,          % Spessore bordo
+    left=15pt, right=15pt, top=10pt, bottom=10pt % Margini interni (padding)
+]
+
+
+\noindent
+\small
+\textbf{\textsc{abstract}}\\
+
+\noindent
+Abstract outline
+\end{tcolorbox}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\vspace{0.1cm}
+\noindent
+%\vspace{0.5cm}
+%\begin{multicols}{2}
+
+\tableofcontents
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% DOC BEGINNING
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Overview and Introduction}
+
+%Text here. Citing one \cite{agustsson2017ntire}, and citing 2 \cite{arbelaez2011contour}
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newpage
+%\end{multicols}
+\bibliography{references}
+\end{document}

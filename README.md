@@ -14,10 +14,6 @@
   </tr>
 </table>
 
-</br> 
-
-**Project report here (editor)**: [https://it.overleaf.com/9158659657vkyntnqqtqts#d2e795](https://it.overleaf.com/9158659657vkyntnqqtqts#d2e795)
-
 </br>
 
 ### Project Outline 
