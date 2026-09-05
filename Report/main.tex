@@ -11,6 +11,7 @@
 \usepackage{tcolorbox}
 \usepackage{xcolor}
 \usepackage{tikz}
+\usepackage{subcaption}
 \usetikzlibrary{positioning}
 \usepackage{booktabs} 
 \usepackage{minted}
@@ -52,7 +53,7 @@
 
 % Impostazioni margini simili all'originale
 \geometry{top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm}
-
+\hypersetup{colorlinks=olive}
 % Stile della pagina (Intestazione e numero pagina)
 \pagestyle{fancy}
 \fancyhf{}
@@ -182,7 +183,10 @@
 \textbf{\textsc{abstract}}\\
 
 \noindent
-Abstract outline
+The project starts from the classical theory about the generative purposes of diffusion models ( noise injection + reverse process ) to extend it's purpose to the specific case of noise reduction on real world noisy images.\\
+
+\noindent
+Despite the classical conditioning to both \textbf{clear} and \textbf{noisy} image, in this case we can only condition to the noisy image to then reconstruct the clear correspondent cleared image. Different kind of noise considered.
 \end{tcolorbox}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -227,9 +231,9 @@ In original diffusion models, the diffusion process (forward) performs a transfo
 ]
 
 \node (x0) [fill=gray!20] {$x_0$};
-\node (x1) [right of=x0] {$$};
-\node (xt) [right of=x1] {$$};
-\node (xt) [right of=x1] {$$};
+\node (x1) [right of=x0] {$\ $};
+\node (xt) [right of=x1] {$\ $};
+\node (xt) [right of=x1] {$\ $};
 \node (xN) [right of=xt, fill=gray!20] {$x_T$};
 
 \draw[->] (x0) -- node[above, draw=none] {$p(x_1\mid x_0)$} (x1);
@@ -238,13 +242,128 @@ In original diffusion models, the diffusion process (forward) performs a transfo
 
 \end{tikzpicture}
 %\caption{Forward diffusion process from the clean image $x_0$ to the noisy observation $x_N=y$.}
-%\end{figure}
 \end{center}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\noindent
+Due to the impossibility of computing the posterior distribution $p(x_{t-1}\mid x_t)$, the reverse process is approximated by \textbf{variational approximation}, therefore a neural network;
+the training objective is to minimize the difference between the \textbf{predicted noise} and the \textbf{actual noise} added during the forward process.
+It is approximated by a probabilistic model $p_\theta(x_{t-1}\mid x_t)$.\\
 
-\section{Diffusion Models for Image Denoising}
+\noindent
+In practice, though, it's impractical to learn exactly that process, and it's instead used a denoising model which $\epsilon_\theta(x_t, t)$, which is trained to predict the noise $\epsilon$ added to $x_0$ to obtain $x_t$.
 
+\subsection{Diffusion Models for Image Denoising}
+In this particular setting, however, we're not starting from a clear image trying to reach a noisy alternative, to then reconstruct. We already start with a set of images, which even if they are affected by noise, are still preserving a lot of useful information. % which is worth leveraging and take care of.\\
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{multicols}
+\begin{figure}[t]
+    \centering
+    \begin{subfigure}{0.23\linewidth}
+        \includegraphics[width=\linewidth]{../Dataset/DIV2K_train_HR/0004.png}
+        \caption{\footnotesize \texttt{DIV2K-0004} (Train)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.23\linewidth}
+        \includegraphics[width=\linewidth]{../Dataset/DIV2K_train_HR/0341.png}
+        \caption{\footnotesize \texttt{DIV2K-0341} (Train)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.23\linewidth}
+        \includegraphics[width=\linewidth]{../Testing/Kodak/kodim06.png}
+        \caption{\footnotesize \texttt{Kodim06} (Test)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.23\linewidth}
+        \includegraphics[width=\linewidth]{../Testing/Kodak/kodim07.png}
+        \caption{\footnotesize \texttt{Kodim07} (Test)}
+    \end{subfigure}
+    \hfill
+    \caption{\textbf{Train and Testing images samples}. The figures represent examples taken from the DIV2K (1,2) and Kodak dataset (3,4), which are used respectively as component for trainset and testset.}
+\end{figure}
+\begin{multicols}{2}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\noindent
+Starting image behaves as residual information out of an unseen target. Given an noisy image we'd like to improve, i.e. $y$, the idea is to deal with an underlying forward process ending in $y$ itself.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\begin{figure}[h]
+\begin{center}
+\vspace{-1cm}
+\begin{tikzpicture}[
+    node distance=2.2cm,
+    every node/.style={draw, circle, minimum size=0.7cm},
+    every edge/.style={draw, ->}
+]
+
+\node (x0) [fill=gray!20] {$x_0$};
+\node (x1) [right of=x0] {$\ $};
+\node (xt) [right of=x1] {$\ $};
+\node (xt) [right of=x1] {$\ $};
+\node (xN) [right of=xt, fill=yellow!20] {$y$};
+
+\draw[->] (x0) -- node[above, draw=none] {$p(x_1\mid x_0)$} (x1);
+\draw[dotted, ->] (x1) -- (xt);
+\draw[->] (xt) -- node[above, yshift=-4pt, draw=none] {$p(x_T\mid x_{T-1})$} (xN);
+
+\end{tikzpicture}
+%\caption{Forward diffusion process from the clean image $x_0$ to the noisy observation $x_N=y$.}
+\end{center}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The denoising procedure starts then from this step $y$, without requiring additional steps to reach a full noise instance.
+Using the proposed denoising process, we no longer start the reverse process from a sample of pure Gaussian noise. Instead, we start directly from the observed noisy image \(y\), with the aim of sampling from the conditional distribution \(q(x\mid y)\) and recovering a plausible clean image x
+Where:
+\begin{itemize}
+    \item \textsc{Standard}: $x_T\sim N(0,I)$ $\rightarrow$ $x_0\sim q(x)$
+    \item \textsc{Proposed}: $x_T = y\sim \mathcal{D}$ $\rightarrow$ $x_0\sim q(x\mid y)$
+\end{itemize}
+
+\noindent
+Therefore, we end with a proposed architecture specifically oriented to the task of image denoising, borrowing the structure of classical diffusion models.
+
+
+
+
+\subsection{Noise types and assumptions}
+As previously introduced, while dealing with an image $y$, we do assume that this is the result of the \textbf{noise applicaion} to an unknown, unobserved real image. A diffusion model, however, assumes a particular noise model, which is unknown in our case. Typically, we deal with with the usage of Guassian terms addition in a non-time homogeneous MC.\\
+
+\noindent
+The proposed framework assumes a known or selected noise model describing the corruption of the clean image, therefore we can assume a family of noise models, i.e. both Gaussia, Poisson and Gamma distributions. 
+This comes as a way to show the approach generalizability out of different underlying assumptions. The diffusion process can be adapted to each case.
+
+\subsection{Dataset and Experimental Setup}
+Following the paper proposed dataset, we introduce the image collection of \texttt{DIV2K} \cite{agustsson2017ntire} and \texttt{CBSD500} \cite{arbelaez2011contour}. Respectively, the first is a collection of high resolution images. These are used as training set, but even if the theoretical approach isn't closed to woriking with RGB images, instances are reduced to grayscale counterparts.\\
+
+\noindent
+For evaluation procedures, instead, the resulting model is applied over a collection of images called \texttt{Kodak} \cite{kodak} -the classic Kodak image set; used for testing. These are naturally corrupted images, since gotten via a 35mm film cameras. Images are 24, classical length of exposures of a film roll.
+Just for evaluation purposes, we also use personal, additional images, to consider the true application of the methodology even for personal use.
+
+\section{Proposed Methodology}
+
+In this section we do introduce the proposed \cite{xie2023diffusion} architecture of Diffusion Model for Generative Image Denoising. 
+As previouly introduced, the idea is to introduce a basic framework, of both \textbf{forward pass} and \textbf{reverse process} whose nature fits the problem of image denoising.
+
+\subsection{Introducing Noise: Forward Process}
+
+Let us cover the formal introduction of the previous concept in a more mathematical way. Given $T+1$ steps, $t=0,1,...T$ and given a source image $x_0$, we denote the $x_t$ a random variable whose realization is determined by the noise model represented by the parameters $\theta_t$.  
+$$\{x_0,\ x_1,\ ...,\ x_T\}$$
+Therefore, each variable $x_t$ corresponds to a different noise level, determined by the time-dependent parameters $\theta_t$.\\
+
+\noindent
+Considering our instance $y$ being as the last realization of the chaing, means defining $x_T=y$ and therefore
+$$x_t|X_0=x_0 = Nm(x_0\mid z, \theta_t)=q(x_t|x_0),\quad t=1,\ ...,\ T$$
+I.e. the realization at step $t$ is obtained from the clean realization $x_0$ (initial image, unobserved) by applying the noise model with noise source $z$ and noise parameters $\theta_t$. This allows for the following statement:
+$$x_T=y$$
+Where the \textbf{realization of the last step} $y$ is the \textbf{observed noisy image}.
+Therefore, the distribution $q(x_t)$ can be estimated by the following:
+$$q(x_t)=\int q(x_t|x_0) q(x_0) dx_0$$The problem is in fact that we do not have access to the distribution which \textbf{relates two intermediate random variables}, nor the joint distribution:
+$$\text{Unknown:}\quad q(x_t|x_i)\ , q(x_1,...,x_T|x_0)$$
+
+\subsection{Reconstruction: Reverse Process}
 
 \end{multicols}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
