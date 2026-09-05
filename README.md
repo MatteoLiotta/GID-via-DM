@@ -27,6 +27,8 @@
 - [ ] Recovering the Image Denoiser
 - [ ] Performances over the test-set with different noises
 
+</br> 
+</br> 
 
 ### References
 
