@@ -188,27 +188,35 @@ Abstract outline
 \vspace{0.1cm}
 \noindent
 %\vspace{0.5cm}
-%\begin{multicols}{2}
+
 
 \tableofcontents
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % DOC BEGINNING
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Overview and Introduction}
+\begin{multicols}{2}
+\section{Project introduction and overview}
 
-%Text here. Citing one \cite{agustsson2017ntire}, and citing 2 \cite{arbelaez2011contour}
+Image denoising is a fundamental task in image processing and computer vision. An image denoiser can be seen informally as a function of an image, which aims at removing or leveraging out the noise which is present in the imprecise representation of reality that the image is.
+Therefore, the idea, is to understand via similar images, similar noise introduction (diffusion process) and image reconstruction (reverse process) how to denoise an image. \\
 
+\noindent
+Given a real image $x$, we assume working with only $x_0$, defined as a noisy image out of original $x$.
+As referenced in \cite{ho2020denoising}, \textbf{noise model} can be defined as 
+$$x_0 \gets Nm(x; z, \theta)$$
+Where $z$ is intended as the \textit{source} of noise, parameterized by $\theta$.\\
 
+\noindent
+Xie et al. adapt the diffusion-model framework to generative image denoising by \textbf{redefining the forward diffusion process} according to the \textbf{assumed image noise model}.
 
-
-
+\end{multicols}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \newpage
-%\end{multicols}
 \bibliography{references}
 \end{document}
