@@ -16,7 +16,16 @@
 
 </br> 
 
-### Problem Formulation
+### Project Outline 
+
+- [ ] Project introduction
+- [ ] Dataset, available images and test-set construction
+  - [ ] Dataset and avaiable images as a reference, to train the DDM
+  - [ ] Introduce (parametric) non-gaussian noise for testing performances OOD
+- [ ] Model construction
+- [ ] Model training
+- [ ] Recovering the Image Denoiser
+- [ ] Performances over the test-set with different noises
 
 #### About data used
 
