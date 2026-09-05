@@ -10,6 +10,8 @@
 \usepackage{microtype} % Migliora la giustificazione del testo
 \usepackage{tcolorbox}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
 \usepackage{booktabs} 
 \usepackage{minted}
 \usepackage[table]{xcolor}
@@ -204,13 +206,45 @@ Image denoising is a fundamental task in image processing and computer vision. A
 Therefore, the idea, is to understand via similar images, similar noise introduction (diffusion process) and image reconstruction (reverse process) how to denoise an image. \\
 
 \noindent
-Given a real image $x$, we assume working with only $x_0$, defined as a noisy image out of original $x$.
+Given a real image $x$, we assume working with only $y$, defined as a noisy image out of original $x$.
 As referenced in \cite{ho2020denoising}, \textbf{noise model} can be defined as 
-$$x_0 \gets Nm(x; z, \theta)$$
+$$y \gets Nm(x; z, \theta)$$
 Where $z$ is intended as the \textit{source} of noise, parameterized by $\theta$.\\
 
 \noindent
 Xie et al. adapt the diffusion-model framework to generative image denoising by \textbf{redefining the forward diffusion process} according to the \textbf{assumed image noise model}.
+Borrowing the diffusion model framework, oriented to the image generative task, the idea is to modify the original procedure to adapt the forward diffusion process to the image denoising task: we don't need anymore to obtain complete noise, but instead to reconstruct the result of the noise model previously cited.
+\subsection{Standard Diffusion Models}
+In original diffusion models, the diffusion process (forward) performs a transformation of a clean image $x_0$ into a total noise image, by introducing a Markovian process, which is defined by a sequence of latent variables $x_1, x_2, ..., x_T$ and a fixed variance schedule $\beta_1, \beta_2, ..., \beta_T$. After $T$ steps, the image is completely transformed into noise: $x_T\sim N(0, I)$.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\begin{figure}[h]
+\begin{center}
+\vspace{-1cm}
+\begin{tikzpicture}[
+    node distance=2.2cm,
+    every node/.style={draw, circle, minimum size=0.7cm},
+    every edge/.style={draw, ->}
+]
+
+\node (x0) [fill=gray!20] {$x_0$};
+\node (x1) [right of=x0] {$$};
+\node (xt) [right of=x1] {$$};
+\node (xt) [right of=x1] {$$};
+\node (xN) [right of=xt, fill=gray!20] {$x_T$};
+
+\draw[->] (x0) -- node[above, draw=none] {$p(x_1\mid x_0)$} (x1);
+\draw[dotted, ->] (x1) -- (xt);
+\draw[->] (xt) -- node[above, yshift=-4pt, draw=none] {$p(x_T\mid x_{T-1})$} (xN);
+
+\end{tikzpicture}
+%\caption{Forward diffusion process from the clean image $x_0$ to the noisy observation $x_N=y$.}
+%\end{figure}
+\end{center}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\section{Diffusion Models for Image Denoising}
+
 
 \end{multicols}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
