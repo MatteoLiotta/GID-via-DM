@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.18.0 (TeX Live 2024)  (format=lualatex 2025.3.4)  5 SEP 2026 17:59
+This is LuaHBTeX, Version 1.18.0 (TeX Live 2024)  (format=lualatex 2025.3.4)  6 SEP 2026 15:18
  restricted system commands enabled.
 **/Users/matteoliotta/Desktop/GID-via-DM/Report/main
 (/Users/matteoliotta/Desktop/GID-via-DM/Report/main.tex
@@ -1222,7 +1222,27 @@ Underfull \hbox (badness 10000) in paragraph at lines 353--355
 
  []
 
+
+Underfull \hbox (badness 10000) in paragraph at lines 378--381
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 382--383
+
+ []
+
 [2<../Dataset/DIV2K_train_HR/0004.png><../Dataset/DIV2K_train_HR/0341.png><../Testing/Kodak/kodim06.png><../Testing/Kodak/kodim07.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 433--434
+[]\T1/ppl/m/n/9 With this sam-pled, we can sam-ple $\OML/zplm/m/it/9 x[] \OMS/zplm/m/n/9 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 436--438
+
+ []
+
+[3]
 No file main.bbl.
 
 Package natbib Warning: There were undefined citations.
@@ -1240,23 +1260,23 @@ Package rerunfilecheck Warning: File `main.out' has changed.
 
 Package rerunfilecheck Info: Checksums for `main.out':
 (rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  B60537AF00E694BC7748F71EDF6A3A6E;1671.
+(rerunfilecheck)             After:  0C465C3A7CCC1315A157F79C87A9ABB1;1734.
 )
 
 Here is how much of LuaTeX's memory you used:
- 34659 strings out of 476447
+ 34682 strings out of 476447
  156557,1977958 words of node,token memory allocated
- 656 words of node memory still in use:
-   8 hlist, 2 vlist, 2 rule, 1 local_par, 4 glue, 5 kern, 1 penalty, 3 glyph, 17 attribute, 65 glue_spec, 17 attribute_list, 2 write nodes
-   avail lists: 1:2,2:1695,3:1386,4:204,5:569,6:107,7:14060,8:33,9:1028,10:27,11:1086
- 55767 multiletter control sequences out of 65536+600000
+ 678 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 1 local_par, 4 glue, 4 kern, 1 penalty, 1 margin_kern, 4 glyph, 21 attribute, 65 glue_spec, 21 attribute_list, 2 write nodes
+   avail lists: 1:2,2:1687,3:1386,4:203,5:571,6:107,7:13781,8:47,9:1028,10:27,11:1056
+ 55785 multiletter control sequences out of 65536+600000
  115 fonts using 7607007 bytes
- 101i,11n,101p,1042b,850s stack positions out of 10000i,1000n,20000p,200000b,200000s
-{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/mathpazo/fplmri.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmtt8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmtt9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on main.pdf (2 pages, 9109900 bytes).
+ 101i,11n,101p,1042b,872s stack positions out of 10000i,1000n,20000p,200000b,200000s
+{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/mathpazo/fplmr.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/mathpazo/fplmri.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmtt8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmtt9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
+Output written on main.pdf (3 pages, 9121136 bytes).
 
-PDF statistics: 71 PDF objects out of 1000 (max. 8388607)
- 53 compressed objects within 1 object stream
- 12 named destinations out of 1000 (max. 131072)
+PDF statistics: 83 PDF objects out of 1000 (max. 8388607)
+ 63 compressed objects within 1 object stream
+ 17 named destinations out of 1000 (max. 131072)
  16 words of extra memory for PDF output out of 10000 (max. 100000000)
 

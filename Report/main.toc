@@ -3,6 +3,6 @@
 \contentsline {subsection}{\numberline {1.2}Diffusion Models for Image Denoising}{1}{subsection.1.2}%
 \contentsline {subsection}{\numberline {1.3}Noise types and assumptions}{2}{subsection.1.3}%
 \contentsline {subsection}{\numberline {1.4}Dataset and Experimental Setup}{2}{subsection.1.4}%
-\contentsline {section}{\numberline {2}Proposed Methodology}{2}{section.2}%
+\contentsline {section}{\numberline {2}Proposed Theoretical Methodology}{2}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Introducing Noise: Forward Process}{2}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Reconstruction: Reverse Process}{2}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.2}Reconstruction: Reverse Process}{3}{subsection.2.2}%

@@ -342,7 +342,7 @@ Following the paper proposed dataset, we introduce the image collection of \text
 For evaluation procedures, instead, the resulting model is applied over a collection of images called \texttt{Kodak} \cite{kodak} -the classic Kodak image set; used for testing. These are naturally corrupted images, since gotten via a 35mm film cameras. Images are 24, classical length of exposures of a film roll.
 Just for evaluation purposes, we also use personal, additional images, to consider the true application of the methodology even for personal use.
 
-\section{Proposed Methodology}
+\section{Proposed Theoretical Methodology}
 
 In this section we do introduce the proposed \cite{xie2023diffusion} architecture of Diffusion Model for Generative Image Denoising. 
 As previouly introduced, the idea is to introduce a basic framework, of both \textbf{forward pass} and \textbf{reverse process} whose nature fits the problem of image denoising.
@@ -363,7 +363,82 @@ Therefore, the distribution $q(x_t)$ can be estimated by the following:
 $$q(x_t)=\int q(x_t|x_0) q(x_0) dx_0$$The problem is in fact that we do not have access to the distribution which \textbf{relates two intermediate random variables}, nor the joint distribution:
 $$\text{Unknown:}\quad q(x_t|x_i)\ , q(x_1,...,x_T|x_0)$$
 
+\noindent
+The fact is that even if we do \textbf{have} access to the distribution $q(x_t|x_0)$, we \textbf{do not have} access to the distribution $q(x_{t+1}|x_t)$, i.e. how different states do relate the one with the other.
+
+\begin{tcolorbox}[
+    colback=gray!10,      % Colore sfondo (10% di grigio)
+    colframe=gray!10,     % Colore bordo (uguale allo sfondo per non vederlo)
+    arc=0mm,              % Rende gli angoli quadrati (mettilo >0mm se li vuoi tondi)
+    boxrule=0pt,          % Spessore bordo
+    left=15pt, right=15pt, top=10pt, bottom=10pt % Margini interni (padding)
+]
+
+
+\noindent
+\small
+\textbf{\textsc{Note}}\\
+
+This forward process is required to justify the noisy image out ot cycle, as the result of a noise model. As a consequence, while introducing the actual architecture, we'll consider the forward process of this nature, where introduced noise will be limited, avoided the convergence to a complete white noise image element.\\
+
+\noindent 
+Also recall that we don't have anything more than clean images, therefore we need this in the model to be able to corrupt instances. It's the test set, then, which uses some images (35mm film) which has intrinsecal noise due to the camera. Notice we don't have the original clean image: we'll use the \textbf{reverse} process that we're about to introduce.
+\end{tcolorbox}
+
+
 \subsection{Reconstruction: Reverse Process}
+
+As previously introduced, the forward process describes in a exact way the noise introduction to clean instances, having $$q(x_t|x_0)$$ as the distribution of the random variable $x_t$ given the clean image $x_0$.
+However, the whole aim of the task, is being able to reconstruct the \textbf{original image out of the noisy observation}, i.e. $$q(x_0|x_T)$$
+The paper proposes a parametrized (model) approximation over this distribution, called
+$$p\theta(x_0|x_T)\approx q(x_0|x_T)$$
+Which is learned as long as $\theta$ is. Therefore, we the \textbf{reverse process} at time $t$ represents the reconstruction of the image at time $t$ given the following ones, obtained via corruption.
+$$p_\theta(x_t|x_{t+1}, ..., x_T)$$
+Which, graphically, can be represented as follows:
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\begin{figure}[h]
+\begin{center}
+%\vspace{-1cm}
+\begin{tikzpicture}[
+    node distance=2cm,
+    every node/.style={draw, circle, minimum size=1cm},
+    every edge/.style={draw, ->}
+]
+
+\node (x0) [] {$x_0$};
+\node (x1) [fill=olive!20, right of=x0] {$x_t$};
+\node (xt) [fill=gray!20, right of=x1] {$x_{t+1}$};
+\node (xt1) [fill=gray!20, right of=xt] {$x_{t+1}$};
+\node (xN) [fill=yellow!20, right of=xt] {$x_T$};
+
+\draw[dotted,<-] (x0) -- node[above, draw=none] {} (x1);
+\draw[<-] (x1) -- (xt);
+\draw[dotted, <-] (xt) -- node[above, yshift=-4pt, draw=none] {} (xN);
+
+\end{tikzpicture}
+%\caption{Forward diffusion process from the clean image $x_0$ to the noisy observation $x_N=y$.}
+\end{center}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+There is another \textbf{assumption of conditional independence}, where at any $t$, the information carried by the indermediate states $x_{t+2}, ..., x_T-1$ is \textbf{redundant} with respect to the information carried by immediate following state $x_{t+1}$ and the last state $x_T$. Therefore:
+$$p_\theta(x_t|x_{t+1}, ..., x_T) = p_\theta(x_t|x_{t+1},\ x_T)$$
+
+\noindent
+With this at hand, we can find a formulation for the target $p_\theta(x_0|x_T)$, by enforcing the \textbf{conditional independence assumption} and the \textbf{factorization of the joint distribution}:
+$$p_\theta(x_0|x_T) = \int_{X_1, ..., X_{T-1}} \prod_{t=0}^{T-1} p_\theta(x_t|x_{t+1}, x_T) dx_1 ... dx_{T-1}$$
+Recalling the \textbf{ancestral sampling} procedure, we can sample from the distribution $p_\theta(x_0|x_T)$ by iteratively sampling from the conditional distributions $p_\theta(x_t|x_{t+1}, x_T)$, starting from $x_T$ and moving backward to $x_0$.
+
+\begin{enumerate}
+    \item By starting from $x_T=y$ known, having $p_\theta$ assumed known.
+    \item We can sample then $x_{T-1}\sim p_\theta(x_{T-1}|x_T)$
+    \item With this sampled, we can sample $x_{T-2}\sim p_\theta(x_{T-2}|x_{T-1}, x_T)$
+    \item And so on, until we reach $x_0\sim p_\theta(x_0|x_1, x_T)$
+\end{enumerate}
+Finally, by having $x_0$, that can be considered as a sample from the distribution $p_\theta(x_0|x_T)$, we can consider it as a denoised version of the original image $x_0$.
+The more appropriate the model $p_\theta$ is, the \textit{closer to the original} the denoised image will be.\\
+
+
+
+
 
 \end{multicols}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
