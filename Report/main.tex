@@ -459,9 +459,23 @@ $$ \le \underbrace{\mathbb{E}_{q_{0:N}}\left[-\log \frac{\prod_{t=0}^{T-1} p_\th
 \section{Dealing with Gaussian Noise}
 \noindent
 Having seen the theoretical background, let's consider in the following section the actual model architecture, for performing the task of image denoising, considering \textbf{gaussian noise}.
-Depending in fact on the family of noise, we can define a proper \textbf{distribution} for noise model generally previoulsy referred to as $Nm(x_0; z, \theta_t)$.
+Depending in fact on the family of noise, we can define a proper \textbf{distribution} for noise model generally previoulsy referred to as $Nm(x_0; z, \theta_t)$.\\
+
+\noindent 
+The usage of a specific noise model also allows and requires the definition not only of the theoretical diffusion processes, but also the introduction of kind-dependent loss functions.
 
 \subsection{Guassian case: theoretical Background}
+The \textbf{gaussian noise model} can be now introduced:
+$$y=Nm(x_0; z, \theta) = x_0 + \sigma_t z,\quad z\sim N(0, I)$$
+This is actually coherent with the reparameterization trick, having $\theta = \{\sigma_t\}_t$, s.t. $0=\sigma_0<\sigma_1<\cdots<\sigma_T=\sigma$,
+with each sigma being increasing over time. \\
+
+\noindent
+Despite the known relation between original image and end-noisy image, we don't still have defined anything about the intermediate states. Therefore:
+$$x_{t+1}=x_t + \underbrace{\sqrt{\sigma_{t+1}^2 - \sigma^2_t}}_{\text{\footnotesize \textit{noise impact}}}\ \underbrace{z_{t+1}}_{\text{\footnotesize \textit{noise}}}$$. 
+As in classical diffusion models, we end up being able to unfold the writing, since $x_t$ rule is known. If so:
+$$x_{t+1}=\textcolor{olive}{x_t} + \sqrt{\sigma_{t+1}^2 - \sigma^2_t}\ z_{t+1}$$
+$$x_{t+1}=\textcolor{olive}{\left(\textcolor{olive}{x_{t-1}} + \sqrt{\sigma_{t}^2 - \sigma^2_t}\ z_{t+1}\right)} + \sqrt{\sigma_{t+1}^2 - \sigma^2_{t-1}}\ z_{t+1}$$
 
 \subsection{Code Implementation}
 

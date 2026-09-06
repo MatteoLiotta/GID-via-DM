@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.18.0 (TeX Live 2024)  (format=lualatex 2025.3.4)  6 SEP 2026 15:41
+This is LuaHBTeX, Version 1.18.0 (TeX Live 2024)  (format=lualatex 2025.3.4)  6 SEP 2026 16:53
  restricted system commands enabled.
 **/Users/matteoliotta/Desktop/GID-via-DM/Report/main
 (/Users/matteoliotta/Desktop/GID-via-DM/Report/main.tex
@@ -1255,7 +1255,17 @@ Underfull \hbox (badness 10000) in paragraph at lines 451--454
 LaTeX Font Info:    Trying to load font information for U+fplmbb on input line 454.
 (/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/ufplmbb.fd
 File: ufplmbb.fd 2003/10/30 Fontinst v1.914 font definitions for U/fplmbb.
-) [3]
+)
+Underfull \hbox (badness 10000) in paragraph at lines 460--463
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 469--472
+
+ []
+
+[3] [4]
 No file main.bbl.
 
 Package natbib Warning: There were undefined citations.
@@ -1277,19 +1287,19 @@ Package rerunfilecheck Info: Checksums for `main.out':
 )
 
 Here is how much of LuaTeX's memory you used:
- 34706 strings out of 476447
+ 34707 strings out of 476447
  156557,1977958 words of node,token memory allocated
- 686 words of node memory still in use:
-   8 hlist, 2 vlist, 2 rule, 1 local_par, 4 glue, 4 kern, 1 penalty, 1 margin_kern, 4 glyph, 23 attribute, 65 glue_spec, 23 attribute_list, 2 write nodes
-   avail lists: 1:2,2:1683,3:1386,4:207,5:571,6:107,7:13781,8:47,9:1028,10:27,11:1056
+ 702 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 1 local_par, 4 glue, 4 kern, 1 penalty, 1 margin_kern, 4 glyph, 27 attribute, 65 glue_spec, 27 attribute_list, 2 write nodes
+   avail lists: 1:2,2:1675,3:1386,4:203,5:571,6:107,7:13781,8:47,9:1028,10:27,11:1056
  55800 multiletter control sequences out of 65536+600000
  118 fonts using 7745007 bytes
  101i,13n,101p,1042b,872s stack positions out of 10000i,1000n,20000p,200000b,200000s
-{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/mathpazo/fplmbb.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/mathpazo/fplmr.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/mathpazo/fplmri.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmtt8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmtt9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on main.pdf (3 pages, 9128380 bytes).
+{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/mathpazo/fplmbb.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/mathpazo/fplmr.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/mathpazo/fplmri.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmtt8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/lm/lmtt9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
+Output written on main.pdf (4 pages, 9138817 bytes).
 
-PDF statistics: 91 PDF objects out of 1000 (max. 8388607)
- 70 compressed objects within 1 object stream
- 21 named destinations out of 1000 (max. 131072)
+PDF statistics: 99 PDF objects out of 1000 (max. 8388607)
+ 76 compressed objects within 1 object stream
+ 22 named destinations out of 1000 (max. 131072)
  16 words of extra memory for PDF output out of 10000 (max. 100000000)
 
