@@ -377,7 +377,7 @@ The fact is that even if we do \textbf{have} access to the distribution $q(x_t|x
 
 \noindent
 \small
-\textbf{\textsc{Note}}\\
+\textbf{\textsc{Note.}}\\
 
 This forward process is required to justify the noisy image out ot cycle, as the result of a noise model. As a consequence, while introducing the actual architecture, we'll consider the forward process of this nature, where introduced noise will be limited, avoided the convergence to a complete white noise image element.\\
 
@@ -436,7 +436,36 @@ Recalling the \textbf{ancestral sampling} procedure, we can sample from the dist
 Finally, by having $x_0$, that can be considered as a sample from the distribution $p_\theta(x_0|x_T)$, we can consider it as a denoised version of the original image $x_0$.
 The more appropriate the model $p_\theta$ is, the \textit{closer to the original} the denoised image will be.\\
 
+\begin{tcolorbox}[
+    colback=gray!10,      % Colore sfondo (10% di grigio)
+    colframe=gray!10,     % Colore bordo (uguale allo sfondo per non vederlo)
+    arc=0mm,              % Rende gli angoli quadrati (mettilo >0mm se li vuoi tondi)
+    boxrule=0pt,          % Spessore bordo
+    left=15pt, right=15pt, top=10pt, bottom=10pt % Margini interni (padding)
+]
 
+\noindent
+\small
+\textbf{\textsc{Towards the model.}}\\
+
+\noindent
+This is translated therefore into a model training for the task considered. In fact, 
+The \textbf{training} objective is to learn the parameters $\theta$ of the model, and this can be done by optimizing wrt to a measure of error. The original paper introduces the ELBO; the hidden variables makes direct optimization difficult, so we need to instead optimize the lower bound and bring it closer to the log-marginal likelihood.\\
+$$L_{ELBO} = \mathbb{E}_{X_0,X_T}\left[-\log p_\theta(x_0\mid x_T)\right]$$
+$$ \le \underbrace{\mathbb{E}_{q_{0:N}}\left[-\log \frac{\prod_{t=0}^{T-1} p_\theta(X_t\mid X_t+1, X_T)}{q_(X_{1:N-1}\mid X_0, X_N)}\right]}_{accessible}$$
+
+\end{tcolorbox}
+
+\section{Dealing with Gaussian Noise}
+\noindent
+Having seen the theoretical background, let's consider in the following section the actual model architecture, for performing the task of image denoising, considering \textbf{gaussian noise}.
+Depending in fact on the family of noise, we can define a proper \textbf{distribution} for noise model generally previoulsy referred to as $Nm(x_0; z, \theta_t)$.
+
+\subsection{Guassian case: theoretical Background}
+
+\subsection{Code Implementation}
+
+\subsection{Results and image denoising}
 
 
 

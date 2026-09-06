@@ -6,3 +6,7 @@
 \contentsline {section}{\numberline {2}Proposed Theoretical Methodology}{2}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Introducing Noise: Forward Process}{2}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Reconstruction: Reverse Process}{3}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Dealing with Gaussian Noise}{3}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Guassian case: theoretical Background}{3}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Code Implementation}{3}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Results and image denoising}{3}{subsection.3.3}%
