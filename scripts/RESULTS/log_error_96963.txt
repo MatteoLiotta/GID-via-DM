@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/u/mliotta/GID-via-DM/scripts/inference.py", line 69, in <module>
+    main()
+  File "/u/mliotta/GID-via-DM/scripts/inference.py", line 61, in main
+    noisy = load_rgb(image_path).unsqueeze(0).to(device)
+  File "/u/mliotta/GID-via-DM/scripts/inference.py", line 33, in load_rgb
+    return torch.from_numpy(np.array(image)).unsqueze(0).float().div(127.5).sub(1.0)
+AttributeError: 'Tensor' object has no attribute 'unsqueze'

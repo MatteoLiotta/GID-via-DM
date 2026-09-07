@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/u/mliotta/GID-via-DM/projenv/lib64/python3.9/site-packages/fiftyone/core/odm/database.py", line 204, in establish_db_conn
+    _db_service = fos.DatabaseService()
+  File "/u/mliotta/GID-via-DM/projenv/lib64/python3.9/site-packages/fiftyone/core/service.py", line 81, in __init__
+    self.start()
+  File "/u/mliotta/GID-via-DM/projenv/lib64/python3.9/site-packages/fiftyone/core/service.py", line 210, in start
+    super().start()
+  File "/u/mliotta/GID-via-DM/projenv/lib64/python3.9/site-packages/fiftyone/core/service.py", line 119, in start
+    + self.command,
+  File "/u/mliotta/GID-via-DM/projenv/lib64/python3.9/site-packages/fiftyone/core/service.py", line 239, in command
+    DatabaseService.find_mongod(),
+  File "/u/mliotta/GID-via-DM/projenv/lib64/python3.9/site-packages/fiftyone/core/service.py", line 287, in find_mongod
+    raise ServiceExecutableNotFound("Could not find `mongod`")
+fiftyone.core.service.ServiceExecutableNotFound: Could not find `mongod`
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/u/mliotta/GID-via-DM/scripts/download_coco.py", line 5, in <module>
+    dataset = foz.load_zoo_dataset(
+  File "/u/mliotta/GID-via-DM/projenv/lib64/python3.9/site-packages/fiftyone/zoo/datasets/__init__.py", line 415, in load_zoo_dataset
+    if fo.dataset_exists(dataset_name):
+  File "/u/mliotta/GID-via-DM/projenv/lib64/python3.9/site-packages/fiftyone/core/dataset.py", line 101, in dataset_exists
+    conn = foo.get_db_conn()
+  File "/u/mliotta/GID-via-DM/projenv/lib64/python3.9/site-packages/fiftyone/core/odm/database.py", line 500, in get_db_conn
+    _connect()
+  File "/u/mliotta/GID-via-DM/projenv/lib64/python3.9/site-packages/fiftyone/core/odm/database.py", line 262, in _connect
+    establish_db_conn(fo.config)
+  File "/u/mliotta/GID-via-DM/projenv/lib64/python3.9/site-packages/fiftyone/core/odm/database.py", line 210, in establish_db_conn
+    raise FiftyOneConfigError(
+fiftyone.core.config.FiftyOneConfigError: MongoDB could not be installed on your system. Please define a `database_uri` in your `fiftyone.core.config.FiftyOneConfig` to connect to yourown MongoDB instance or cluster 

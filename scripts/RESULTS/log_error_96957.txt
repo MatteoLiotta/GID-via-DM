@@ -1,0 +1,1 @@
+slurmstepd: error: *** JOB 96957 ON lovelace-01 CANCELLED AT 2026-09-07T16:50:54 ***

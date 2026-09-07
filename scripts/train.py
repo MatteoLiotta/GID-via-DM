@@ -49,13 +49,13 @@ def resolve_device(name: str) -> torch.device:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", default="data/Dataset", help="Dataset directory or image root")
-    parser.add_argument("--download", action="store_true", help="Download the configured Google Drive folder")
+    parser.add_argument("--download", action="store_true", help="Download the configured Google Drive folder") # python3 --download 
     parser.add_argument("--dataset-url", default=DEFAULT_DRIVE_URL)
     parser.add_argument("--patch-size", type=int, default=128)
     parser.add_argument("--patches-per-image", type=int, default=4)
-    parser.add_argument("--batch-size", type=int, default=8)
-    parser.add_argument("--workers", type=int, default=2)
-    parser.add_argument("--steps", type=int, default=40)
+    parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--steps", type=int, default=200)
     parser.add_argument("--sigma-max", type=float, default=0.5)
     parser.add_argument("--iterations", type=int, default=10000)
     parser.add_argument("--learning-rate", type=float, default=1e-4)

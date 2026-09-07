@@ -20,7 +20,7 @@ def save_image(image: torch.Tensor, path: str | Path) -> None:
     image = to_uint8(image.detach().cpu())
     if image.ndim == 4:
         image = image[0]
-    Image.fromarray(image.permute(1, 2, 0).numpy(), mode="RGB").save(path)
+    Image.fromarray(image.squeeze(0).numpy(), mode="L").save(path)
 
 
 def psnr(prediction: torch.Tensor, target: torch.Tensor) -> float:

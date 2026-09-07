@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/u/mliotta/GID-via-DM/scripts/train.py", line 144, in <module>
+    main()
+  File "/u/mliotta/GID-via-DM/scripts/train.py", line 97, in main
+    dataset = ImagePatchDatasetGray(data_root, args.patch_size, args.patches_per_image, augment=True)
+  File "/u/mliotta/GID-via-DM/src/dataset.py", line 55, in __init__
+    raise FileNotFoundError(f"No supported images found in {roots!r}")   
+FileNotFoundError: No supported images found in PosixPath('data/Dataset')

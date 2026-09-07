@@ -1,0 +1,4 @@
+usage: inference.py [-h] --checkpoint CHECKPOINT --input INPUT
+                    [--output-dir OUTPUT_DIR] [--steps STEPS]
+                    [--deterministic] [--device DEVICE]
+inference.py: error: the following arguments are required: --checkpoint

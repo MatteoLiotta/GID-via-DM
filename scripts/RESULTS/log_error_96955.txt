@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/u/mliotta/GID-via-DM/scripts/train.py", line 131, in <module>
+    main()
+  File "/u/mliotta/GID-via-DM/scripts/train.py", line 80, in main
+    data_root = download_dataset(args.dataset_url, data_root)
+  File "/u/mliotta/GID-via-DM/scripts/train.py", line 34, in download_dataset
+    gdown.download_folder(url=url, output=str(destination), quiet=True, use_cookies=False)
+  File "/u/mliotta/GID-via-DM/projenv/lib64/python3.9/site-packages/gdown/download_folder.py", line 276, in download_folder
+    is_success, gdrive_file = _download_and_parse_google_drive_link(
+  File "/u/mliotta/GID-via-DM/projenv/lib64/python3.9/site-packages/gdown/download_folder.py", line 159, in _download_and_parse_google_drive_link
+    return_code, child = _download_and_parse_google_drive_link(
+  File "/u/mliotta/GID-via-DM/projenv/lib64/python3.9/site-packages/gdown/download_folder.py", line 177, in _download_and_parse_google_drive_link
+    raise FolderContentsMaximumLimitError(message)
+gdown.exceptions.FolderContentsMaximumLimitError: The gdrive folder with url: https://drive.google.com/drive/folders/1RbBqqkiHm8B4ykj6WZceUfT_T-jt_HJ8?hl=en has more than 50 files, gdrive can't download more than this limit.

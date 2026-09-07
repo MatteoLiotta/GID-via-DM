@@ -1,0 +1,1 @@
+slurmstepd: error: *** JOB 96956 ON babbage CANCELLED AT 2026-09-07T16:49:06 ***

@@ -29,8 +29,8 @@ def resolve_device(name: str) -> torch.device:
 
 def load_rgb(path: Path) -> torch.Tensor:
     with Image.open(path) as source:
-        image = source.convert("RGB")
-        return torch.from_numpy(np.array(image)).permute(2, 0, 1).float().div(127.5).sub(1.0)
+        image = source.convert("L")
+        return torch.from_numpy(np.array(image)).unsqueeze(0).float().div(127.5).sub(1.0)
 
 
 def build_parser() -> argparse.ArgumentParser:
