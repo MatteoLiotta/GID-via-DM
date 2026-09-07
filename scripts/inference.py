@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Denoise one RGB image or all supported images in a directory."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+import torch
+import numpy as np
+from PIL import Image
+
+# This command move the execution path from ./src/scripts/inference.py to ./src so that the sibling src package can be resolved.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from src.dataset import IMAGE_EXTENSIONS, find_images
+from src.diffusion import GaussianDiffusion
+from src.model import TimeConditionedUNet, UNetConfig
+from src.noise_scheduler import LinearGaussianSchedule
+from src.utils import load_checkpoint, save_image
+
+
+def resolve_device(name: str) -> torch.device:
+    if name != "auto":
+        return torch.device(name)
+    return torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+
+def load_rgb(path: Path) -> torch.Tensor:
+    with Image.open(path) as source:
+        image = source.convert("RGB")
+        return torch.from_numpy(np.array(image)).permute(2, 0, 1).float().div(127.5).sub(1.0)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkpoint", required=True)
+    parser.add_argument("--input", required=True, help="Noisy RGB image or directory")
+    parser.add_argument("--output-dir", default="outputs")
+    parser.add_argument("--steps", type=int, default=None, help="Override only when checkpoint metadata is unavailable")
+    parser.add_argument("--deterministic", action="store_true")
+    parser.add_argument("--device", default="auto")
+    return parser
+
+
+def main() -> None:
+    args = build_parser().parse_args()
+    device = resolve_device(args.device)
+    model = TimeConditionedUNet(UNetConfig()).to(device)
+    checkpoint = load_checkpoint(args.checkpoint, model, device)
+    metadata = checkpoint.get("config", {})
+    schedule = LinearGaussianSchedule(args.steps or metadata.get("steps", 40), metadata.get("sigma_max", 0.5))
+    diffusion = GaussianDiffusion(model, schedule)
+    source = Path(args.input)
+    images = [source] if source.is_file() else find_images(source)
+    if not images:
+        raise FileNotFoundError(f"No supported images found in {source}")
+    output_dir = Path(args.output_dir)
+    for image_path in images:
+        noisy = load_rgb(image_path).unsqueeze(0).to(device)
+        clean = diffusion.sample(noisy, stochastic=not args.deterministic)
+        relative = image_path.name if source.is_file() else image_path.relative_to(source)
+        save_image(clean, output_dir / Path(relative).with_suffix(".png"))
+        print(f"saved={output_dir / Path(relative).with_suffix('.png')}")
+
+
+if __name__ == "__main__":
+    main()
