@@ -10,6 +10,7 @@ from pathlib import Path
 import torch
 import numpy as np
 from PIL import Image
+ALREADYNOISY = False
 
 # This command move the execution path from ./src/scripts/inference.py to ./src so that the sibling src package can be resolved.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -59,9 +60,13 @@ def main() -> None:
     output_dir = Path(args.output_dir)
     for image_path in images:
         noisy = load_rgb(image_path).unsqueeze(0).to(device)
+        if not ALREADYNOISY:
+            noisy = schedule.add_noise(noisy)[0]
+            relative = image_path.name if source.is_file() else image_path.relative_to(source)
+            save_image(noisy, output_dir / Path(relative).with_suffix(".png"))
         clean = diffusion.sample(noisy, stochastic=not args.deterministic)
         relative = image_path.name if source.is_file() else image_path.relative_to(source)
-        save_image(clean, output_dir / Path(relative).with_suffix(".png"))
+        save_image(clean, output_dir / Path(relative).with_suffix(".jpg"))
         print(f"saved={output_dir / Path(relative).with_suffix('.png')}")
 
 

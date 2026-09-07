@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/u/mliotta/GID-via-DM/scripts/inference.py", line 74, in <module>
+    main()
+  File "/u/mliotta/GID-via-DM/scripts/inference.py", line 66, in main
+    save_image(noisy, output_dir / Path(relative).with_suffix("_noised.png"))
+  File "/usr/lib64/python3.9/pathlib.py", line 900, in with_suffix
+    raise ValueError("Invalid suffix %r" % (suffix))
+ValueError: Invalid suffix '_noised.png'

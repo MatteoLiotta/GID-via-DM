@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/u/mliotta/GID-via-DM/scripts/inference.py", line 74, in <module>
+    main()
+  File "/u/mliotta/GID-via-DM/scripts/inference.py", line 66, in main
+    save_image(noisy, output_dir / Path(relative).with_suffix(".png"))
+  File "/u/mliotta/GID-via-DM/src/utils.py", line 20, in save_image
+    image = to_uint8(image.detach().cpu())
+AttributeError: 'tuple' object has no attribute 'detach'
