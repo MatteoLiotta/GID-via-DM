@@ -588,11 +588,43 @@ Recall that \textbf{the goal is not to get the $x_0$} estimate, but to sample fr
 
 \noindent
 Reaching the end, the \textbf{procedure outputs the actual image denoised estimate} by $f(x_1, 1; \theta)$, which is the last step of the reverse process.
+Given a \textbf{real image} $x_0$, given $\theta$, sample $t$ time step between $1,\ ...,\ T$. 
+Given that time step, we can sample the $x_t$ associated recalling the \textbf{forward pass relation} with $t$ and $x_0$ known. Having the $x_t$ sampled, then, we can compute 
 
 
+\subsection{Code and practical Implementation}
+Thanks to the previous formulation, we've constructed the train loss, used to update the parameter $\theta$. Optimizing for $\theta$ means optimizing, in the end, the performances of both the reconstruction and transition/denoising terms.
+We have therefore created a \textbf{noisy image sample}; using the NN $f$, $\theta$ dependent, what we get is the estimate for $x_0$, called $\hat x_0$. This is all we need in the loss term, since we can now compute 
+$$\nabla_\theta \left\| f(x_{t+1},t+1;\theta)-x_0 \right\|_2^2$$
+and finally update $\theta$ via GD.
 
-\subsection{Code Implementation}
-\
+\begin{tcolorbox}[
+    colback=gray!10,      % Colore sfondo (10% di grigio)
+    colframe=gray!10,     % Colore bordo (uguale allo sfondo per non vederlo)
+    arc=0mm,              % Rende gli angoli quadrati (mettilo >0mm se li vuoi tondi)
+    boxrule=0pt,          % Spessore bordo
+    left=15pt, right=15pt, top=10pt, bottom=10pt % Margini interni (padding)
+]
+
+
+\noindent
+\small
+\textbf{\textsc{Note.}}\\
+
+In practice, during training, paper proposes -for a given image $x_0$- to simulate \textbf{only a portion of the forward chain and then a portion of the backward chain}, because the training objective decomposes over timesteps.\\
+
+\noindent
+Paper implementations sample one random $t$ per image per iteration, typically. Please, though, notice that this is only done \textbf{during the training phase}: for a final, sampling process, given an image $y=x_T$, we \textbf{do sample} at each time step. It's instead only during the training phase where we \textit{simplify things}, training only on \textbf{individual steps}. \\
+
+\noindent 
+Sampling outside training decreases imprecision, but it might be not a strict requirement. We could in fact skip some (sampling) states/steps, instead of doing them all. For instance, instead of
+$$x_T \rightarrow x_{T-1}\rightarrow x_{T-2}\rightarrow ... \rightarrow x_1 \rightarrow x_0$$
+we could use (e.g. $T=200$):
+$$x_T \rightarrow x_{150}\rightarrow x_{100}  \rightarrow x_{50} \rightarrow x_0$$
+
+\end{tcolorbox}
+
+
 \subsection{Results and image denoising}
 
 
