@@ -89,6 +89,22 @@
     fontupper=\footnotesize
 }
 
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+
+
+\newtcolorbox{boxedblue}{
+  colback=olive!15,
+  colframe=olive!15,
+  coltext=black,
+  boxrule=0pt,
+  arc=2pt,
+  boxsep=1pt,
+  left=2pt,
+  right=2pt,
+  top=7pt,
+  bottom=7pt,
+}
 
 \newtcolorbox{redbox}{
     colback=mypink!15,      % Colore sfondo
@@ -451,9 +467,13 @@ The more appropriate the model $p_\theta$ is, the \textit{closer to the original
 \noindent
 This is translated therefore into a model training for the task considered. In fact, 
 The \textbf{training} objective is to learn the parameters $\theta$ of the model, and this can be done by optimizing wrt to a measure of error. The original paper introduces the ELBO; the hidden variables makes direct optimization difficult, so we need to instead optimize the lower bound and bring it closer to the log-marginal likelihood.\\
-$$L_{ELBO} = \mathbb{E}_{X_0,X_T}\left[-\log p_\theta(x_0\mid x_T)\right]$$
-$$ \le \underbrace{\mathbb{E}_{q_{0:N}}\left[-\log \frac{\prod_{t=0}^{T-1} p_\theta(X_t\mid X_t+1, X_T)}{q_(X_{1:N-1}\mid X_0, X_N)}\right]}_{accessible}$$
-
+$$\underbrace{\mathcal{L}}_{\substack{\text{True loss}\\\text{or objective}}} = \mathbb{E}_{X_0,X_T}\left[-\log p_\theta(x_0\mid x_T)\right]$$
+Then, since we have that:
+$$L_{Elbo} \le -log p_\theta(x_0\mid x_T) = - \mathcal{L}$$
+Therefore:
+$$-L_{Elbo} \ge \mathcal{L}$$
+And so:
+$$ \mathcal{L} \le \underbrace{\mathbb{E}_{q_{0:N}}\left[-\log \frac{\prod_{t=0}^{T-1} p_\theta(X_t\mid X_t+1, X_T)}{q(X_{1:T-1}\mid X_0, X_T)}\right]}_{accessible}$$
 \end{tcolorbox}
 
 \section{Dealing with Gaussian Noise}
@@ -472,13 +492,85 @@ with each sigma being increasing over time. \\
 
 \noindent
 Despite the known relation between original image and end-noisy image, we don't still have defined anything about the intermediate states. Therefore:
-$$x_{t+1}=x_t + \underbrace{\sqrt{\sigma_{t+1}^2 - \sigma^2_t}}_{\text{\footnotesize \textit{noise impact}}}\ \underbrace{z_{t+1}}_{\text{\footnotesize \textit{noise}}}$$. 
+$$x_{t+1}=x_t + \underbrace{\sqrt{\sigma_{t+1}^2 - \sigma^2_t}}_{\text{\footnotesize \textit{noise impact}}}\ \underbrace{z_{t+1}}_{\text{\footnotesize \textit{noise}}}$$
 As in classical diffusion models, we end up being able to unfold the writing, since $x_t$ rule is known. If so:
 $$x_{t+1}=\textcolor{olive}{x_t} + \sqrt{\sigma_{t+1}^2 - \sigma^2_t}\ z_{t+1}$$
-$$x_{t+1}=\textcolor{olive}{\left(\textcolor{olive}{x_{t-1}} + \sqrt{\sigma_{t}^2 - \sigma^2_t}\ z_{t+1}\right)} + \sqrt{\sigma_{t+1}^2 - \sigma^2_{t-1}}\ z_{t+1}$$
+$$x_{t+1}=\textcolor{olive}{\left(\textcolor{olive}{x_{t-1}} + \sqrt{\sigma_{t}^2 - \sigma^2_{t-1}}\ z_{t+1}\right)} + \sqrt{\sigma_{t+1}^2 - \sigma^2_{t}}\ z_{t+1}$$
+Which, therefore, by unfolding again up to $x_0$ leads to:
+$$x_{t+1}=\textcolor{olive}{\textcolor{olive}{x_{0}}} + \sum_{i=1}^{t+1}\left(\sqrt{\sigma_{i}^2 - \sigma^2_{i-1}}\ z_{i}\right) $$
+Notice that this summation can be seen as the dot product between the vector of noise impact and the noise vectors.
+These two formulations are useful because they to \textbf{describe the relation between each individual state and the following one}. We can say that:
+\begin{boxedblue}
+$$q(x_{t+1}\mid x_t) = \mathcal{N}\left(x_t, (\sigma^2_{t+1} - \sigma^2_t) I\right) = q(x_{t+1}|x_{0:t})$$
+\end{boxedblue}
+
+\noindent
+Which is of use for the diffusion process, but also for the reverse process. The paper provides two additional properties, from which we can finally recover the ELBO derivation -we don't propose derivation:
+$$q(x_{1:N-1}\mid x_0,x_T) = \prod_{t=1}^{T-1} q(x_t\mid x_0,x_{t+1})$$
+and
+$$q(x_t\mid x_{t+1:T}) = q(x_t\mid x_{t+1})$$
+
+\noindent
+which respectively do represent (1) the factorization of \textbf{joint distribution}, enforcing the \textbf{conditional independence} given initial and last element of the chain, and (2) the independence \textbf{from the future states}, given the \textbf{immediate following} state.\\
+
+\noindent
+This allows for adding simplifications in the (negative) Elbo definition, bringing us to the actual \textbf{train loss}.
+Recalling that the ELBO is defined as:
+$$\mathbb{E}_{q_{0:T}}\left[-\log \frac{\prod_{t=0}^{T-1} p_\theta(X_t\mid X_{t+1}, X_T)}{q(X_{1:T-1}\mid X_0, X_T)}\right]=$$
+$$=\mathbb{E}_{q_{0:T}}\left[-\log \frac{\prod_{t=0}^{T-1} p_\theta(X_t\mid X_{t+1}, X_T)}{\prod_{t=1}^{T-1} q(X_t\mid X_0, X_t+1)}\right]=$$
+$$=\mathbb{E}_{q_{0:T}}\left[-\log \frac{p_\theta(X_0\mid X_1, X_T)\prod_{t=1}^{T-1} p_\theta(X_t\mid X_{t+1}, X_T)}{\prod_{t=1}^{T-1} q(X_t\mid X_0, X_{t+1})}\right]=$$
+$$=\mathbb{E}_{q_{0:T}}\left[-\log \frac{\prod_{t=1}^{T-1} p_\theta(X_t\mid X_{t+1}, X_T)}{\prod_{t=1}^{T-1} q(X_t\mid X_0, X_{t+1})}+\log p_\theta(X_0\mid X_1, X_T)\right]=$$
+$$=\mathbb{E}_{q_{0:T}}\left[-\sum_{t=1}^{T-1}\log \frac{p_\theta(X_t\mid X_{t+1}, X_T)}{q(X_t\mid X_0, X_{t+1})}+\log p_\theta(X_0\mid X_1, X_T)\right]=$$
+Therefore, by enforcing the linearity of the mean:
+$$\begin{aligned}
+&= \sum_{t=1}^{T-1}
+\mathbb{E}_{q(X_0, X_t, X_{t+1}, X_T)}
+\left[
+-\log
+\frac{p_\theta(X_t\mid X_{t+1}, X_T)}
+     {q(X_t\mid X_0, X_{t+1})}
+\right] \\
+&\quad +
+\mathbb{E}_{q(X_0, X_1, X_T)}
+\left[
+\log p_\theta(X_0\mid X_1, X_T)
+\right]
+\end{aligned}$$
+And by recalling the definition of the KL divergence, we focus on the following equality, where a \textbf{part of the expectation is recognized as the KL}:
+$$\mathbb{E}_{q(X_0, X_t, X_{t+1}, X_T)}\left[-\log \frac{p_\theta(X_t\mid X_{t+1}, X_T)}{q(X_t\mid X_0, X_{t+1})}\right]=$$
+$$=\mathbb{E}_{q(X_0,X_{t+1}, X_T)}\left[ \mathbb{E}_{q(X_t\mid X_{0}, X_{t+1})}\left[-\log \frac{p_\theta(X_t\mid X_{t+1}, X_T)}{q(X_t\mid X_0, X_{t+1})}\right]\right]=$$
+$$=\mathbb{E}_{q(X_0,X_{t+1}, X_T)}\left[ \textcolor{olive}{ KL [ q(X_t\mid X_0, X_{t+1}) \parallel p_\theta(X_t\mid X_{t+1}, X_T) ]}  \right]=$$
+And therefore, finally:
+$$\begin{aligned}
+&= \sum_{t=1}^{T-1}
+\mathbb{E}_{q(X_0,X_{t+1}, X_T)}\left[ \textcolor{olive}{ KL [ q(X_t\mid X_0, X_{t+1}) \parallel p_\theta(X_t\mid X_{t+1}, X_T) ]}  \right] \\
+&\quad +
+\mathbb{E}_{q(X_0, X_1, X_T)}
+\left[
+\log p_\theta(X_0\mid X_1, X_T)
+\right]
+\end{aligned}$$
+Here, by enforcing the previous two, we are able to remove the $x_T$ usage:
+$$\begin{aligned}
+&= \sum_{t=1}^{T-1}
+\mathbb{E}_{q(X_0,X_{t+1}, X_T)}
+\left[ 
+    KL [ q(X_t\mid X_0, X_{t+1}) \parallel 
+    p_\theta(X_t\mid \textcolor{olive}{X_{t+1}}) ]  
+\right] \\
+&\quad +
+\mathbb{E}_{q(X_0, X_1, X_T)}
+\left[
+\log p_\theta(X_0\mid \textcolor{olive}{X_1})
+\right]
+\end{aligned}$$
+
+
+
+
 
 \subsection{Code Implementation}
-
+\
 \subsection{Results and image denoising}
 
 
