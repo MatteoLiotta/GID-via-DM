@@ -564,8 +564,30 @@ $$\begin{aligned}
 \log p_\theta(X_0\mid \textcolor{olive}{X_1})
 \right]
 \end{aligned}$$
+\begin{itemize}
+\item We assume the usage of a Gaussian distribution for the reverse process probabilistic model, $p_\theta,\ \forall t$.
+\item The rightmost term is introduced, via simplification, as the t=0 case.
+\item Since $p_\theta$ chosen, we assume the covariance of both $q$ and $p_theta$ being set \textbf{equal}. 
+\end{itemize}
+By the last, the KL divergence simplifies to a \textbf{squared error between the means} of the two. Finally the loss function of training is:
+\begin{boxedblue} $$
+TrainLoss(\theta)
+=
+\mathbb{E}_{q}
+\left[
+\sum_{t=0}^{N-1}
+\left\|
+f(x_{t+1},t+1;\theta)-x_0
+\right\|_2^2
+\right].
+$$ \end{boxedblue}
 
+\noindent
+Where $f$ is the $\theta$-parametrized NN, which outputs an estimate of the $x_0$ and so it approximates $\mathbb{E}[X_0\mid X_{t+1}]$. It's a component (used) in the reverse mean, and used to define the distribution of the reverse process $p_\theta(x_t\mid x_{t+1})$, so to sample $x_t$ having started from $x_{t+1}$ (as input of $f$).\\
+Recall that \textbf{the goal is not to get the $x_0$} estimate, but to sample from the reverse distribution; this way the newly estimate of \(x_0\) is continuously \textbf{refined} and used to guide the stochastic trajectory.\\
 
+\noindent
+Reaching the end, the \textbf{procedure outputs the actual image denoised estimate} by $f(x_1, 1; \theta)$, which is the last step of the reverse process.
 
 
 
