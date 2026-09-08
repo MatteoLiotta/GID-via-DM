@@ -1,0 +1,271 @@
+% !TEX program = lualatex
+
+\documentclass[9.5pt,aspectratio=169]{beamer}
+
+% ---------- Theme ----------
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{bibliography item}[text]
+
+% ---------- Packages ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+%\usepackage[scaled=0.92]{helvet}
+\usepackage[sfdefault]{roboto}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{hhline}
+\usepackage{graphicx}
+\usepackage{tabularx,array}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\usepackage{fontspec}
+\newfontfamily\localtimes{TeX Gyre Termes}
+\usepackage[table]{xcolor}
+\graphicspath{{../scripts/data/Dataset/}}
+
+
+
+\usepackage{fontspec}
+%\setsansfont{GoogleSans-VariableFont_GRAD,opsz,wght.ttf}[
+%  Path=fonts/,
+%  ItalicFont={GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf}
+%]
+\setsansfont{GoogleSans-VariableFont_GRAD,opsz,wght.ttf}[
+  Path=fonts/,
+  BoldFont={GoogleSans-VariableFont_GRAD,opsz,wght.ttf},
+  BoldFeatures={RawFeature={+axis={wght=700}}},
+  ItalicFont={GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf},
+  BoldItalicFont={GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf},
+  BoldItalicFeatures={RawFeature={+axis={wght=700}}}
+]
+
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+% ---------- Colors ----------
+\definecolor{Primary}{HTML}{18201A}
+\definecolor{Accent}{HTML}{8c95ca}
+\definecolor{Muted}{HTML}{535c8e}
+\definecolor{Soft}{HTML}{fceffc}
+
+\setbeamercolor{normal text}{fg=Primary,bg=white}
+\setbeamercolor{structure}{fg=Accent}
+\setbeamercolor{frametitle}{fg=Primary,bg=white}
+\setbeamercolor{block title}{fg=white,bg=Accent}
+\setbeamercolor{block body}{fg=Primary,bg=Soft}
+
+% ---------- Boxes ----------
+\newtcbox{\boxedblue}{
+  on line,
+  colback=Muted!15,
+  colframe=Muted!15,
+  coltext=Muted,
+  boxrule=0pt,
+  arc=2pt,
+  boxsep=1pt,
+  left=2pt,
+  right=2pt,
+  top=1pt,
+  bottom=1pt,
+  %fontupper=\ttfamily
+}
+
+\newtcbox{\boxedgray}{
+  on line,
+  colback=Primary!10,
+  colframe=Primary!10,
+  coltext=Primary!50,
+  boxrule=0pt,
+  arc=2pt,
+  boxsep=1pt,
+  left=2pt,
+  right=2pt,
+  top=1pt,
+  bottom=1pt,
+  %fontupper=\ttfamily
+}
+
+% ---------- Typography ----------
+\setbeamerfont{normal text}{size=\small}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\small}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{author}{size=\small}
+\setbeamerfont{date}{size=\scriptsize}
+
+% ---------- Margins ----------
+\setbeamersize{text margin left=0.8cm,text margin right=0.8cm}
+
+% ---------- Frame title ----------
+\setbeamertemplate{frametitle}{
+    \vspace{0.6cm}
+    
+    \insertframetitle
+
+    \vspace{0.0cm}
+    %{\color{Accent}\rule{\textwidth}{0.1pt}}
+    %\end{tcolorbox}
+}
+
+% ---------- Bullets ----------
+\setbeamertemplate{itemize item}{
+    \color{Accent}\raisebox{0.15ex}{\tiny$\blacktriangleright$}
+}
+
+% ---------- Footer ----------
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[
+      wd=.85\paperwidth,
+      ht=3.2ex,
+      dp=4ex,
+      leftskip=0.8cm
+    ]{author in head/foot}
+      \color{Muted!40} \fontsize{6}{7}\selectfont {GID via DM - Liotta, Martinelli}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[
+        wd=.15\paperwidth,
+        ht=3.2ex,
+        dp=5ex,
+        rightskip=0.9cm
+        ]{date in head/foot}
+        \hfill
+    \color{Muted!70} \fontsize{6}{7}\selectfont {\insertframenumber}
+    \end{beamercolorbox}%
+  }
+}
+
+% ---------- Document ----------
+\title{{GID}}
+\subtitle{}
+\author{\textbf{Matteo Liotta}}
+\date{September 3, 2026}
+
+\begin{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% ---------- Title slide ----------
+\begin{frame}[plain]
+
+\vspace{2cm}
+
+{\small\color{Accent}}
+
+\vspace{0.55cm}
+{\Large\bfseries
+Generative Image Denoising via Diffusion Models}
+
+\vspace{0.25cm}
+
+{\small\color{Muted}
+\small
+From a the training of a generative model for image denoising, with different noise assumptions and RGB paper extension, to real world images testing.}
+\vspace{0.5cm}
+
+\vfill
+
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Muted!15]
+    (current page.south west) rectangle
+    ([yshift=3cm]current page.south east);
+
+  \node[
+    anchor=south west,
+    text=Muted,
+    align=left,
+    font=\scriptsize
+  ] at ([xshift=0.8cm,yshift=0.60cm]current page.south west) {
+    \textbf{Probabilistic Machine Learning} - Final Project\\
+    By \textbf{Matteo Liotta}, \textbf{Davide Martinelli} @
+    \textit{Università degli Studi di Trieste}
+  };
+
+  \node[
+    anchor=south east,
+    text=Muted,
+    font=\scriptsize\itshape
+  ] at ([xshift=-0.8cm,yshift=0.60cm]current page.south east) {
+    September 15, 2026
+  };
+\end{tikzpicture}
+\end{frame}
+
+
+
+
+
+% ---------- Introduction 1 ----------
+\vspace{0.5cm}
+\begin{frame}{\color{Muted}Overview and Introduction}
+\small
+Example Example Example
+\vspace{0.5cm}
+Example Example Example
+
+\end{frame}
+
+
+% ---------- From LLMs to DTMCs Image ----------
+\vspace{0.1cm}
+\begin{frame}{\color{Muted} Training and Testing images \hfill {\footnotesize \textit{\boxedgray{Introduction}}}}
+\footnotesize
+
+\begin{figure}[t]
+    \begin{subfigure}{0.23\linewidth}
+        \includegraphics[width=\linewidth]{000000021900.jpg}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.23\linewidth}
+        \includegraphics[width=\linewidth]{000000048825.jpg}
+    \end{subfigure}
+    \hfill
+        \begin{subfigure}{0.23\linewidth}
+        \includegraphics[width=\linewidth]{../../../Testing/Kodak/kodim06.png}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.23\linewidth}
+        \includegraphics[width=\linewidth]{../../../Testing/Kodak/kodim07.png}
+    \end{subfigure}
+    \hfill
+    % \caption{\textbf{Train and Testing images samples}. The figures represent examples taken from the DIV2K (1,2) and Kodak dataset (3,4), which are used respectively as component for trainset and testset.}
+\end{figure}
+
+Images, examples
+
+\end{frame}
+
+% ---------- References ----------
+\vspace{0.1cm}
+\begin{frame}{\color{Muted}References}
+
+    \tiny
+    \bibliographystyle{plain}
+    \bibliography{references}
+
+\end{frame}
+
+
+
+\end{document}
