@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train the RGB Gaussian denoiser."""
+"""Train the grayscale Gaussian denoiser."""
 
 from __future__ import annotations
 
@@ -8,9 +8,6 @@ import random
 import sys
 from time import time
 from pathlib import Path
-from tracemalloc import start
-
-import tqdm as tqdm
 
 import torch
 from torch.utils.data import DataLoader
@@ -24,33 +21,15 @@ from src.model import TimeConditionedUNet, UNetConfig
 from src.noise_scheduler import LinearGaussianSchedule
 from src.utils import save_checkpoint
 
-DEFAULT_DRIVE_URL = "https://drive.google.com/drive/folders/1gShEyKtXmK91Q-SjGjC3ndOSNg-0avjC"
-
-def download_dataset(url: str, destination: Path) -> Path:
-    """Download a public Google Drive folder using the installed gdown package."""
-    import gdown
-
-    destination.mkdir(parents=True, exist_ok=True)
-    gdown.download_folder(url=url, output=str(destination), quiet=True, use_cookies=False)
-    nested = destination / "Dataset"
-    return nested if nested.is_dir() else destination
-
-
 def resolve_device(name: str) -> torch.device:
     if name != "auto":
         return torch.device(name)
-    if torch.cuda.is_available():
-        return torch.device("cuda")
-    if hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
-        return torch.device("mps")
-    return torch.device("cpu")
+    return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", default="data/Dataset", help="Dataset directory or image root")
-    parser.add_argument("--download", action="store_true", help="Download the configured Google Drive folder") # python3 --download 
-    parser.add_argument("--dataset-url", default=DEFAULT_DRIVE_URL)
+    parser.add_argument("--data", default="data/Dataset")
     parser.add_argument("--patch-size", type=int, default=128)
     parser.add_argument("--patches-per-image", type=int, default=4)
     parser.add_argument("--batch-size", type=int, default=64)
@@ -70,14 +49,9 @@ def main() -> None:
     # Takes all inputs from command line
     args = build_parser().parse_args()
 
-    if args.iterations < 1 or args.batch_size < 1 or args.workers < 0:
-        raise ValueError("iterations and batch-size must be positive; workers cannot be negative")
     random.seed(args.seed)
     torch.manual_seed(args.seed)
     data_root = Path(args.data)
-
-    if args.download:
-        data_root = download_dataset(args.dataset_url, data_root)
 
     device = resolve_device(args.device)
 
@@ -99,29 +73,33 @@ def main() -> None:
     iterator = iter(loader)
     model.train()
     start = time()
-    for step in range(1, args.iterations + 1):
+    with open("loss.csv", "w") as f:
+        f.write("step,loss\n")
+        for step in range(1, args.iterations + 1):
 
-        try:
-            clean = next(iterator)
-        except StopIteration:
-            iterator = iter(loader)
-            clean = next(iterator)
+            try:
+                clean = next(iterator)
+            except StopIteration:
+                iterator = iter(loader)
+                clean = next(iterator)
 
-        clean = clean.to(device, non_blocking=True)
+            clean = clean.to(device, non_blocking=True)
 
-        optimizer.zero_grad(set_to_none=True)
+            optimizer.zero_grad(set_to_none=True)
 
-        loss = diffusion.training_loss(clean)
-        loss.backward()
+            loss = diffusion.training_loss(clean)
+            loss.backward()
+            f.write(f"{step},{loss.item()}\n")
 
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
 
-        optimizer.step()
+            optimizer.step()
 
-        if step == 1 or step % 100 == 0:
-            print(f"step={step}/{args.iterations} | Train loss={loss.item():.6f} | Time: {time()-start:.2f}", flush=True)
-        if step % args.save_every == 0:
-            save_checkpoint(output_dir / "checkpoint_latest.pt", model, optimizer, step, {"model": model_config.__dict__, "steps": args.steps, "sigma_max": args.sigma_max})
+            if step == 1 or step % 100 == 0:
+                f.flush()
+                print(f"step={step}/{args.iterations} | Train loss={loss.item():.6f} | Time: {time()-start:.2f}", flush=True)
+            if step % args.save_every == 0:
+                save_checkpoint(output_dir / "checkpoint_latest.pt", model, optimizer, step, {"model": model_config.__dict__, "steps": args.steps, "sigma_max": args.sigma_max})
                     
     save_checkpoint(output_dir / "model_final.pt", model, optimizer, args.iterations, {"model": model_config.__dict__, "steps": args.steps, "sigma_max": args.sigma_max})
     print(f"saved={output_dir / 'model_final.pt'} device={device}")

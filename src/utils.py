@@ -17,10 +17,23 @@ def to_uint8(image: torch.Tensor) -> torch.Tensor:
 def save_image(image: torch.Tensor, path: str | Path) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
+
     image = to_uint8(image.detach().cpu())
+
+    # Remove batch dimension: BCHW -> CHW
     if image.ndim == 4:
         image = image[0]
-    Image.fromarray(image.squeeze(0).numpy(), mode="L").save(path)
+
+    # Grayscale: [1, H, W] -> [H, W]
+    if image.shape[0] == 1:
+        image = image.squeeze(0)
+        Image.fromarray(image.numpy(), mode="L").save(path)
+    else:
+        # RGB: [3, H, W] -> [H, W, 3]
+        Image.fromarray(
+            image.permute(1, 2, 0).numpy(),
+            mode="RGB",
+        ).save(path)
 
 
 def psnr(prediction: torch.Tensor, target: torch.Tensor) -> float:

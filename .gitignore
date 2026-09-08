@@ -3,4 +3,7 @@ scripts/checkpoints/
 projenv/
 data/Dataset/
 scripts/data/Dataset/
-
+scripts/RESULTS/
+scripts/TEST/
+scripts/__pycache__/
+src/__pycache__/

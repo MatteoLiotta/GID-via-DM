@@ -29,6 +29,14 @@ def resolve_device(name: str) -> torch.device:
 
 
 def load_rgb(path: Path) -> torch.Tensor:
+    # Convert RGB image to CHW tensor normalized to [-1, 1]
+    with Image.open(path) as source:
+        image = source.convert("RGB")
+        return torch.from_numpy(np.array(image)).permute(2, 0, 1).float().div(127.5).sub(1.0)
+
+
+def load_grayscale(path: Path) -> torch.Tensor:
+    # Convert grayscale image to CHW tensor normalized to [-1, 1]
     with Image.open(path) as source:
         image = source.convert("L")
         return torch.from_numpy(np.array(image)).unsqueeze(0).float().div(127.5).sub(1.0)
@@ -37,37 +45,55 @@ def load_rgb(path: Path) -> torch.Tensor:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", required=True)
-    parser.add_argument("--input", required=True, help="Noisy RGB image or directory")
+    parser.add_argument("--input", required=True)
     parser.add_argument("--output-dir", default="outputs")
-    parser.add_argument("--steps", type=int, default=None, help="Override only when checkpoint metadata is unavailable")
     parser.add_argument("--deterministic", action="store_true")
     parser.add_argument("--device", default="auto")
     return parser
 
 
 def main() -> None:
+    # Takes all inputs from command line
     args = build_parser().parse_args()
+
     device = resolve_device(args.device)
+
     model = TimeConditionedUNet(UNetConfig()).to(device)
     checkpoint = load_checkpoint(args.checkpoint, model, device)
     metadata = checkpoint.get("config", {})
-    schedule = LinearGaussianSchedule(args.steps or metadata.get("steps", 40), metadata.get("sigma_max", 0.5))
+    schedule = LinearGaussianSchedule(metadata.get("steps", 40), metadata.get("sigma_max", 0.5))
     diffusion = GaussianDiffusion(model, schedule)
+
     source = Path(args.input)
     images = [source] if source.is_file() else find_images(source)
     if not images:
         raise FileNotFoundError(f"No supported images found in {source}")
     output_dir = Path(args.output_dir)
+
     for image_path in images:
-        noisy = load_rgb(image_path).unsqueeze(0).to(device)
+        # Load the image and convert it to a tensor
+        noisy = load_grayscale(image_path).unsqueeze(0).to(device)
+
         if not ALREADYNOISY:
-            noisy = schedule.add_noise(noisy)[0]
+            # Forcefully set the maximum noise level 
+            timesteps = torch.full(
+            (noisy.shape[0],),
+            schedule.steps,
+            device=device,
+            dtype=torch.long,
+            )
+
+            # Give the timestep N to the scheduler
+            noisy, _ = schedule.add_noise(noisy, timesteps)
             relative = image_path.name if source.is_file() else image_path.relative_to(source)
-            save_image(noisy, output_dir / Path(relative).with_suffix(".png"))
+            save_image(noisy, output_dir / Path(relative).with_name(Path(relative).stem + "_noisy.png"))
+
+        # Denoise the image from timestep N to timestep 0   
         clean = diffusion.sample(noisy, stochastic=not args.deterministic)
+
         relative = image_path.name if source.is_file() else image_path.relative_to(source)
-        save_image(clean, output_dir / Path(relative).with_suffix(".jpg"))
-        print(f"saved={output_dir / Path(relative).with_suffix('.png')}")
+        save_image(clean, output_dir / Path(relative).with_name(Path(relative).stem + "_denoised.png"))
+        print(f"saved={output_dir / Path(relative).with_name(Path(relative).stem + '_denoised.png')}")
 
 
 if __name__ == "__main__":
