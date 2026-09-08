@@ -9,14 +9,15 @@ from torch import nn
 from torch.nn import functional as F
 
 from .noise_scheduler import LinearGaussianSchedule
-
+from .utils import psnr
+from skimage.metrics import structural_similarity as ssim
 
 class GaussianDiffusion:
     def __init__(self, model: nn.Module, schedule: LinearGaussianSchedule | None = None) -> None:
         self.model = model
         self.schedule = schedule or LinearGaussianSchedule() # Default to a linear schedule if none is provided.
 
-    def training_loss(self, clean: torch.Tensor) -> torch.Tensor:
+    def training_loss(self, clean: torch.Tensor) -> tuple[torch.Tensor, float, float]:
         # We add noise to the clean images and get the corresponding timesteps
         noisy, timesteps = self.schedule.add_noise(clean)
 
@@ -24,7 +25,46 @@ class GaussianDiffusion:
         prediction = self.model(noisy, timesteps)
 
         # MSE over all pixels (and channels) is the training loss
-        return F.mse_loss(prediction, clean)
+        loss = F.mse_loss(prediction, clean)
+
+        # Calculate PSNR 
+        psnr_value = psnr(prediction, clean)
+
+        # Calculate SSIM on the batch using CPU NumPy arrays.
+        # Images are normalized in [-1, 1], therefore data_range=2.0.
+        prediction_np = (
+            prediction.detach()
+            .clamp(-1.0, 1.0)
+            .float()
+            .cpu()
+            .numpy()
+        )
+
+        clean_np = (
+            clean.detach()
+            .clamp(-1.0, 1.0)
+            .float()
+            .cpu()
+            .numpy()
+        )
+
+        ssim_scores = []
+
+        for predicted_image, clean_image in zip(prediction_np, clean_np):
+            # Grayscale: [1, H, W] -> [H, W]
+            predicted_image = predicted_image[0]
+            clean_image = clean_image[0]
+            score = ssim(
+                clean_image,
+                predicted_image,
+                data_range=2.0,
+            )
+
+            ssim_scores.append(score)
+
+        ssmi_value = sum(ssim_scores) / len(ssim_scores)
+
+        return loss, psnr_value, ssmi_value
 
     @torch.no_grad() # This function is used to generate samples from the model, so we don't need gradients.
     def sample(self, noisy: torch.Tensor, stochastic: bool = True, generator: Optional[torch.Generator] = None) -> torch.Tensor:

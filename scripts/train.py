@@ -19,7 +19,7 @@ from src.dataset import ImagePatchDatasetGray, split_image_paths
 from src.diffusion import GaussianDiffusion
 from src.model import TimeConditionedUNet, UNetConfig
 from src.noise_scheduler import LinearGaussianSchedule
-from src.utils import save_checkpoint, psnr
+from src.utils import save_checkpoint
 
 def resolve_device(name: str) -> torch.device:
     if name != "auto":
@@ -36,7 +36,7 @@ def validate(diffusion: GaussianDiffusion, loader: DataLoader[torch.Tensor], dev
         with torch.no_grad():
             for clean in loader:
                 clean = clean.to(device, non_blocking=True)
-                loss, _ = diffusion.training_loss(clean)
+                loss, _, _ = diffusion.training_loss(clean)
                 total_loss += loss.item() * clean.shape[0]
                 total_items += clean.shape[0]
     finally:
@@ -99,7 +99,7 @@ def main() -> None:
     best_validation_loss = float("inf")
     epochs_without_improvement = 0
     with open("loss.csv", "w") as f:
-        f.write("step,loss,psnr\n")
+        f.write("step,loss,psnr,ssmi\n")
         for step in range(1, args.iterations + 1):
 
             try:
@@ -112,9 +112,9 @@ def main() -> None:
 
             optimizer.zero_grad(set_to_none=True)
 
-            loss, psnr_value = diffusion.training_loss(clean)
+            loss, psnr_value, ssmi_value = diffusion.training_loss(clean)
             loss.backward()
-            f.write(f"{step},{loss.item()},{psnr_value}\n")
+            f.write(f"{step},{loss.item()},{psnr_value},{ssmi_value}\n")
 
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
 
@@ -122,7 +122,7 @@ def main() -> None:
 
             if step == 1 or step % 100 == 0:
                 f.flush()
-                print(f"step={step}/{args.iterations} | Train loss={loss.item():.6f} | PSNR={psnr_value:.6f} | Time: {time()-start:.2f}", flush=True)
+                print(f"step={step}/{args.iterations} | Train loss={loss.item():.6f} | PSNR={psnr_value:.6f} | SSMI={ssmi_value:.6f} | Time: {time()-start:.2f}", flush=True)
 
             if step % args.val_rate == 0:
                 validation_loss = validate(diffusion, val_loader, device)
