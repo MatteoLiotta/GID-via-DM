@@ -109,17 +109,17 @@ class ImagePatchDatasetGray(Dataset[torch.Tensor]):
         with Image.open(path) as source:
             image = self._prepare(source)
 
-        # Apply a crop with the required patch_size
-        image = TF.crop(
-            image,
-            random.randint(0, image.height - self.patch_size),
-            random.randint(0, image.width - self.patch_size),
-            self.patch_size,
-            self.patch_size,
-        )
-
         # Further transformation
         if self.augment:
+
+            # Apply a crop with the required patch_size
+            image = TF.crop(
+                image,
+                random.randint(0, image.height - self.patch_size),
+                random.randint(0, image.width - self.patch_size),
+                self.patch_size,
+                self.patch_size,
+            )
             if random.random() < 0.5:
                 image = TF.hflip(image)
             if random.random() < 0.5:
@@ -127,6 +127,11 @@ class ImagePatchDatasetGray(Dataset[torch.Tensor]):
 
             # Rotate only in one of the 4 main orientation
             image = image.rotate(random.choice((0, 90, 180, 270)))
+        else:
+            image = TF.center_crop(
+                image,
+                [self.patch_size, self.patch_size],
+            )
 
         # image -> tensor in [0,1] -> tensor in [-1,1]
         return TF.to_tensor(image).mul(2.0).sub(1.0)    
@@ -190,17 +195,17 @@ class ImagePatchDatasetRGB(Dataset[torch.Tensor]):
         with Image.open(path) as source:
             image = self._prepare(source)
 
-        # Apply a crop with the required patch_size
-        image = TF.crop(
-            image,
-            random.randint(0, image.height - self.patch_size),
-            random.randint(0, image.width - self.patch_size),
-            self.patch_size,
-            self.patch_size,
-        )
-
         # Further transformation
         if self.augment:
+
+            # Apply a crop with the required patch_size
+            image = TF.crop(
+                image,
+                random.randint(0, image.height - self.patch_size),
+                random.randint(0, image.width - self.patch_size),
+                self.patch_size,
+                self.patch_size,
+            )
             if random.random() < 0.5:
                 image = TF.hflip(image)
             if random.random() < 0.5:
@@ -208,6 +213,12 @@ class ImagePatchDatasetRGB(Dataset[torch.Tensor]):
 
             # Rotate only in one of the 4 main orientation
             image = image.rotate(random.choice((0, 90, 180, 270)))
+        else:
+            image = TF.center_crop(
+                image,
+                [self.patch_size, self.patch_size],
+            )
+        
 
         # image -> tensor in [0,1] -> tensor in [-1,1]
         return TF.to_tensor(image).mul(2.0).sub(1.0)

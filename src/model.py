@@ -18,32 +18,83 @@ class UNetConfig: # Parameters for the U-Net architecture.
     dropout: float = 0.2 # Dropout rate for the convolutional blocks
 
 
-class _TimeEmbedding(nn.Module):
+class _TimeEmbedding(nn.Module):    
+    '''Sinusoidal time embedding that transform the timestep into a vector.
+    
+       This allow the U-Net to understand at what point of the chain is and how much noise have to remove. 
+    '''
     def __init__(self, dimension: int) -> None:
         super().__init__()
         self.dimension = dimension
 
     def forward(self, timesteps: torch.Tensor) -> torch.Tensor:
+        # We will create half of the embedding using sine
+        # and the other half using cosine.
         half = self.dimension // 2
+
+        # Create a set of different frequencies.
+        # Each frequency is used to encode the timestep at a different scale.        
         frequency = torch.exp(
             -math.log(10_000.0) * torch.arange(half, device=timesteps.device) / max(half - 1, 1)
         )
+
+        # Multiply every timestep by every frequency.
+        # If timesteps has shape [batch_size] and half=128,
+        # the result has shape [batch_size, 128].
         values = timesteps.float()[:, None] * frequency[None, :]
+
+        # Convert the values into sinusoidal features.
+        # We concatenate sine and cosine features to obtain
+        # the final time representation.
         embedding = torch.cat((values.sin(), values.cos()), dim=1)
+
+        # If the requested embedding dimension is odd,
+        # add one zero-valued feature to reach the desired size.
         if self.dimension % 2:
             embedding = torch.cat((embedding, torch.zeros_like(embedding[:, :1])), dim=1)
+
+        # Return the time embedding.
+        # Shape: [batch_size, dimension]
         return embedding
 
 
 class _Block(nn.Module):
+    '''Convolutional class of the U-Net'''
+
     def __init__(self, input_channels: int, output_channels: int, time_dim: int, dropout: float) -> None:
         super().__init__()
-        self.first = nn.Sequential(nn.GroupNorm(8, input_channels), nn.SiLU(), nn.Conv2d(input_channels, output_channels, 3, padding=1))
+
+        # The first layer contains:
+        # + Split and normilize the input channels in 8
+        # + It use SiLu as activation function
+        # + Convolutional with a kernel of 3x3 and a padding of 1
+        self.first = nn.Sequential(nn.GroupNorm(8, input_channels), 
+                                   nn.SiLU(), 
+                                   nn.Conv2d(input_channels, output_channels, 3, padding=1))
+
+        # It change the time dimension in something compresible to the U-Net
         self.time = nn.Linear(time_dim, output_channels)
-        self.second = nn.Sequential(nn.GroupNorm(8, output_channels), nn.SiLU(), nn.Dropout(dropout), nn.Conv2d(output_channels, output_channels, 3, padding=1))
+
+        # the second layer contains:
+        # + Split and normilize the output channels of the first in 8
+        # + It use SiLu as activation function
+        # + Some dropout
+        # + Convolutional with a kernel of 3x3 and a padding of 1. 
+        #
+        # Here the number of channels is the same in input as output
+        self.second = nn.Sequential(nn.GroupNorm(8, output_channels), 
+                                    nn.SiLU(), 
+                                    nn.Dropout(dropout), 
+                                    nn.Conv2d(output_channels, output_channels, 3, padding=1))
+
+        # It ensure that the channels are summable
         self.skip = nn.Conv2d(input_channels, output_channels, 1) if input_channels != output_channels else nn.Identity()
 
     def forward(self, image: torch.Tensor, time: torch.Tensor) -> torch.Tensor:
+        # This is a residual block conditioned on the time
+        #                  ┌── self.first ── + time ──  self.second ──┐
+        # image ───────────┤                                          ├── + ── output
+        #                  └──────────── self.skip ───────────────────┘
         hidden = self.first(image) + self.time(time)[:, :, None, None]
         return self.skip(image) + self.second(hidden)
 
