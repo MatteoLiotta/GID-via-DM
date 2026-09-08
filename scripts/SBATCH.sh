@@ -7,8 +7,8 @@
 #SBATCH --ntasks=1
 #SBATCH --gres=gpu:1                             # 1 GPU
 #SBATCH --cpus-per-task=4                        # 4 CPU (per il num_workers=4)
-#SBATCH --mem=32G                                # Memoria RAM
-#SBATCH --time=00:20:00                          # Tempo limite
+#SBATCH --mem=64G                                # Memoria RAM
+#SBATCH --time=01:20:00                          # Tempo limite
 
 
 echo "Job ID: $SLURM_JOB_ID"
