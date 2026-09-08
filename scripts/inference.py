@@ -10,7 +10,6 @@ from pathlib import Path
 import torch
 import numpy as np
 from PIL import Image
-ALREADYNOISY = False
 
 # This command move the execution path from ./src/scripts/inference.py to ./src so that the sibling src package can be resolved.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -49,12 +48,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--output-dir", default="outputs")
     parser.add_argument("--deterministic", action="store_true")
     parser.add_argument("--device", default="auto")
+    parser.add_argument("--already_noisy", action="store_true")
     return parser
 
 
 def main() -> None:
     # Takes all inputs from command line
     args = build_parser().parse_args()
+    ALREADYNOISY = args.already_noisy
 
     device = resolve_device(args.device)
 
@@ -63,6 +64,9 @@ def main() -> None:
     metadata = checkpoint.get("config", {})
     schedule = LinearGaussianSchedule(metadata.get("steps", 40), metadata.get("sigma_max", 0.5))
     diffusion = GaussianDiffusion(model, schedule)
+
+    print(f"Loaded sigma_max = {schedule.sigma_max}")
+    print(f"Equivalent paper sigma = {schedule.sigma_max * 127.5:.2f}")
 
     source = Path(args.input)
     images = [source] if source.is_file() else find_images(source)

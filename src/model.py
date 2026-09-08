@@ -12,8 +12,8 @@ from torch import nn
 @dataclass
 class UNetConfig:
     image_channels: int = 1
-    base_channels: int = 64
-    channel_multipliers: tuple[int, ...] = (1, 2, 4)
+    base_channels: int = 128 # 64
+    channel_multipliers: tuple[int, ...] = (1, 2, 4, 8)
     time_embedding_dim: int = 256
     dropout: float = 0.0
 

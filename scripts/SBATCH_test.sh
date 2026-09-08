@@ -21,4 +21,9 @@ source ../projenv/bin/activate
 # module load python/3.10
 echo "Starting"
 # python -u download_coco.py
-python -u inference.py --checkpoint checkpoints/checkpoint_latest.pt --input data/Dataset/000000048825.jpg --output-dir TEST --deterministic
+python -u inference.py --checkpoint checkpoints/val_best.pt --input data/Dataset/000000048825.jpg --output-dir TEST --deterministic
+python -u inference.py --checkpoint checkpoints/val_best.pt --input data/Dataset/000000019375.jpg --output-dir TEST --deterministic
+python -u inference.py --checkpoint checkpoints/val_best.pt --input data/Dataset/000000029712.jpg --output-dir TEST --deterministic
+python -u inference.py --checkpoint checkpoints/val_best.pt --input data/Dataset/000000075234.jpg --output-dir TEST --deterministic
+python -u inference.py --checkpoint checkpoints/val_best.pt --input data/Dataset/000000081886.jpg --output-dir TEST --deterministic
+
