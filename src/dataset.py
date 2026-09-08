@@ -34,6 +34,22 @@ def find_images(roots: str | Path | Sequence[str | Path]) -> list[Path]:
     return sorted(set(files)) # Necessary to remove duplicates and sort
 
 
+def split_image_paths(
+    roots: str | Path | Sequence[str | Path],
+    validation_fraction: float = 0.15,
+    seed: int = 1234,
+) -> tuple[list[Path], list[Path]]:
+    """Split source images into train and validation sets without patch leakage."""
+    images = find_images(roots)
+    generator = random.Random(seed)
+    generator.shuffle(images)
+
+    validation_count = max(1, round(len(images) * validation_fraction))
+    validation_count = min(validation_count, len(images) - 1)
+
+    return images[validation_count:], images[:validation_count]
+
+
 class ImagePatchDatasetGray(Dataset[torch.Tensor]):
     """Return grayscale pathces normalized from ``[0, 255]`` to ``[-1, 1]``."""
 
@@ -43,6 +59,7 @@ class ImagePatchDatasetGray(Dataset[torch.Tensor]):
         patch_size: int,
         patches_per_image: int,
         augment: bool = True,
+        image_paths: Sequence[str | Path] | None = None,
     ) -> None:
 
         if patch_size < 1 or patches_per_image < 1:
@@ -50,7 +67,11 @@ class ImagePatchDatasetGray(Dataset[torch.Tensor]):
 
         # Use the given root to find the images path
         # It returns a list of images
-        self.images = find_images(roots)
+        self.images = (
+            [Path(path) for path in image_paths]
+            if image_paths is not None
+            else find_images(roots)
+        )
         if not self.images:
             raise FileNotFoundError(f"No supported images found in {roots!r}")   
         
@@ -119,6 +140,7 @@ class ImagePatchDatasetRGB(Dataset[torch.Tensor]):
         patch_size: int = 128,
         patches_per_image: int = 1,
         augment: bool = True,
+        image_paths: Sequence[str | Path] | None = None,
     ) -> None:
 
         if patch_size < 1 or patches_per_image < 1:
@@ -126,7 +148,11 @@ class ImagePatchDatasetRGB(Dataset[torch.Tensor]):
 
         # Use the given root to find the images path
         # It returns a list of images
-        self.images = find_images(roots)
+        self.images = (
+            [Path(path) for path in image_paths]
+            if image_paths is not None
+            else find_images(roots)
+        )
         if not self.images:
             raise FileNotFoundError(f"No supported images found in {roots!r}")   
         

@@ -15,7 +15,7 @@ from torch.utils.data import DataLoader
 # This command move the execution path from ./src/scripts/train.py to ./src so that the sibling src package can be resolved.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.dataset import ImagePatchDatasetGray
+from src.dataset import ImagePatchDatasetGray, split_image_paths
 from src.diffusion import GaussianDiffusion
 from src.model import TimeConditionedUNet, UNetConfig
 from src.noise_scheduler import LinearGaussianSchedule
@@ -26,6 +26,22 @@ def resolve_device(name: str) -> torch.device:
         return torch.device(name)
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
+def validate(diffusion: GaussianDiffusion, loader: DataLoader[torch.Tensor], device: torch.device) -> float:
+    """Calculate mean validation MSE with no gradients and one forward pass."""
+    was_training = diffusion.model.training
+    diffusion.model.eval()
+    total_loss = 0.0
+    total_items = 0
+    try:
+        with torch.no_grad():
+            for clean in loader:
+                clean = clean.to(device, non_blocking=True)
+                loss = diffusion.training_loss(clean)
+                total_loss += loss.item() * clean.shape[0]
+                total_items += clean.shape[0]
+    finally:
+        diffusion.model.train(was_training)
+    return total_loss / max(total_items, 1)
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -39,7 +55,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--iterations", type=int, default=30000)
     parser.add_argument("--learning-rate", type=float, default=1e-4)
     parser.add_argument("--checkpoint-dir", default="checkpoints")
-    parser.add_argument("--save-every", type=int, default=500)
+    parser.add_argument("--val-rate", type=int, default=10)
+    parser.add_argument("--early-stopping-patience", type=int, default=10)
     parser.add_argument("--device", default="auto")
     parser.add_argument("--seed", type=int, default=1234)
     return parser
@@ -55,9 +72,14 @@ def main() -> None:
 
     device = resolve_device(args.device)
 
-    # Create the dataset and dataloader
-    dataset = ImagePatchDatasetGray(data_root, args.patch_size, args.patches_per_image, augment=True)
-    loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=True, num_workers=args.workers, drop_last=True, pin_memory=device.type == "cuda")
+    # Create the dataset and dataloader for train and validation
+    train_paths, val_paths = split_image_paths(data_root, validation_fraction=0.15, seed=args.seed)
+
+    train_dataset = ImagePatchDatasetGray(data_root, args.patch_size, args.patches_per_image, augment=True, image_paths=train_paths)
+    val_dataset = ImagePatchDatasetGray(data_root, args.patch_size, args.patches_per_image, augment=False, image_paths=val_paths)
+
+    train_loader = DataLoader(train_dataset, batch_size=args.batch_size, shuffle=True, num_workers=args.workers, drop_last=True, pin_memory=device.type == "cuda")
+    val_loader = DataLoader(val_dataset, batch_size=args.batch_size, shuffle=False, num_workers=args.workers, drop_last=True, pin_memory=device.type == "cuda")
 
     # Create the model, diffusion process, and optimizer
     model_config = UNetConfig()
@@ -70,9 +92,12 @@ def main() -> None:
     output_dir = Path(args.checkpoint_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    iterator = iter(loader)
+    iterator = iter(train_loader)
     model.train()
     start = time()
+
+    best_validation_loss = float("inf")
+    epochs_without_improvement = 0
     with open("loss.csv", "w") as f:
         f.write("step,loss\n")
         for step in range(1, args.iterations + 1):
@@ -80,7 +105,7 @@ def main() -> None:
             try:
                 clean = next(iterator)
             except StopIteration:
-                iterator = iter(loader)
+                iterator = iter(train_loader)
                 clean = next(iterator)
 
             clean = clean.to(device, non_blocking=True)
@@ -98,9 +123,23 @@ def main() -> None:
             if step == 1 or step % 100 == 0:
                 f.flush()
                 print(f"step={step}/{args.iterations} | Train loss={loss.item():.6f} | Time: {time()-start:.2f}", flush=True)
-            if step % args.save_every == 0:
-                save_checkpoint(output_dir / "checkpoint_latest.pt", model, optimizer, step, {"model": model_config.__dict__, "steps": args.steps, "sigma_max": args.sigma_max})
-                    
+
+            if step % args.val_rate == 0:
+                validation_loss = validate(diffusion, val_loader, device)
+
+                if validation_loss < best_validation_loss:
+                    best_validation_loss = validation_loss
+                    epochs_without_improvement = 0
+                    save_checkpoint(output_dir / "val_best.pt", model, optimizer, step, {"model": model_config.__dict__, "steps": args.steps, "sigma_max": args.sigma_max})
+                else:
+                    epochs_without_improvement += 1
+
+                print(f"step={step}/{args.iterations} | Validation loss={validation_loss:.6f} | Best: {best_validation_loss:.6f} | Epochs without improvement: {epochs_without_improvement}", flush=True)
+
+                if epochs_without_improvement >= args.early_stopping_patience:
+                    print(f"early_stopping iteration={step} best_validation_loss={best_validation_loss:.6f}")
+                    return
+    
     save_checkpoint(output_dir / "model_final.pt", model, optimizer, args.iterations, {"model": model_config.__dict__, "steps": args.steps, "sigma_max": args.sigma_max})
     print(f"saved={output_dir / 'model_final.pt'} device={device}")
 
