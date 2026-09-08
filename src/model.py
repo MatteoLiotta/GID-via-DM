@@ -10,12 +10,12 @@ from torch import nn
 
 
 @dataclass
-class UNetConfig:
-    image_channels: int = 1
-    base_channels: int = 128 # 64
-    channel_multipliers: tuple[int, ...] = (1, 2, 4, 8)
-    time_embedding_dim: int = 256
-    dropout: float = 0.0
+class UNetConfig: # Parameters for the U-Net architecture.
+    image_channels: int = 1 # 1 for grayscale images, 3 for RGB images
+    base_channels: int = 128 # Number of channels in the first layer
+    channel_multipliers: tuple[int, ...] = (1, 2, 4, 8) # Multipliers for the number of channels down the U-Net
+    time_embedding_dim: int = 256 # Dimension of the time embedding vector
+    dropout: float = 0.2 # Dropout rate for the convolutional blocks
 
 
 class _TimeEmbedding(nn.Module):
