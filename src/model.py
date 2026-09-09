@@ -13,9 +13,9 @@ from torch import nn
 class UNetConfig: # Parameters for the U-Net architecture.
     image_channels: int = 1 # 1 for grayscale images, 3 for RGB images
     base_channels: int = 64 # Number of channels in the first layer
-    channel_multipliers: tuple[int, ...] = (1, 2, 4) # Multipliers for the number of channels down the U-Net
+    channel_multipliers: tuple[int, ...] = (1, 2, 4, 8, 16) # Multipliers for the number of channels down the U-Net
     time_embedding_dim: int = 256 # Dimension of the time embedding vector
-    dropout: float = 0.2 # Dropout rate for the convolutional blocks
+    dropout: float = 0.15 # Dropout rate for the convolutional blocks
 
 
 class _TimeEmbedding(nn.Module):    
@@ -91,10 +91,18 @@ class _Block(nn.Module):
         self.skip = nn.Conv2d(input_channels, output_channels, 1) if input_channels != output_channels else nn.Identity()
 
     def forward(self, image: torch.Tensor, time: torch.Tensor) -> torch.Tensor:
-        # This is a residual block conditioned on the time
-        #                  ┌── self.first ── + time ──  self.second ──┐
-        # image ───────────┤                                          ├── + ── output
-        #                  └──────────── self.skip ───────────────────┘
+        # This is a residual block conditioned on the time:
+        #
+        #                  ┌──> self.first + time ───> self.second ──┐
+        # image ───────────┤                                         + ─── output
+        #                  └────────────> self.skip ─────────────────┘
+        #
+        # It takes a feature map of the image (first) and sum it with tensor that contains 
+        # the information on timestep (time).
+        # Then it makes a second feature map (skip) that we sum with another transformation 
+        # of the first feature map (second).
+        # In this way the newtork doesn't have to model a complete new image, but it adds some 
+        # changes to the old one.
         hidden = self.first(image) + self.time(time)[:, :, None, None]
         return self.skip(image) + self.second(hidden)
 
@@ -104,20 +112,37 @@ class TimeConditionedUNet(nn.Module):
 
     def __init__(self, config: UNetConfig | None = None) -> None:
         super().__init__()
+
+        # Import the configuration
         self.config = config or UNetConfig()
-        if self.config.image_channels != 1:
-            raise ValueError("This denoiser is configured for grayscale images (1 channel)")
+
+        # Define the numbers of channels down the U-net
         channels = [self.config.base_channels * multiplier for multiplier in self.config.channel_multipliers]
+
+        # Save the time dimension and the new tensor that contain the sinusoidal version of the timestep
+        # It will then transformed in a more comprehensive information for the net with 2 linear layers
         time_dim = self.config.time_embedding_dim
-        self.time = nn.Sequential(_TimeEmbedding(self.config.base_channels), nn.Linear(self.config.base_channels, time_dim), nn.SiLU(), nn.Linear(time_dim, time_dim))
+        self.time = nn.Sequential(_TimeEmbedding(self.config.base_channels), 
+                                  nn.Linear(self.config.base_channels, time_dim), 
+                                  nn.SiLU(), 
+                                  nn.Linear(time_dim, time_dim))
+
+        # First transformation [B, 1, H, W] -> [B, 128, H, W]
         self.input = nn.Conv2d(self.config.image_channels, channels[0], 3, padding=1)
+
+        # We add 3 more downsampling levels [B, 128, H, W] -> [B, 256, H/2, W/2] -> [B, 512, H/4, W/4]
         self.down = nn.ModuleList()
         for current, output in zip(channels, channels[1:]):
-            self.down.append(nn.ModuleList([_Block(current, current, time_dim, self.config.dropout), nn.Conv2d(current, output, 4, stride=2, padding=1)]))
+            self.down.append(nn.ModuleList([_Block(current, current, time_dim, self.config.dropout), 
+                                            nn.Conv2d(current, output, 4, stride=2, padding=1)]))
+
         self.middle = _Block(channels[-1], channels[-1], time_dim, self.config.dropout)
+
         self.up = nn.ModuleList()
         for current, skip in zip(reversed(channels[:-1]), reversed(channels[1:])):
-            self.up.append(nn.ModuleList([nn.ConvTranspose2d(skip, current, 4, stride=2, padding=1), _Block(current * 2, current, time_dim, self.config.dropout)]))
+            self.up.append(nn.ModuleList([nn.ConvTranspose2d(skip, current, 4, stride=2, padding=1),
+                                          _Block(current * 2, current, time_dim, self.config.dropout)]))
+
         self.output = nn.Sequential(
             nn.GroupNorm(8, channels[0]),
             nn.SiLU(),
