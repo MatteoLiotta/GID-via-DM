@@ -68,9 +68,9 @@ class _Block(nn.Module):
         # + Split and normilize the input channels in 8
         # + It use SiLu as activation function
         # + Convolutional with a kernel of 3x3 and a padding of 1
-        self.first = nn.Sequential(nn.GroupNorm(8, input_channels), 
-                                   nn.SiLU(), 
-                                   nn.Conv2d(input_channels, output_channels, 3, padding=1))
+        self.norm1 = nn.GroupNorm(8, input_channels)
+        self.act1 = nn.SiLU()
+        self.conv1 = nn.Conv2d(input_channels, output_channels, 3, padding=1)
 
         # It change the time dimension in something compresible to the U-Net
         self.time = nn.Linear(time_dim, output_channels)
@@ -82,10 +82,10 @@ class _Block(nn.Module):
         # + Convolutional with a kernel of 3x3 and a padding of 1. 
         #
         # Here the number of channels is the same in input as output
-        self.second = nn.Sequential(nn.GroupNorm(8, output_channels), 
-                                    nn.SiLU(), 
-                                    nn.Dropout(dropout), 
-                                    nn.Conv2d(output_channels, output_channels, 3, padding=1))
+        self.norm2 = nn.GroupNorm(8, output_channels)
+        self.act2 = nn.SiLU()
+        self.dropout = nn.Dropout(dropout)
+        self.conv2 = nn.Conv2d(output_channels, output_channels, 3, padding=1)
 
         # It ensure that the channels are summable
         self.skip = nn.Conv2d(input_channels, output_channels, 1) if input_channels != output_channels else nn.Identity()
@@ -103,8 +103,13 @@ class _Block(nn.Module):
         # of the first feature map (second).
         # In this way the newtork doesn't have to model a complete new image, but it adds some 
         # changes to the old one.
-        hidden = self.first(image) + self.time(time)[:, :, None, None]
-        return self.skip(image) + self.second(hidden)
+        hidden = self.conv1(self.act1(self.norm1(image)))
+
+        hidden_norm = self.norm2(hidden)
+        time_emb = self.time(time)[:, :, None, None]
+        hidden_out = self.conv2(self.dropout(self.act2(hidden_norm + time_emb)))
+        
+        return self.skip(image) + hidden_out
 
 
 class TimeConditionedUNet(nn.Module):
@@ -122,8 +127,8 @@ class TimeConditionedUNet(nn.Module):
         # Save the time dimension and the new tensor that contain the sinusoidal version of the timestep
         # It will then transformed in a more comprehensive information for the net with 2 linear layers
         time_dim = self.config.time_embedding_dim
-        self.time = nn.Sequential(_TimeEmbedding(self.config.base_channels), 
-                                  nn.Linear(self.config.base_channels, time_dim), 
+        self.time = nn.Sequential(_TimeEmbedding(time_dim), 
+                                  nn.Linear(time_dim, time_dim), 
                                   nn.SiLU(), 
                                   nn.Linear(time_dim, time_dim))
 
