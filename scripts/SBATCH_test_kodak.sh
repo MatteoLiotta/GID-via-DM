@@ -21,5 +21,5 @@ source ../projenv/bin/activate
 # module load python/3.10
 echo "Starting"
 # python -u download_coco.py
-python -u inference.py --checkpoint checkpoints/val_best.pt --input ../Testing/Kodak --output-dir TEST/Kodak --deterministic # --already_noisy
+python -u inference.py --checkpoint checkpoints/model_final.pt --input ../Testing/Kodak --output-dir TEST/Kodak #--deterministic # --already_noisy
 
