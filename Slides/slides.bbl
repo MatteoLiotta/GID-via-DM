@@ -1,0 +1,8 @@
+\begin{thebibliography}{1}
+
+\bibitem{coco}
+Tsung-Yi Lin, Michael Maire, Serge Belongie, Lubomir Bourdev, Ross Girshick, James Hays, Pietro Perona, Deva Ramanan, C.~Lawrence Zitnick, and Piotr Doll{\'a}r.
+\newblock Microsoft coco: Common objects in context.
+\newblock In {\em European Conference on Computer Vision (ECCV)}, 2014.
+
+\end{thebibliography}
