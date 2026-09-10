@@ -805,6 +805,86 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
 
 \end{figure}
 
+\end{frame}
+
+
+% ---------- Slide ----------
+\begin{frame}[plain]
+\footnotesize
+
+\footnotesize
+\begin{figure}[t]
+    \centering
+
+    \makebox[0.25\linewidth][c]{\tiny \textcolor{red}{$Original$}}%
+    \makebox[0.25\linewidth][c]{\tiny \boxedblue{$Noise\ \sigma=25$}}%
+    \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 1$}}}%
+    \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 2$}}}%
+
+    \begin{subfigure}{0.25\linewidth}
+        \setlength{\fboxsep}{0pt}
+        \setlength{\fboxrule}{0.5pt}
+        \fcolorbox{red}{white}{\includegraphics[
+            width=\dimexpr\linewidth-2\fboxrule\relax
+        ]{../Testing/KodakBN/bn/kodim06.png}}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim06_noisy.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim06_denoised.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim06_denoised.png}
+    \end{subfigure}
+
+\end{figure}
+\vspace{-0.7cm}
+
+\begin{figure}[t]
+    \centering
+
+    \begin{subfigure}{0.25\linewidth}
+        \setlength{\fboxsep}{0pt}
+        \setlength{\fboxrule}{0.5pt}
+        \fcolorbox{red}{white}{\includegraphics[
+            width=\dimexpr\linewidth-2\fboxrule\relax
+        ]{../Testing/KodakBN/bn/kodim13.png}}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim13_noisy.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim13_denoised.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim13_denoised.png}
+    \end{subfigure}
+
+\end{figure}
+
+\vspace{-0.7cm}
+\begin{figure}[t]
+    \centering
+    
+    \begin{subfigure}{0.25\linewidth}
+        \setlength{\fboxsep}{0pt}
+        \setlength{\fboxrule}{0.5pt}
+        \fcolorbox{red}{white}{\includegraphics[
+            width=\dimexpr\linewidth-2\fboxrule\relax
+        ]{../Testing/KodakBN/bn/kodim05.png}}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim05_noisy.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim05_denoised.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim05_denoised.png}
+    \end{subfigure}
+
+\end{figure}
 
 \end{frame}
 
