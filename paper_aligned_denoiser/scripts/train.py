@@ -40,7 +40,7 @@ def resolve_device(name: str) -> torch.device:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", default="data/Dataset")
+    parser.add_argument("--data", default="../../scripts/data/Dataset")
     parser.add_argument("--patch-size", type=int, default=128)
     parser.add_argument("--patches-per-image", type=int, default=4)
     parser.add_argument("--batch-size", type=int, default=32, help="Paper setting: 32")
@@ -57,13 +57,13 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Defaults to N=20 for sigma=25 and N=40 for sigma=50",
     )
-    parser.add_argument("--iterations", type=int, default=100_000)
+    parser.add_argument("--iterations", type=int, default=10_000)
     parser.add_argument("--learning-rate", type=float, default=1e-4)
     parser.add_argument("--gradient-accumulation", type=int, default=1)
     parser.add_argument("--amp", action="store_true", help="Use CUDA mixed precision")
     parser.add_argument("--checkpoint-dir", default="checkpoints")
     parser.add_argument("--checkpoint-interval", type=int, default=1_000)
-    parser.add_argument("--validation-interval", type=int, default=1_000)
+    parser.add_argument("--validation-interval", type=int, default=500)
     parser.add_argument("--early-stopping-patience", type=int, default=20)
     parser.add_argument("--log-interval", type=int, default=100)
     parser.add_argument("--resume", default=None)

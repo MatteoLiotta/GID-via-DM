@@ -13,12 +13,12 @@ from torch.nn import functional as F
 class UNetConfig: # Parameters for the U-Net architecture.
     image_channels: int = 1 # 1 for grayscale images, 3 for RGB images
     base_channels: int = 64 # Number of channels in the first layer
-    channel_multipliers: tuple[int, ...] = (1, 2, 4, ) # Multipliers for the number of channels down the U-Net
-    blocks_per_level: int = 1
+    channel_multipliers: tuple[int, ...] = (1, 2, 4, 8,) # Multipliers for the number of channels down the U-Net
+    blocks_per_level: int = 2
     time_embedding_dim: int = 256 # Dimension of the time embedding vector
     dropout: float = 0.15 # Dropout rate for the convolutional blocks
     norm_groups: int = 8
-    attention_heads: int = 4
+    attention_heads: int = 64
     attention_head_dim: int = 16
 
 def _group_count(channels: int, requested: int) -> int:

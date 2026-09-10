@@ -79,8 +79,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--steps", type=int, default=40)
-    parser.add_argument("--sigma-max", type=float, default=0.1)
-    parser.add_argument("--iterations", type=int, default=2000)
+    parser.add_argument("--sigma-max", type=float, default=0.392)
+    parser.add_argument("--iterations", type=int, default=20000)
     parser.add_argument("--learning-rate", type=float, default=1e-4)
     parser.add_argument("--amp", action="store_true")
     parser.add_argument("--checkpoint-dir", default="checkpoints")
@@ -88,6 +88,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--early-stopping-patience", type=int, default=2)
     parser.add_argument("--device", default="auto")
     parser.add_argument("--seed", type=int, default=1234)
+    parser.add_argument("--resume", default=None)
+    parser.add_argument("--start-step",type=int, default=1)
     return parser
 
 
@@ -141,6 +143,26 @@ def main() -> None:
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
     scaler = torch.amp.GradScaler(enabled=amp_enabled)
 
+    # Resume training
+    start_step = args.start_step if args.start_step is not None else 1
+
+    if args.resume:
+        checkpoint = torch.load(args.resume, map_location=device)
+        model.load_state_dict(checkpoint["model"])
+        optimizer.load_state_dict(checkpoint["optimizer"])
+    
+        if "scaler" in checkpoint:
+            scaler.load_state_dict(checkpoint["scaler"])
+    
+        # Automatically continue from checkpoint unless manually specified
+        if args.start_step is None:
+            start_step = checkpoint["step"] + 1
+
+            print(
+                f"Loaded checkpoint: {args.resume} | starting from step {start_step}",
+                flush=True,
+            )
+
     # Set up the output directory and start training
     output_dir = Path(args.checkpoint_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -160,7 +182,8 @@ def main() -> None:
         writer.writeheader()   
 
         model.train()     
-        for step in range(1, args.iterations + 1):
+        #for step in range(1, args.iterations + 1):
+        for step in range(start_step, args.iterations + 1):
 
             try:
                 clean = next(iterator)

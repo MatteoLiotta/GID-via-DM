@@ -14,7 +14,7 @@
 echo "Job ID: $SLURM_JOB_ID"
 echo "Processing Batch: $BATCH_NUM"
 
-source ../projenv/bin/activate
+source ../../projenv/bin/activate
 # pip install -r ../requirements.txt
 # pip install fiftyone
 
