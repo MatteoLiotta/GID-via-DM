@@ -648,7 +648,7 @@ $$f(x_{t+1}, t+1; \theta) \approx \mathbf{E}[x_0 | x_{t+1}]$$
 \vspace{0.1cm}
 \begin{frame}{\color{Muted} Images and convolution \hfill {\footnotesize \textit{\boxedgray{Model}}}}
 \footnotesize
-Each block of the U-Net comprise a convolution layer
+Each U-Net block processes image features through convolutional layers.
 
 \begin{figure}
     \centering
@@ -657,7 +657,7 @@ Each block of the U-Net comprise a convolution layer
     }
 \end{figure}
 
-However, U-Net receives $x_t$ in input, but the about of noise \textbf{depends on $t$}; that input has to be converted in something the U-Net might use.
+However, U-Net receives $x_t$ in input, but the amount of noise \textbf{depends on $t$}; that input has to be converted in something the U-Net might use.
 
 \end{frame}
 
@@ -706,6 +706,188 @@ $$e_{2i}(t)=sin(\omega_i t),\ e_{2i+1}(t)=cos(\omega_i t),\quad\quad i\in \left\
     \noindent
     \textcolor{Muted!70}{\footnotesize \quad \quad  Understanding $f$ capabilities, observing results over different parameter choices. \\}
     
+\end{frame}
+
+
+% ---------- Slide ----------
+\vspace{0.1cm}
+\begin{frame}{\color{Muted} Training procedure and loss measures \hfill {\footnotesize \textit{\boxedgray{Experiments}}}}
+\small
+
+The training of the $\approx 60M$ parameters is done using the \boxedblue{COCO} dataset, by cropping portions of images, performing random 128×128 cropped patches. 
+
+\vspace{0.5cm}
+This lead to never seeing the same image twice, and therefore to a better generalization of the model.
+
+\vspace{0.5cm}
+We proposed the usage of \textbf{different choices of the amount} of noise and we do propose the \boxedblue{visualization} of model reconstruction.
+
+\vspace{0.5cm}
+Finally, we try to see also how the model reacts to \boxedblue{real world noisy images}, assuming $x_T = y$, and see Gaussian Noise Model limitations.
+\end{frame}
+
+
+% ---------- Slide ----------
+\begin{frame}[plain]
+\footnotesize
+
+\footnotesize
+\begin{figure}[t]
+    \centering
+
+    \makebox[0.25\linewidth][c]{\tiny \textcolor{red}{$Original$}}%
+    \makebox[0.25\linewidth][c]{\tiny \boxedblue{$Noise\ \sigma=25$}}%
+    \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 1$}}}%
+    \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 2$}}}%
+
+    \begin{subfigure}{0.25\linewidth}
+        \setlength{\fboxsep}{0pt}
+        \setlength{\fboxrule}{0.5pt}
+        \fcolorbox{red}{white}{\includegraphics[
+            width=\dimexpr\linewidth-2\fboxrule\relax
+        ]{../Testing/KodakBN/bn/kodim08.png}}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim08_noisy.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim08_denoised.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim08_denoised.png}
+    \end{subfigure}
+
+\end{figure}
+\vspace{-0.7cm}
+
+\begin{figure}[t]
+    \centering
+
+    \begin{subfigure}{0.25\linewidth}
+        \setlength{\fboxsep}{0pt}
+        \setlength{\fboxrule}{0.5pt}
+        \fcolorbox{red}{white}{\includegraphics[
+            width=\dimexpr\linewidth-2\fboxrule\relax
+        ]{../Testing/KodakBN/bn/kodim21.png}}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim21_noisy.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim21_denoised.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim21_denoised.png}
+    \end{subfigure}
+
+\end{figure}
+
+\vspace{-0.7cm}
+\begin{figure}[t]
+    \centering
+    
+    \begin{subfigure}{0.25\linewidth}
+        \setlength{\fboxsep}{0pt}
+        \setlength{\fboxrule}{0.5pt}
+        \fcolorbox{red}{white}{\includegraphics[
+            width=\dimexpr\linewidth-2\fboxrule\relax
+        ]{../Testing/KodakBN/bn/kodim01.png}}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim01_noisy.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim01_denoised.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing result/kodim01_denoised.png}
+    \end{subfigure}
+
+\end{figure}
+
+
+\end{frame}
+
+
+% ---------- Slide ----------
+\begin{frame}[plain]
+\footnotesize
+
+\footnotesize
+\begin{figure}[t]
+    \centering
+
+    \makebox[0.25\linewidth][c]{\tiny \textcolor{red}{$Original$}}%
+    \makebox[0.25\linewidth][c]{\tiny \boxedblue{$Noise\ \sigma=25$}}%
+    \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 1$}}}%
+    \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 2$}}}%
+
+    \begin{subfigure}{0.25\linewidth}
+        \setlength{\fboxsep}{0pt}
+        \setlength{\fboxrule}{0.5pt}
+        \fcolorbox{red}{white}{\includegraphics[
+            width=\dimexpr\linewidth-2\fboxrule\relax
+        ]{../Testing/Kodak/kodim08.png}}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim08_noisy.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim08_denoised.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim08_denoised.png}
+    \end{subfigure}
+
+\end{figure}
+\vspace{-0.7cm}
+
+\begin{figure}[t]
+    \centering
+
+    \begin{subfigure}{0.25\linewidth}
+        \setlength{\fboxsep}{0pt}
+        \setlength{\fboxrule}{0.5pt}
+        \fcolorbox{red}{white}{\includegraphics[
+            width=\dimexpr\linewidth-2\fboxrule\relax
+        ]{../Testing/Kodak/kodim21.png}}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim21_noisy.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim21_denoised.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim21_denoised.png}
+    \end{subfigure}
+
+\end{figure}
+
+\vspace{-0.7cm}
+\begin{figure}[t]
+    \centering
+    
+    \begin{subfigure}{0.25\linewidth}
+        \setlength{\fboxsep}{0pt}
+        \setlength{\fboxrule}{0.5pt}
+        \fcolorbox{red}{white}{\includegraphics[
+            width=\dimexpr\linewidth-2\fboxrule\relax
+        ]{../Testing/Kodak/kodim01.png}}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim01_noisy.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim01_denoised.png}
+    \end{subfigure}%
+    \begin{subfigure}{0.25\linewidth}
+        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim01_denoised.png}
+    \end{subfigure}
+
+\end{figure}
+
+
 \end{frame}
 
 
