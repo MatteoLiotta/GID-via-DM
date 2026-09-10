@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Train the grayscale Gaussian denoiser."""
 
+# Sistemare csv
+# Salvare qualche imamgine di validation ogni tot
+# Controllare il load di un checkpoint per il nuovo parametro scaler
+
 from __future__ import annotations
 
 import argparse
 import random
 import sys
+import csv
 from time import time
 from pathlib import Path
 
@@ -19,54 +24,52 @@ from src.dataset import ImagePatchDatasetGray, split_image_paths
 from src.diffusion import GaussianDiffusion
 from src.model import TimeConditionedUNet, UNetConfig
 from src.noise_scheduler import LinearGaussianSchedule
-from src.utils import save_checkpoint
+from src.utils import save_checkpoint, psnr, structural_similarity, per_image_mse
 
 def resolve_device(name: str) -> torch.device:
     if name != "auto":
         return torch.device(name)
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-def validate(diffusion: GaussianDiffusion, loader: DataLoader[torch.Tensor], device: torch.device) -> tuple[float, float, float]:
-    """Calculate mean validation MSE with no gradients and one forward pass."""
+@torch.no_grad()
+def validate(
+    diffusion: GaussianDiffusion,
+    loader: DataLoader,
+    device: torch.device,
+    seed: int,
+    amp_enabled: bool,
+) -> tuple[float, float, float]:
     was_training = diffusion.model.training
     diffusion.model.eval()
-
-    total_loss = 0.0
+    generator = torch.Generator(device=device).manual_seed(seed)
+    total_mse = 0.0
+    total_psnr = 0.0
     total_ssim = 0.0
     total_items = 0
 
     try:
-        with torch.no_grad():
-            for clean in loader:
-                clean = clean.to(device, non_blocking=True)
-
-                loss, _, ssim_value = diffusion.training_loss(clean)
-
-                batch_size = clean.shape[0]
-
-                # Media pesata della MSE
-                total_loss += loss.item() * batch_size
-
-                # SSIM è già la media delle immagini del batch
-                total_ssim += ssim_value * batch_size
-
-                total_items += batch_size
-
+        for batch_index, clean in enumerate(loader):
+            clean = clean.to(device, non_blocking=True)
+            batch = clean.shape[0]
+            offset = batch_index * loader.batch_size
+            timesteps = (
+                torch.arange(offset, offset + batch, device=device) % diffusion.schedule.steps
+            ) + 1
+            with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=amp_enabled):
+                _, prediction, _, _ = diffusion.training_loss(clean, timesteps, generator)
+            prediction = prediction.float()
+            clean = clean.float()
+            total_mse += per_image_mse(prediction, clean).sum().item()
+            total_psnr += psnr(prediction, clean).sum().item()
+            total_ssim += structural_similarity(
+                prediction.clamp(-1.0, 1.0), clean
+            ).sum().item()
+            total_items += batch
     finally:
         diffusion.model.train(was_training)
 
-    mean_loss = total_loss / max(total_items, 1)
-    mean_ssim = total_ssim / max(total_items, 1)
-
-    # PSNR calcolato dalla MSE media globale
-    if mean_loss == 0:
-        mean_psnr = float("inf")
-    else:
-        mean_psnr = 10.0 * torch.log10(
-            torch.tensor(4.0 / mean_loss)
-        ).item()
-
-    return mean_loss, mean_psnr, mean_ssim
+    denominator = max(total_items, 1)
+    return total_mse / denominator, total_psnr / denominator, total_ssim / denominator
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -79,6 +82,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--sigma-max", type=float, default=0.1)
     parser.add_argument("--iterations", type=int, default=2000)
     parser.add_argument("--learning-rate", type=float, default=1e-4)
+    parser.add_argument("--amp", action="store_true")
     parser.add_argument("--checkpoint-dir", default="checkpoints")
     parser.add_argument("--val-rate", type=int, default=2000)
     parser.add_argument("--early-stopping-patience", type=int, default=2)
@@ -96,6 +100,9 @@ def main() -> None:
     data_root = Path(args.data)
 
     device = resolve_device(args.device)
+    amp_enabled = bool(args.amp and device.type == "cuda")
+    if args.amp and not amp_enabled:
+        print("warning: --amp requested without CUDA; continuing in float32", flush=True)
 
     # Create the dataset and dataloader for train and validation
     train_paths, val_paths = split_image_paths(data_root, validation_fraction=0.15, seed=args.seed)
@@ -115,14 +122,16 @@ def main() -> None:
                               batch_size=args.batch_size, 
                               shuffle=True, 
                               num_workers=args.workers, 
-                              drop_last=True, 
-                              pin_memory=device.type == "cuda")
+                              drop_last=False, 
+                              pin_memory=device.type == "cuda",
+                              persistent_workers=args.workers > 0,)
     val_loader = DataLoader(val_dataset, 
                             batch_size=args.batch_size, 
                             shuffle=False, 
                             num_workers=args.workers, 
                             drop_last=False, 
-                            pin_memory=device.type == "cuda")
+                            pin_memory=device.type == "cuda",
+                            persistent_workers=args.workers > 0,)
 
     # Create the model, diffusion process, and optimizer
     model_config = UNetConfig()
@@ -130,19 +139,27 @@ def main() -> None:
     schedule = LinearGaussianSchedule(args.steps, args.sigma_max)
     diffusion = GaussianDiffusion(model, schedule)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
+    scaler = torch.amp.GradScaler(enabled=amp_enabled)
 
     # Set up the output directory and start training
     output_dir = Path(args.checkpoint_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     iterator = iter(train_loader)
-    model.train()
-    start = time()
+    
 
+    fieldnames = ["step", "train_loss", "train_psnr", "train_ssmi", "val_loss", "val_psnr", "val_ssim"]
+
+    stop_early = False
     best_validation_loss = float("inf")
     epochs_without_improvement = 0
-    with open("loss.csv", "w") as f:
-        f.write("step,loss,psnr,ssmi\n")
+
+    start = time()
+    with open("loss.csv", "w", newline="",  buffering=1) as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()   
+
+        model.train()     
         for step in range(1, args.iterations + 1):
 
             try:
@@ -155,25 +172,53 @@ def main() -> None:
 
             optimizer.zero_grad(set_to_none=True)
 
-            loss, psnr_value, ssmi_value = diffusion.training_loss(clean)
-            loss.backward()
-            f.write(f"{step},{loss.item()},{psnr_value},{ssmi_value}\n")
+            with torch.autocast(
+                                device_type=device.type,
+                                dtype=torch.float16,
+                                enabled=amp_enabled,
+                            ):
+                                loss, prediction, _, _ = diffusion.training_loss(clean)
+
+            scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
 
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            scaler.step(optimizer)
+            scaler.update()
 
-            optimizer.step()
+            with torch.no_grad():
+                psnr_value = psnr(prediction.float(), clean.float()).mean().item()
+                ssmi_value = structural_similarity(
+                    prediction.float().clamp(-1.0, 1.0),
+                    clean.float(),
+                ).mean().item()
+
+            row: dict[str, object] = {
+                "step": step,
+                "train_loss": loss.item(),
+                "train_psnr": psnr_value,
+                "train_ssmi": ssmi_value,
+                "val_loss": "",
+                "val_psnr": "",
+                "val_ssim": "",
+            }
 
             if step == 1 or step % 100 == 0:
-                f.flush()
                 print(f"step={step}/{args.iterations} | Train loss={loss.item():.6f} | PSNR={psnr_value:.6f} | SSMI={ssmi_value:.6f} | Time: {time()-start:.2f}", flush=True)
 
             if step % args.val_rate == 0:
-                validation_loss, validation_psnr, validation_ssim = validate(diffusion, val_loader, device)
+                validation_loss, validation_psnr, validation_ssim = validate(diffusion, val_loader, device, args.seed + 1, amp_enabled)
+
+                row.update(
+                    val_loss=validation_loss,
+                    val_psnr=validation_psnr,
+                    val_ssim=validation_ssim,
+                )
 
                 if validation_loss < best_validation_loss:
                     best_validation_loss = validation_loss
                     epochs_without_improvement = 0
-                    save_checkpoint(output_dir / "val_best.pt", model, optimizer, step, {"model": model_config.__dict__, "steps": args.steps, "sigma_max": args.sigma_max})
+                    save_checkpoint(output_dir / "val_best.pt", model, optimizer, step, {"model": model_config.__dict__, "steps": args.steps, "sigma_max": args.sigma_max}, scaler)
                 else:
                     epochs_without_improvement += 1
 
@@ -188,10 +233,16 @@ def main() -> None:
                 )
 
                 if epochs_without_improvement >= args.early_stopping_patience:
-                    print(f"early_stopping iteration={step} best_validation_loss={best_validation_loss:.6f}")
-                    return
+                    stop_early = True
+
+            writer.writerow(row)
+            f.flush()
+
+            if stop_early:
+                print(f"early_stopping step={step}", flush=True)
+                break
     
-    save_checkpoint(output_dir / "model_final.pt", model, optimizer, args.iterations, {"model": model_config.__dict__, "steps": args.steps, "sigma_max": args.sigma_max})
+    save_checkpoint(output_dir / "model_final.pt", model, optimizer, args.iterations, {"model": model_config.__dict__, "steps": args.steps, "sigma_max": args.sigma_max}, scaler)
     print(f"saved={output_dir / 'model_final.pt'} device={device}")
 
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import torch
+from typing import Any, Optional
 
 
 class LinearGaussianSchedule:
@@ -21,13 +22,13 @@ class LinearGaussianSchedule:
         return torch.linspace(0.0, self.sigma_max, self.steps + 1, device=device)
 
     def add_noise(
-        self, clean: torch.Tensor, timesteps: torch.Tensor | None = None
+        self, clean: torch.Tensor, timesteps: torch.Tensor | None = None, generator: Optional[torch.Generator] = None,
     ) -> tuple[torch.Tensor, torch.Tensor]:
         """Create x_t and return the sampled one-based timesteps."""
 
         batch = clean.shape[0] # Get the batch size from the clean tensor
         if timesteps is None: # If timesteps are not provided, sample them randomly
-            timesteps = torch.randint(1, self.steps + 1, (batch,), device=clean.device)
+            timesteps = torch.randint(1, self.steps + 1, (batch,), device=clean.device, generator=generator)
 
         # Check if the timesteps are valid
         if timesteps.shape != (batch,) or (timesteps < 1).any() or (timesteps > self.steps).any():
@@ -42,5 +43,7 @@ class LinearGaussianSchedule:
         # Reshape sigma tensor to match the dimension of the image tensor
         sigma = sigma.view(batch, *([1] * (clean.ndim - 1)))
 
+        noise = torch.randn(clean.shape, device=clean.device, dtype=clean.dtype, generator=generator)
+
         # This is the adding noise step: xt = x0 + sigma_t * N(0,1)
-        return clean + sigma * torch.randn_like(clean), timesteps
+        return clean + sigma * noise, timesteps
