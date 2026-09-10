@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.18.0 (TeX Live 2024)  (format=lualatex 2025.3.4)  9 SEP 2026 15:09
+This is LuaHBTeX, Version 1.18.0 (TeX Live 2024)  (format=lualatex 2025.3.4)  10 SEP 2026 11:40
  restricted system commands enabled.
  file:line:error style messages enabled.
 **/Users/matteoliotta/Desktop/GID-via-DM/Slides/slides
@@ -1779,20 +1779,36 @@ LaTeX Warning: Citation `kodak' on page 6 undefined on input line 358.
 ] [19
 
 ]
-<images/imageUNET.png, id=129, 1445.4pt x 602.25pt>
+<images/images_convolution.png, id=129, 752.8125pt x 301.125pt>
+File: images/images_convolution.png Graphic file (type png)
+<use images/images_convolution.png>
+Package luatex.def Info: images/images_convolution.png  used on input line 662.
+(luatex.def)             Requested size: 245.8342pt x 98.33313pt.
+ [20
+
+<./images/images_convolution.png>]
+<images/timeemb.png, id=135, 752.8125pt x 225.84375pt>
+File: images/timeemb.png Graphic file (type png)
+<use images/timeemb.png>
+Package luatex.def Info: images/timeemb.png  used on input line 683.
+(luatex.def)             Requested size: 245.8342pt x 73.74985pt.
+ [21
+
+<./images/timeemb.png>]
+<images/imageUNET.png, id=142, 1445.4pt x 602.25pt>
 File: images/imageUNET.png Graphic file (type png)
 <use images/imageUNET.png>
-Package luatex.def Info: images/imageUNET.png  used on input line 654.
+Package luatex.def Info: images/imageUNET.png  used on input line 697.
 (luatex.def)             Requested size: 450.69395pt x 187.78912pt.
 
-Overfull \vbox (6.3996pt too high) detected at line 654
+Overfull \vbox (6.3996pt too high) detected at line 697
  []
 
-[20
+[22
 
-<./images/imageUNET.png>] [21
+<./images/imageUNET.png>] [23
 
-] (./slides.bbl) [22
+] (./slides.bbl) [24
 
 ]
 \tf@nav=\write6
@@ -1818,19 +1834,19 @@ Package rerunfilecheck Info: File `slides.out' has not changed.
 )
 
 Here is how much of LuaTeX's memory you used:
- 36474 strings out of 476447
+ 36507 strings out of 476447
  100000,1977958 words of node,token memory allocated
- 3999 words of node memory still in use:
-   22 hlist, 7 vlist, 2 rule, 21 disc, 4 local_par, 78 glue, 54 kern, 17 penalty, 258 glyph, 75 attribute, 65 glue_spec, 75 attribute_list, 4 write, 1 pdf_dest, 20 pdf_colorstack nodes
-   avail lists: 2:1197,3:764,4:314,5:215,6:53,7:1924,8:54,9:493,10:22,11:175
- 57565 multiletter control sequences out of 65536+600000
- 170 fonts using 72473663 bytes
+ 4007 words of node memory still in use:
+   22 hlist, 7 vlist, 2 rule, 21 disc, 4 local_par, 78 glue, 54 kern, 17 penalty, 258 glyph, 77 attribute, 65 glue_spec, 77 attribute_list, 4 write, 1 pdf_dest, 20 pdf_colorstack nodes
+   avail lists: 2:1193,3:764,4:314,5:216,6:53,7:1924,8:63,9:493,10:22,11:175
+ 57588 multiletter control sequences out of 65536+600000
+ 170 fonts using 72473919 bytes
  128i,15n,128p,422b,874s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm/lmroman10-bold.otf></usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm/lmroman10-regular.otf></usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm/lmmono9-regular.otf></usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf><./fonts/GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf><./fonts/GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf><./fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf><./fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf>
-Output written on slides.pdf (22 pages, 2728144 bytes).
+Output written on slides.pdf (24 pages, 2779914 bytes).
 
-PDF statistics: 214 PDF objects out of 1000 (max. 8388607)
- 145 compressed objects within 2 object streams
- 46 named destinations out of 1000 (max. 131072)
+PDF statistics: 226 PDF objects out of 1000 (max. 8388607)
+ 153 compressed objects within 2 object streams
+ 50 named destinations out of 1000 (max. 131072)
  16 words of extra memory for PDF output out of 10000 (max. 100000000)
 

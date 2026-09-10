@@ -627,21 +627,64 @@ Where:
     
 \end{frame}
 
-
 % ---------- Slide ----------
 \vspace{0.1cm}
-\begin{frame}{\color{Muted} The model $f$\hfill {\footnotesize \textit{\boxedgray{Gaussian Noise Model}}}}
+\begin{frame}{\color{Muted} The model $f$\hfill {\footnotesize \textit{\boxedgray{Model}}}}
 \small
 
 The model $f$ is a \boxedblue{U-Net} architecture, which takes as input the noisy image at step $t$ and outputs the \textbf{extimate} of the \boxedblue{original image}:
 $$f(x_{t+1}, t+1; \theta) \approx \mathbf{E}[x_0 | x_{t+1}]$$
+
+\vspace{0.5cm}We used a \boxedblue{U-Net} with 
+\begin{itemize}
+\item 4 downsampling blocks.
+\item 4 upsampling blocks.
+\item skip connections between corresponding blocks.
+\item Alongside channel progression, we include \boxedblue{time embedding}.
+\end{itemize} 
 \end{frame}
-
-
 
 % ---------- Slide ----------
 \vspace{0.1cm}
-\begin{frame}{\color{Muted} The model $f$: using a UNET \hfill {\footnotesize \textit{\boxedgray{Gaussian Noise Model}}}}
+\begin{frame}{\color{Muted} Images and convolution \hfill {\footnotesize \textit{\boxedgray{Model}}}}
+\footnotesize
+Each block of the U-Net comprise a convolution layer
+
+\begin{figure}
+    \centering
+    \makebox[\linewidth][c]{%
+        \includegraphics[width=0.6\linewidth]{images/images_convolution.png}
+    }
+\end{figure}
+
+However, U-Net receives $x_t$ in input, but the about of noise \textbf{depends on $t$}; that input has to be converted in something the U-Net might use.
+
+\end{frame}
+
+% ---------- Slide ----------
+\vspace{0.1cm}
+\begin{frame}{\color{Muted} Time embedding \hfill {\footnotesize \textit{\boxedgray{Model}}}}
+\footnotesize
+
+\vspace{0.5cm}
+The time embedding is how the U-Net learns where it currently is in the diffusion process.
+It is transformed in a vector using \boxedblue{sinusoidal functions}.
+$$t\in \{1\ ,...,\ T\} \quad \longrightarrow \quad  emb(t)\in \mathbb{R}^{d_{emb}}$$
+Where a standard encoding is:
+$$e_{2i}(t)=sin(\omega_i t),\ e_{2i+1}(t)=cos(\omega_i t),\quad\quad i\in \left\{1,...,\frac{d}{2}-1\right\},\ \omega_i=10000^{-i/127}$$
+
+\begin{figure}
+    \centering
+    \makebox[\linewidth][c]{%
+        \includegraphics[width=0.6\linewidth]{images/timeemb.png}
+    }
+\end{figure}
+
+\end{frame}
+
+% ---------- Slide ----------
+\vspace{0.1cm}
+\begin{frame}{\color{Muted} The model $f$: using a UNET \hfill {\footnotesize \textit{\boxedgray{Model}}}}
 \small
 
 \begin{figure}
