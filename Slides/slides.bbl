@@ -1,8 +1,23 @@
 \begin{thebibliography}{1}
 
+\bibitem{apxml_diffusion_unet}
+{ApX Machine Learning}.
+\newblock Architectural considerations for diffusion models (u-net).
+\newblock \url{https://apxml.com/courses/synthetic-data-gans-diffusion/chapter-4-diffusion-models-theory-implementation/diffusion-model-architectures}.
+\newblock Accessed: 2026-09-10.
+
+\bibitem{kodak}
+{Eastman Kodak Company}.
+\newblock Kodak lossless true color image suite (photocd pcd0992), 1993.
+
 \bibitem{coco}
 Tsung-Yi Lin, Michael Maire, Serge Belongie, Lubomir Bourdev, Ross Girshick, James Hays, Pietro Perona, Deva Ramanan, C.~Lawrence Zitnick, and Piotr Doll{\'a}r.
 \newblock Microsoft coco: Common objects in context.
 \newblock In {\em European Conference on Computer Vision (ECCV)}, 2014.
+
+\bibitem{xie2023diffusion}
+Yutong Xie, Mingze Yuan, Bin Dong, and Quanzheng Li.
+\newblock Diffusion model for generative image denoising.
+\newblock {\em arXiv preprint arXiv:2302.02398}, 2023.
 
 \end{thebibliography}
