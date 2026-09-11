@@ -14,7 +14,7 @@
 echo "Job ID: $SLURM_JOB_ID"
 echo "Processing Batch: $BATCH_NUM"
 
-source ../../projenv/bin/activate
+source ../projenv/bin/activate
 # pip install -r ../requirements.txt
 # pip install fiftyone
 
@@ -26,4 +26,3 @@ python -u inference.py --checkpoint checkpoints/val_best.pt --input data/Dataset
 python -u inference.py --checkpoint checkpoints/val_best.pt --input data/Dataset/000000029712.jpg --output-dir TEST --deterministic
 python -u inference.py --checkpoint checkpoints/val_best.pt --input data/Dataset/000000075234.jpg --output-dir TEST --deterministic
 python -u inference.py --checkpoint checkpoints/val_best.pt --input data/Dataset/000000081886.jpg --output-dir TEST --deterministic
-
