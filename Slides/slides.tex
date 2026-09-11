@@ -746,7 +746,7 @@ This lead to never seeing the same image twice, and therefore to a better genera
 %We proposed the usage of \textbf{different choices of the amount} of noise and we do propose the \boxedblue{visualization} of model reconstruction.
 
 \vspace{0.5cm}
-Finally, we try to see also how the model reacts to \boxedblue{real world noisy images}, assuming $x_T = y$, and see Gaussian Noise Model limitations.
+As proposed in the reference paper \cite{xie2023diffusion}, let's visualize result on instances of the Kodak dataset.
 \end{frame}
 
 
@@ -769,7 +769,7 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
         \setlength{\fboxrule}{0.5pt}
         \fcolorbox{red}{white}{\includegraphics[
             width=\dimexpr\linewidth-2\fboxrule\relax
-        ]{../Testing/KodakBN/bn/kodim08.png}}
+        ]{../Testing/KodakBN/kodim08.png}}
     \end{subfigure}%
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim08_noisy.png}
@@ -793,7 +793,7 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
         \setlength{\fboxrule}{0.5pt}
         \fcolorbox{red}{white}{\includegraphics[
             width=\dimexpr\linewidth-2\fboxrule\relax
-        ]{../Testing/KodakBN/bn/kodim21.png}}
+        ]{../Testing/KodakBN/kodim21.png}}
     \end{subfigure}%
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim21_noisy.png}
@@ -817,7 +817,7 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
         \setlength{\fboxrule}{0.5pt}
         \fcolorbox{red}{white}{\includegraphics[
             width=\dimexpr\linewidth-2\fboxrule\relax
-        ]{../Testing/KodakBN/bn/kodim01.png}}
+        ]{../Testing/KodakBN/kodim01.png}}
     \end{subfigure}%
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim01_noisy.png}
@@ -854,7 +854,7 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
         \setlength{\fboxrule}{0.5pt}
         \fcolorbox{red}{white}{\includegraphics[
             width=\dimexpr\linewidth-2\fboxrule\relax
-        ]{../Testing/KodakBN/bn/kodim06.png}}
+        ]{../Testing/KodakBN/kodim06.png}}
     \end{subfigure}%
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim06_noisy.png}
@@ -878,7 +878,7 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
         \setlength{\fboxrule}{0.5pt}
         \fcolorbox{red}{white}{\includegraphics[
             width=\dimexpr\linewidth-2\fboxrule\relax
-        ]{../Testing/KodakBN/bn/kodim13.png}}
+        ]{../Testing/KodakBN/kodim13.png}}
     \end{subfigure}%
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim13_noisy.png}
@@ -902,7 +902,7 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
         \setlength{\fboxrule}{0.5pt}
         \fcolorbox{red}{white}{\includegraphics[
             width=\dimexpr\linewidth-2\fboxrule\relax
-        ]{../Testing/KodakBN/bn/kodim05.png}}
+        ]{../Testing/KodakBN/kodim05.png}}
     \end{subfigure}%
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim05_noisy.png}
@@ -1007,52 +1007,52 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
 
 
 
-% ---------- Slide ----------
-\vspace{0.1cm}
-\begin{frame}[plain]
-\small
+% %% ---------- Slide ----------
+% \vspace{0.1cm}
+% \begin{frame}[plain]
+% \small
 
 
 
-\vspace{0.5cm}
-\begin{figure}[t]
-    \centering
+% \vspace{0.5cm}
+% \begin{figure}[t]
+%     \centering
 
-    \makebox[0.23\linewidth][c]{\tiny \textcolor{red}{$Original$}}%
-    \quad
-    \makebox[0.23\linewidth][c]{\tiny {$Noise\ t=40$}}%
-    \makebox[0.23\linewidth][c]{\tiny {$Noise\ t=30$}}%
-    \makebox[0.23\linewidth][c]{\tiny {$Noise\ t=20$}}%
+%     \makebox[0.23\linewidth][c]{\tiny \textcolor{red}{$Original$}}%
+%     \quad
+%     \makebox[0.23\linewidth][c]{\tiny {$Noise\ t=40$}}%
+%     \makebox[0.23\linewidth][c]{\tiny {$Noise\ t=30$}}%
+%     \makebox[0.23\linewidth][c]{\tiny {$Noise\ t=20$}}%
     
 
-    \begin{subfigure}{0.24\linewidth}
-    \centering
-    \setlength{\fboxsep}{0pt}
-    \setlength{\fboxrule}{0.5pt}
-    \fcolorbox{red}{white}{%
-        \includegraphics[
-            angle=90,
-            width=\dimexpr\linewidth-2\fboxrule\relax
-        ]{./images/IMM009.JPG}%
-    }%
-    \end{subfigure}%
-    \quad 
-    \begin{subfigure}{0.24\linewidth}
-        \centering
-        \includegraphics[angle=90, width=\linewidth]{./images/IMM009.JPG}
-    \end{subfigure}%
-    \begin{subfigure}{0.24\linewidth}
-        \centering
-        \includegraphics[angle=90, width=\linewidth]{./images/IMM009.JPG}
-    \end{subfigure}%
-    \begin{subfigure}{0.24\linewidth}
-        \centering
-        \includegraphics[angle=90, width=\linewidth]{./images/IMM009.JPG}
-    \end{subfigure}
+%     \begin{subfigure}{0.24\linewidth}
+%     \centering
+%     \setlength{\fboxsep}{0pt}
+%     \setlength{\fboxrule}{0.5pt}
+%     \fcolorbox{red}{white}{%
+%         \includegraphics[
+%             angle=90,
+%             width=\dimexpr\linewidth-2\fboxrule\relax
+%         ]{./images/IMM009.JPG}%
+%     }%
+%     \end{subfigure}%
+%     \quad 
+%     \begin{subfigure}{0.24\linewidth}
+%         \centering
+%         \includegraphics[angle=90, width=\linewidth]{./images/IMM009.JPG}
+%     \end{subfigure}%
+%     \begin{subfigure}{0.24\linewidth}
+%         \centering
+%         \includegraphics[angle=90, width=\linewidth]{./images/IMM009.JPG}
+%     \end{subfigure}%
+%     \begin{subfigure}{0.24\linewidth}
+%         \centering
+%         \includegraphics[angle=90, width=\linewidth]{./images/IMM009.JPG}
+%     \end{subfigure}
 
-    \end{figure}
+%     \end{figure}
 
-\end{frame}
+% \end{frame}
 
 
 % ---------- Slide ----------
