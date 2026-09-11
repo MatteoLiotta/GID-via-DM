@@ -197,7 +197,7 @@ Generative Image Denoising via Diffusion Models}
 
 {\small\color{Muted}
 \small
-From a the training of a generative model for image denoising, with different noise assumptions and RGB paper \cite{xie2023diffusion} extension, to real world images testing.}
+Generative model for image denoising, with Gaussian Noise model and\\RGB paper \cite{xie2023diffusion} extension.}
 \vspace{0.5cm}
 
 \vfill
@@ -212,7 +212,7 @@ From a the training of a generative model for image denoising, with different no
     text=Muted,
     align=left,
     font=\scriptsize
-  ] at ([xshift=0.8cm,yshift=0.60cm]current page.south west) {
+  ] at ([xshift=0.8cm,yshift=0.70cm]current page.south west) {
     \textbf{Probabilistic Machine Learning} - Final Project\\
     By \textbf{Matteo Liotta}, \textbf{Davide Martinelli} @
     \textit{Università degli Studi di Trieste}
@@ -222,7 +222,7 @@ From a the training of a generative model for image denoising, with different no
     anchor=south east,
     text=Muted,
     font=\scriptsize\itshape
-  ] at ([xshift=-0.8cm,yshift=0.60cm]current page.south east) {
+  ] at ([xshift=-0.8cm,yshift=0.70cm]current page.south east) {
     September 15, 2026
   };
 \end{tikzpicture}
@@ -244,14 +244,15 @@ From a the training of a generative model for image denoising, with different no
 \vspace{0.5cm}
 \begin{frame}{\color{Muted}Introduction: image denoising}
 \small
+\vspace{0.3cm}
 \boxedblue{Image denoising} is a fundamental task in image processing and
-computer vision, aiming to increasing the quality of an observed, noisy image.
+computer vision. The aiming is to remove the noise out of a real world image.
 \vspace{0.5cm}
 
-But given an image, \textbf{the information carried cannot be deterministically increased}. 
-\vspace{0.5cm}
+%But given an image, \textbf{the information carried cannot be deterministically increased}. 
+%\vspace{0.5cm}
 
-Therefore, we consider the problem in a generative manner: underlying assumption is we're observing the noisier realization of a process which has corrupted our image.
+We consider the problem in a generative manner, where underlying assumption \textbf{is we're observing the noisy realization} of a \textit{process} which has corrupted our image.
 \vspace{0.5cm}
 
 \begin{tcolorbox}[
@@ -271,23 +272,6 @@ Therefore, we consider the problem in a generative manner: underlying assumption
 Consequently, any \textbf{real world image} ({\footnotesize e.g. a 35mm shooted picture}) is a \textbf{good input candidate} for this problem.
 
 \end{tcolorbox}  
-\end{frame}
-
-
-% ---------- Slide ----------
-\vspace{0.5cm}
-\begin{frame}{\color{Muted}Noise model \hfill {\footnotesize \textit{\boxedgray{Introduction}}}}
-\small
-
-\vspace{0.5cm}
-Given a real image $x$, we assume working with only $y$, defined
-as a \boxedblue{noisy image} out of original $x$.
-$$y \gets NoiseModel(x; z,\theta )$$
-
-\vspace{0.5cm}
-And we explore by assuming, for instance, a gaussian Noise Model, where the image $y$ is \textbf{assumed} as noisy realization of $x_0$, cleaner:
-$$y=NoiseModel(x_0; z, \theta) = x_0 + \sigma_t z,\quad z\sim N(0, I)$$
-
 \end{frame}
 
 
@@ -316,6 +300,24 @@ $$y=NoiseModel(x_0; z, \theta) = x_0 + \sigma_t z,\quad z\sim N(0, I)$$
 The target is to start from a noisy image and be able to reconstruct the (assumed) unknown cleaner original.
 
 \end{frame}
+
+% ---------- Slide ----------
+\vspace{0.5cm}
+\begin{frame}{\color{Muted}Noise model \hfill {\footnotesize \textit{\boxedgray{Introduction}}}}
+\small
+
+\vspace{0.5cm}
+Given a real image $x_0$, we assume to be working with only $y$, the \boxedblue{noisy image} out of the original.
+$$y \gets NoiseModel(x_0; z,\theta )$$
+
+\vspace{0.5cm}
+However, the underlying noise model is unknown. We can try to learn specific cases, as the \boxedblue{gaussian Noise Model}:
+$$y=NoiseModel(x_0; z, \theta) = x_0 + \sigma_t z,\quad z\sim N(0, I)$$
+
+\end{frame}
+
+
+
 
 % ---------- Slide ----------
 \vspace{0.1cm}
@@ -350,7 +352,7 @@ The target is to start from a noisy image and be able to reconstruct the (assume
 
 \vspace{0.1cm}
 \begin{itemize}
-    \item \boxedblue{Training} \& \boxedblue{validation}: Microsoft COCO dataset, 2017. Portion of 5K instances. \cite{coco}
+    \item \boxedblue{Training} \& \boxedblue{validation}: Microsoft COCO dataset, 2017. Portion of 5K* instances. \cite{coco}
     \item \boxedblue{Testing}: Kodak dataset, 24 instances. \cite{kodak}
 
 \end{itemize}
@@ -1004,7 +1006,7 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
 
 % ---------- Slide ----------
 \vspace{0.1cm}
-\begin{frame}{\color{Muted} Conclusions }
+\begin{frame}{\color{Muted} Conclusions}
 \small
 
 \vspace{0.5cm}
