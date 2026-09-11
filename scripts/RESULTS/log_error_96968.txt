@@ -1,6 +1,0 @@
-Traceback (most recent call last):
-  File "/u/mliotta/GID-via-DM/scripts/inference.py", line 73, in <module>
-    main()
-  File "/u/mliotta/GID-via-DM/scripts/inference.py", line 65, in main
-    save_image(noisy, output_dir / Path(relative).with_suffix("_noised.png"))
-UnboundLocalError: local variable 'relative' referenced before assignment

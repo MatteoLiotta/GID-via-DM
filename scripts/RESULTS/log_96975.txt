@@ -1,4 +1,0 @@
-Job ID: 96975
-Processing Batch: 
-Starting
-saved=TEST/000000096457.png
