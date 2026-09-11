@@ -285,7 +285,7 @@ Consequently, any \textbf{real world image} ({\footnotesize e.g. a 35mm shooted 
 
     \begin{subfigure}{0.35\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{images/kodim21_noisy.png}
+        \includegraphics[width=\linewidth]{../Testing result/kodim21_noisy.png}
     \end{subfigure}
     \hspace{0.5cm}
     \raisebox{1.5cm}{\small $\rightsquigarrow$}
@@ -297,7 +297,7 @@ Consequently, any \textbf{real world image} ({\footnotesize e.g. a 35mm shooted 
 \end{figure}
 \vspace{0.5cm}
 \footnotesize
-The target is to start from a noisy image and be able to reconstruct the (assumed) unknown cleaner original.
+The target is to start from a noisy image and be able to reconstruct the (assumed) unknown clean original.
 
 \end{frame}
 
@@ -311,7 +311,7 @@ Given a real image $x_0$, we assume to be working with only $y$, the \boxedblue{
 $$y \gets NoiseModel(x_0; z,\theta )$$
 
 \vspace{0.5cm}
-However, the underlying noise model is unknown. We can try to learn specific cases, as the \boxedblue{gaussian Noise Model}:
+However, the underlying noise model is \textbf{unknown}. We can try to learn specific cases, as the \boxedblue{gaussian Noise Model}:
 $$y=NoiseModel(x_0; z, \theta) = x_0 + \sigma_t z,\quad z\sim N(0, I)$$
 
 \end{frame}
@@ -395,7 +395,7 @@ As opposed to the classical denoising methods, an image at hand isn't seen \text
 \node (x0) [fill=gray!20] {$x_0$};
 \node (x1) [right of=x0] {$\ $};
 \node (xt) [right of=x1] {$\ $};
-\node (xN) [right of=xt, fill=Muted!20] {$y$};
+\node (xN) [right of=xt, fill=blue!20] {$y$};
 \node[below=-3mm of x0, draw=none] {\tiny \shortstack{Assumed\\cleaner image}};
 \node[below=-3mm of xN, draw=none] {\tiny \shortstack{Starting\\noisy image}};
 
@@ -407,7 +407,7 @@ As opposed to the classical denoising methods, an image at hand isn't seen \text
 \end{tikzpicture}
 \end{center}
 \vspace{-0.3cm}
-Each transition occurs with $q(x_t\mid x_{t-1})$ true PD, but what we assume typically known is, with $x_T = y$:
+Each transition occurs with $q(x_t\mid x_{t-1})$ true PD, but,  with $x_T = y$, what we assume typically known is:
 $$X_T|X_0=x_0 = NoiseModel(x_0\mid z, \theta_t)=q(x_t|x_0),\quad t=1,\ ...,\ T$$
 
 \end{frame}
@@ -418,7 +418,7 @@ $$X_T|X_0=x_0 = NoiseModel(x_0\mid z, \theta_t)=q(x_t|x_0),\quad t=1,\ ...,\ T$$
 \footnotesize
 
 \vspace{0.5cm}
-As opposed to the classical denoising methods, we don't reach full noise in the forward process. Therefore, we have to \textbf{reconstruct} from $y = x_T$.% We'd sample from $q(x_0\mid x_T)$.
+As opposed to the classical denoising methods, we don't reach full noise in the forward process. Therefore, we have to \textbf{reconstruct} from $y$:% We'd sample from $q(x_0\mid x_T)$.
 
 \begin{center}
 \vspace{-0.5cm}
@@ -428,7 +428,7 @@ As opposed to the classical denoising methods, we don't reach full noise in the 
     every edge/.style={draw, ->}
 ]
 
-\node (x0) [fill=Muted!20] {$y$};
+\node (x0) [fill=blue!20] {$y$};
 \node (x1) [right of=x0] {$\ $};
 \node (xt) [right of=x1] {$\ $};
 \node (xN) [right of=xt, fill=gray!20] {$x_0$};
@@ -454,7 +454,7 @@ Where $p_\theta(x_{t-1}\mid x_t)$ is \textbf{learned approximation} of the true 
 % ---------- Slide ----------
 \vspace{0.1cm}
 \begin{frame}{\color{Muted} We learn the reverse process (cont'd) \hfill {\footnotesize \textit{\boxedgray{DM theory}}}}
-\small
+\footnotesize
 
 The aim of the task is to learn
 $$p_\theta(x_0\mid x_T) \approx q(x_0\mid x_T)$$
@@ -465,7 +465,9 @@ $$p_\theta(x_t|x_{t+1}, ..., x_T) = p_\theta(x_t|x_{t+1},\ x_T)$$
 
 ...we can find a formulation for $p_\theta(x_{0}\mid x_T)$:
 $$p_\theta(x_0|x_T) = \int_{X_1, ..., X_{T-1}} \prod_{t=0}^{T-1} p_\theta(x_t|x_{t+1}, x_T) dx_1 ... dx_{T-1}$$
-Whose sampling procedure is done via an interative \boxedblue{ancestral sampling}, with $y=x_T$ known and assumed known $p_\theta$ - since learned.
+\vspace{0.5cm}
+
+Knowing intermediate nodes, the sampling procedure is done via an interative \boxedblue{ancestral sampling}, with $y=x_T$ known and assumed known $p_\theta$ - since learned.
 \end{frame}
 
 
@@ -474,28 +476,11 @@ Whose sampling procedure is done via an interative \boxedblue{ancestral sampling
 \vspace{0.1cm}
 \begin{frame}{\color{Muted} How to learn $p_\theta$ \hfill {\footnotesize \textit{\boxedgray{DM theory}}}}
 \small
-Knowning $p_\theta(x_0|x_T)$ means optimizing over the parameter $\theta$; sampling from $p_\theta(x_0|x_T)$ is also requiring many \boxedblue{intermediate states}, unobserved, latent.
+Knowning $p_\theta(x_0|x_T)$ means optimizing \textit{loss/objective} over the parameter $\theta$; sampling from $p_\theta(x_0|x_T)$ is also requiring many \boxedblue{intermediate states}, unobserved, latent.
 \vspace{0.5cm}
 
-Moreover, the true and \boxedblue{unaccessible objective} is:
-$$\underbrace{\mathcal{L}}_{\substack{\text{True loss}\\\text{or objective}}} = \mathbb{E}_{X_0,X_T}\left[-\log p_\theta(x_0\mid x_T)\right]$$
-
-Because for $(x_0, x_T)\sim q(x_0,x_T)$ %\footnotetext{true joint distribution}
-truly related, low likelihood is highlely penalized.
-\vspace{0.5cm}
-
-Recall that 
-$$L_{Elbo} \le -log p_\theta(x_0\mid x_T) = - \mathcal{L}\quad \iff \quad -L_{Elbo} \ge \mathcal{L}$$
-
-\end{frame}
-
-
-% ---------- Slide ----------
-\vspace{0.1cm}
-\begin{frame}{\color{Muted} General accessible objective with ELBO \hfill {\footnotesize \textit{\boxedgray{DM theory}}}}
-\small
-
-Therefore, we have an optimizable ($\theta$) \boxedblue{upper bound} of true negative log-likelihood:
+Moreover, the true and \boxedblue{\textbf{unaccessible} objective} is:\footnote{\tiny Because for $(x_0, x_T)\sim q(x_0,x_T)$ %\footnotetext{true joint distribution}
+truly related, low likelihood is highlely penalized.}
 \begin{tcolorbox}[
   colback=Muted!10,
   colframe=Muted!10,
@@ -509,7 +494,36 @@ Therefore, we have an optimizable ($\theta$) \boxedblue{upper bound} of true neg
   bottom=10pt,
   %fontupper=\ttfamily
 ]
-$$ \mathcal{L} \le \mathbb{E}_{q_{0:N}}\left[-\log \frac{\prod_{t=0}^{T-1} p_\theta(X_t\mid X_t+1, X_T)}{q(X_{1:T-1}\mid X_0, X_T)}\right]$$
+$$\underbrace{\mathcal{L}}_{\substack{\text{True loss}\\\text{or objective}}} = \mathbb{E}_{X_0,X_T}\left[-\log p_\theta(x_0\mid x_T)\right]$$
+\end{tcolorbox}
+\vspace{0.3cm}
+
+But recalling the following...
+$$L_{Elbo} \le -log p_\theta(x_0\mid x_T) = - \mathcal{L}\quad \iff \quad -L_{Elbo} \ge \mathcal{L}$$
+
+\end{frame}
+
+
+% ---------- Slide ----------
+\vspace{0.1cm}
+\begin{frame}{\color{Muted} General accessible objective with ELBO \hfill {\footnotesize \textit{\boxedgray{DM theory}}}}
+\small
+
+...we find an optimizable ($\theta$) \boxedblue{upper bound} of true negative log-likelihood:
+\begin{tcolorbox}[
+  colback=Muted!10,
+  colframe=Muted!10,
+  coltext=Muted,
+  boxrule=0pt,
+  arc=2pt,
+  boxsep=1pt,
+  left=5pt,
+  right=5pt,
+  top=10pt,
+  bottom=10pt,
+  %fontupper=\ttfamily
+]
+$$ \mathcal{L} \le \mathbb{E}_{q_{0:N}}\left[-\log \frac{\prod_{t=0}^{T-1} p_\theta(X_t\mid X_{t+1}, X_T)}{q(X_{1:T-1}\mid X_0, X_T)}\right]$$
 \end{tcolorbox}
 
 \footnotesize
@@ -517,9 +531,9 @@ Where:
 \begin{itemize}
     \item q is \textbf{known}, since we define the forward/noise process.
     \item Therefore \textbf{we can sample} $X_0,X_1,\ldots,X_T$ from $q$.
-    \item The reverse factors $p_\theta(X_t\mid X_{t+1},X_T)$ are explicitly parameterized in $theta$ (\textit{evaluable})
+    \item The reverse factors $p_\theta(X_t\mid X_{t+1},X_T)$ are explicitly parameterized in $\theta$ (\textit{evaluable})
     \item Numerator is \textbf{known} with known forward process.
-    \item can be further simplified introducing a \textbf{Gaussian Noise Model}.
+    \item It can be further simplified introducing a \textbf{Gaussian Noise Model}.
 \end{itemize}
 
 \end{frame}
@@ -560,36 +574,24 @@ Therefore, we have a \textbf{direct forward link} between an image and its noisy
 \begin{frame}{\color{Muted} Dealing with Gaussian Noise (cont'd) \hfill {\footnotesize \textit{\boxedgray{Gaussian Noise Model}}}}
 \small
 
+\vspace{0.5cm}
 We need, though, intermediate states for reverse process. We have:
 $$x_{t+1}=x_t + \underbrace{\sqrt{\sigma_{t+1}^2 - \sigma^2_t}}_{noise\ impact}\ \underbrace{z_{t+1}}_{noise}$$
 And since:
 $$x_{t+1}=\textcolor{Muted}{\textcolor{Muted!70}{x_{0}}} + \sum_{i=1}^{t+1}\left(\sqrt{\sigma_{i}^2 - \sigma^2_{i-1}}\ z_{i}\right)=\mathcal{N}\left(\textcolor{Muted!70}{x_t}, \textcolor{Muted!70}{(\sigma^2_{t+1} - \sigma^2_t) I}\right) = q(x_{t+1}\mid x_t)$$
-And thanks to Markov property, we have that:
-$$q(x_{t+1}\mid x_t)  = q(x_{t+1}|x_{0:t})$$
+%And thanks to Markov property, we have that:
+%$$q(x_{t+1}|x_{0:t}) = q(x_{t+1}\mid x_t)$$
 \end{frame}
 
-
-% ---------- Slide ----------
-\vspace{0.1cm}
-\begin{frame}{\color{red} Dealing with Gaussian Noise (cont'd) \hfill {\footnotesize \textit{\boxedgray{Gaussian Noise Model}}}}
-\small
-
-\vspace{0.5cm}
-The paper proposes two additional (proved) properties:
-\vspace{0.5cm}
-\begin{itemize}
-\item \boxedblue{Factorization} of joint distribution:$$q(x_{1:N-1}\mid x_0,x_T) = \prod_{t=1}^{T-1} q(x_t\mid x_0,x_{t+1})$$
-\item \boxedblue{Independence} from the \boxedblue{future states}, given immediate following $$q(x_t\mid x_{t+1:T}) = q(x_t\mid x_{t+1})$$
-\end{itemize}
-
-\end{frame}
 
 % ---------- Slide ----------
 \vspace{0.1cm}
 \begin{frame}{\color{Muted} Loss function \hfill {\footnotesize \textit{\boxedgray{Gaussian Noise Model}}}}
 \small
-By using the previously defined ELBO and (1), (2):
+
 \vspace{0.5cm}
+By using the previously defined ELBO, we get the \boxedblue{Loss Function}:
+
 \begin{boxedbluebig} $$
 TrainLoss(\theta)
 =
@@ -597,7 +599,7 @@ TrainLoss(\theta)
 \left[
 \sum_{t=0}^{N-1}
 \left\|
-f(x_{t+1},t+1;\theta)-x_0
+\textcolor{Muted!90}{f(x_{t+1},t+1;\theta)}-x_0
 \right\|_2^2
 \right].
 $$ \end{boxedbluebig}
@@ -641,7 +643,7 @@ $$f(x_{t+1}, t+1; \theta) \approx \mathbf{E}[x_0 | x_{t+1}]$$
 \begin{itemize}
 \item 4x2 downsampling blocks.
 \item 4x2 upsampling blocks.
-\item skip connections between corresponding blocks.
+\item Skip connections between corresponding blocks.
 \item Alongside channel progression, we include \boxedblue{time embedding} \cite{apxml_diffusion_unet}.
 \end{itemize} 
 \end{frame}
@@ -694,10 +696,10 @@ $$e_{2i}(t)=sin(\omega_i t),\ e_{2i+1}(t)=cos(\omega_i t),\quad\quad i\in \left\
 Finally, in the bottleneck section we also have introduced \boxedblue{attention} \cite{apxml_diffusion_unet}, because while convolutional layers excel at capturing local patterns, they can struggle with long-range dependencies.
 \vspace{0.5cm}
 
-Self attention allow different spatial locations in the feature maps to attend to each other: this enables \boxedblue{long-range dependencies}, between distant parts of the image.
+Self attention allow different spatial locations in the feature maps to attend to each .%: this enables \boxedblue{long-range dependencies}, between distant parts of the image.
 \vspace{0.5cm}
 
-Given $x\in \mathbb{R}$ we compute $Q,K,V$ matrices and therefore:
+Given $x$ we compute $Q,K,V$ matrices and therefore:
 $$Attention(Q,K,V) = softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$
 with $d_k$ being the dimension of the key vectors.
 
@@ -740,8 +742,8 @@ The training of the $\approx 60M$ parameters is done using the \boxedblue{COCO} 
 \vspace{0.5cm}
 This lead to never seeing the same image twice, and therefore to a better generalization of the model.
 
-\vspace{0.5cm}
-We proposed the usage of \textbf{different choices of the amount} of noise and we do propose the \boxedblue{visualization} of model reconstruction.
+%\vspace{0.5cm}
+%We proposed the usage of \textbf{different choices of the amount} of noise and we do propose the \boxedblue{visualization} of model reconstruction.
 
 \vspace{0.5cm}
 Finally, we try to see also how the model reacts to \boxedblue{real world noisy images}, assuming $x_T = y$, and see Gaussian Noise Model limitations.
@@ -757,7 +759,7 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
     \centering
 
     \makebox[0.25\linewidth][c]{\tiny \textcolor{red}{$Original$}}%
-    \makebox[0.25\linewidth][c]{\tiny {$Noise\ \sigma=25$}}%
+    \makebox[0.25\linewidth][c]{\tiny {$Noise\ \sigma=50$}}%
     \quad
     \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample$}}}%
     %\makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 2$}}}%
@@ -842,7 +844,7 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
     \centering
 
     \makebox[0.25\linewidth][c]{\tiny \textcolor{red}{$Original$}}%
-    \makebox[0.25\linewidth][c]{\tiny {$Noise\ \sigma=25$}}%
+    \makebox[0.25\linewidth][c]{\tiny {$Noise\ \sigma=50$}}%
     \quad
     \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample$}}}%
     %\makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 2$}}}%
@@ -927,7 +929,7 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
     \centering
 
     \makebox[0.25\linewidth][c]{\tiny \textcolor{red}{$Original$}}%
-    \makebox[0.25\linewidth][c]{\tiny {$Noise\ \sigma=25$}}%
+    \makebox[0.25\linewidth][c]{\tiny {$Noise\ \sigma=50$}}%
     \quad
     \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample$}}}%
     %\makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 2$}}}%
@@ -1004,6 +1006,55 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
 \end{frame}
 
 
+
+% ---------- Slide ----------
+\vspace{0.1cm}
+\begin{frame}[plain]
+\small
+
+
+
+\vspace{0.5cm}
+\begin{figure}[t]
+    \centering
+
+    \makebox[0.23\linewidth][c]{\tiny \textcolor{red}{$Original$}}%
+    \quad
+    \makebox[0.23\linewidth][c]{\tiny {$Noise\ t=40$}}%
+    \makebox[0.23\linewidth][c]{\tiny {$Noise\ t=30$}}%
+    \makebox[0.23\linewidth][c]{\tiny {$Noise\ t=20$}}%
+    
+
+    \begin{subfigure}{0.24\linewidth}
+    \centering
+    \setlength{\fboxsep}{0pt}
+    \setlength{\fboxrule}{0.5pt}
+    \fcolorbox{red}{white}{%
+        \includegraphics[
+            angle=90,
+            width=\dimexpr\linewidth-2\fboxrule\relax
+        ]{./images/IMM009.JPG}%
+    }%
+    \end{subfigure}%
+    \quad 
+    \begin{subfigure}{0.24\linewidth}
+        \centering
+        \includegraphics[angle=90, width=\linewidth]{./images/IMM009.JPG}
+    \end{subfigure}%
+    \begin{subfigure}{0.24\linewidth}
+        \centering
+        \includegraphics[angle=90, width=\linewidth]{./images/IMM009.JPG}
+    \end{subfigure}%
+    \begin{subfigure}{0.24\linewidth}
+        \centering
+        \includegraphics[angle=90, width=\linewidth]{./images/IMM009.JPG}
+    \end{subfigure}
+
+    \end{figure}
+
+\end{frame}
+
+
 % ---------- Slide ----------
 \vspace{0.1cm}
 \begin{frame}{\color{Muted} Conclusions}
@@ -1018,7 +1069,7 @@ There's still space for improvements:
 \begin{itemize}
     \item \boxedblue{Different Noise models} can be introduced and tried
     \item The NN structure can be \textbf{enhanced}, e.g by adding \textbf{more} attention layers, blocks and more...
-    \item ...But limitations are present: higher parameters requires more computational power, time etc.
+    \item ...But limitations are present: higher parameters requires more \textbf{computational power}, \textbf{time} etc.
 \end{itemize}
 
 
