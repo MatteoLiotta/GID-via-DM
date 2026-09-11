@@ -16,6 +16,7 @@ from pathlib import Path
 
 import torch
 from torch.utils.data import DataLoader
+from src.dataset import ImagePatchDatasetGray, ImagePatchDatasetRGB, split_image_paths
 
 # This command move the execution path from ./src/scripts/train.py to ./src so that the sibling src package can be resolved.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -90,6 +91,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--seed", type=int, default=1234)
     parser.add_argument("--resume", default=None)
     parser.add_argument("--start-step",type=int, default=1)
+    parser.add_argument("--RGB", action="store_true")
     return parser
 
 
@@ -109,16 +111,28 @@ def main() -> None:
     # Create the dataset and dataloader for train and validation
     train_paths, val_paths = split_image_paths(data_root, validation_fraction=0.15, seed=args.seed)
 
-    train_dataset = ImagePatchDatasetGray(data_root, 
-                                          args.patch_size, 
-                                          args.patches_per_image, 
-                                          augment=True, 
-                                          image_paths=train_paths)
-    val_dataset = ImagePatchDatasetGray(data_root, 
-                                        args.patch_size, 
-                                        1, 
-                                        augment=False, 
-                                        image_paths=val_paths)
+    if args.RGB:
+        train_dataset = ImagePatchDatasetRGB(data_root, 
+                                             args.patch_size, 
+                                             args.patches_per_image, 
+                                             augment=True, 
+                                             image_paths=train_paths)
+        val_dataset = ImagePatchDatasetRGB(data_root, 
+                                           args.patch_size, 
+                                           1, 
+                                           augment=False, 
+                                           image_paths=val_paths)
+    else:
+        train_dataset = ImagePatchDatasetGray(data_root, 
+                                            args.patch_size, 
+                                            args.patches_per_image, 
+                                            augment=True, 
+                                            image_paths=train_paths)
+        val_dataset = ImagePatchDatasetGray(data_root, 
+                                            args.patch_size, 
+                                            1, 
+                                            augment=False, 
+                                            image_paths=val_paths)
 
     train_loader = DataLoader(train_dataset, 
                               batch_size=args.batch_size, 
@@ -136,7 +150,8 @@ def main() -> None:
                             persistent_workers=args.workers > 0,)
 
     # Create the model, diffusion process, and optimizer
-    model_config = UNetConfig()
+    model_config = UNetConfig(image_channels=3 if args.RGB else 1)
+
     model = TimeConditionedUNet(model_config).to(device)
     schedule = LinearGaussianSchedule(args.steps, args.sigma_max)
     diffusion = GaussianDiffusion(model, schedule)

@@ -49,6 +49,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--deterministic", action="store_true")
     parser.add_argument("--device", default="auto")
     parser.add_argument("--already_noisy", action="store_true")
+    parser.add_argument("--RGB", action="store_true")
     return parser
 
 
@@ -59,7 +60,9 @@ def main() -> None:
 
     device = resolve_device(args.device)
 
-    model = TimeConditionedUNet(UNetConfig()).to(device)
+    model = TimeConditionedUNet(
+        UNetConfig(image_channels=3 if args.RGB else 1)
+    ).to(device)
     checkpoint = load_checkpoint(args.checkpoint, model, device)
     metadata = checkpoint.get("config", {})
     schedule = LinearGaussianSchedule(metadata.get("steps", 40), metadata.get("sigma_max", 0.5))
@@ -76,7 +79,10 @@ def main() -> None:
 
     for image_path in images:
         # Load the image and convert it to a tensor
-        noisy = load_grayscale(image_path).unsqueeze(0).to(device)
+        if args.RGB:
+            noisy = load_rgb(image_path).unsqueeze(0).to(device)
+        else:
+            noisy = load_grayscale(image_path).unsqueeze(0).to(device)
 
         if not ALREADYNOISY:
             # Forcefully set the maximum noise level 
@@ -90,14 +96,21 @@ def main() -> None:
             # Give the timestep N to the scheduler
             noisy, _ = schedule.add_noise(noisy, timesteps)
             relative = image_path.name if source.is_file() else image_path.relative_to(source)
-            save_image(noisy, output_dir / Path(relative).with_name(Path(relative).stem + "_noisy.png"))
+            if args.RGB:
+                save_image(noisy, output_dir / Path(relative).with_name(Path(relative).stem + "_noisy_RGB.png"))
+            else:
+                save_image(noisy, output_dir / Path(relative).with_name(Path(relative).stem + "_noisy_Gray.png"))
 
         # Denoise the image from timestep N to timestep 0   
         clean = diffusion.sample(noisy, stochastic=not args.deterministic)
 
         relative = image_path.name if source.is_file() else image_path.relative_to(source)
-        save_image(clean, output_dir / Path(relative).with_name(Path(relative).stem + "_denoised.png"))
-        print(f"saved={output_dir / Path(relative).with_name(Path(relative).stem + '_denoised.png')}")
+        if args.RGB:
+            save_image(clean, output_dir / Path(relative).with_name(Path(relative).stem + "_denoised_RGB.png"))
+            print(f"saved={output_dir / Path(relative).with_name(Path(relative).stem + '_denoised_RGB.png')}")
+        else:
+            save_image(clean, output_dir / Path(relative).with_name(Path(relative).stem + "_denoised_Gray.png"))
+            print(f"saved={output_dir / Path(relative).with_name(Path(relative).stem + '_denoised_Gray.png')}")
 
 
 if __name__ == "__main__":
