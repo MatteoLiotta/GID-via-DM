@@ -274,7 +274,7 @@ class TimeConditionedUNet(nn.Module):
         hidden = self.middle_attention(hidden)
 
         for (upsample, blocks), skip in zip(self.up, reversed(skips)):
-            hidden = upsample(hidden)
+            hidden = upsample(hidden, output_size=skip.shape)
             if hidden.shape[-2:] != skip.shape[-2:]:
                 raise RuntimeError("internal U-Net shape mismatch; input was not padded correctly")
             hidden = torch.cat((hidden, skip), dim=1)

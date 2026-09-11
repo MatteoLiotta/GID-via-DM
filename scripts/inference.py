@@ -18,7 +18,7 @@ from src.dataset import IMAGE_EXTENSIONS, find_images
 from src.diffusion import GaussianDiffusion
 from src.model import TimeConditionedUNet, UNetConfig
 from src.noise_scheduler import LinearGaussianSchedule
-from src.utils import load_checkpoint, save_image, pad_to_multiple, crop_to_size
+from src.utils import load_checkpoint, save_image
 
 
 def resolve_device(name: str) -> torch.device:
@@ -83,21 +83,21 @@ def main() -> None:
             loaded = load_rgb(image_path).unsqueeze(0).to(device)
         else:
             loaded = load_grayscale(image_path).unsqueeze(0).to(device)
-        padded, original_size = pad_to_multiple(loaded, model.spatial_multiple)
+        #padded, original_size = pad_to_multiple(loaded, model.spatial_multiple)
         if not ALREADYNOISY:
             timestep = torch.full((1,), noise_step, device=device, dtype=torch.long)
             corruption_generator = torch.Generator(device=device).manual_seed(
                 image_index * 49
             )
-            observed, timestep = schedule.add_noise(padded, timestep, corruption_generator)
+            observed, timestep = schedule.add_noise(loaded, timestep, corruption_generator)
             
             relative = image_path.name if source.is_file() else image_path.relative_to(source)
             if args.RGB:
-                save_image(crop_to_size(observed, original_size), output_dir / Path(relative).with_name(Path(relative).stem + "_noisy_RGB.png"))
+                save_image(observed, output_dir / Path(relative).with_name(Path(relative).stem + "_noisy_RGB.png"))
             else:
-                save_image(crop_to_size(observed, original_size), output_dir / Path(relative).with_name(Path(relative).stem + "_noisy_Gray.png"))
+                save_image(observed, output_dir / Path(relative).with_name(Path(relative).stem + "_noisy_Gray.png"))
         else:
-            observed = padded
+            observed = loaded
 
         sample_generator = torch.Generator(device=device).manual_seed(
             image_index * 49            
@@ -109,7 +109,7 @@ def main() -> None:
             generator=sample_generator
         )
 
-        sample = crop_to_size(sample, original_size)
+        #sample = crop_to_size(sample, original_size)
 
         relative = image_path.name if source.is_file() else image_path.relative_to(source)
         if args.RGB:
