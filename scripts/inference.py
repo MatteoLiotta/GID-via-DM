@@ -50,6 +50,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--device", default="auto")
     parser.add_argument("--already_noisy", action="store_true")
     parser.add_argument("--step", type=int, default=-1)
+    parser.add_argument("--RGB", action="store_true")
     return parser
 
 
@@ -60,7 +61,9 @@ def main() -> None:
 
     device = resolve_device(args.device)
 
-    model = TimeConditionedUNet(UNetConfig()).to(device)
+    model = TimeConditionedUNet(
+        UNetConfig(image_channels=3 if args.RGB else 1)
+    ).to(device)
     checkpoint = load_checkpoint(args.checkpoint, model, device)
     metadata = checkpoint.get("config", {})
     schedule = LinearGaussianSchedule(metadata.get("steps"), metadata.get("sigma_max"))
@@ -75,9 +78,12 @@ def main() -> None:
     noise_step = args.step if args.step >= 0 else schedule.steps
     for image_index, image_path in enumerate(images):
         # Load the image and convert it to a tensor
-        loaded = load_grayscale(image_path).unsqueeze(0).to(device)
+        
+        if args.RGB:
+            loaded = load_rgb(image_path).unsqueeze(0).to(device)
+        else:
+            loaded = load_grayscale(image_path).unsqueeze(0).to(device)
         padded, original_size = pad_to_multiple(loaded, model.spatial_multiple)
-
         if not ALREADYNOISY:
             timestep = torch.full((1,), noise_step, device=device, dtype=torch.long)
             corruption_generator = torch.Generator(device=device).manual_seed(
@@ -86,7 +92,10 @@ def main() -> None:
             observed, timestep = schedule.add_noise(padded, timestep, corruption_generator)
             
             relative = image_path.name if source.is_file() else image_path.relative_to(source)
-            save_image(crop_to_size(observed, original_size), output_dir / Path(relative).with_name(Path(relative).stem + "_noisy.png"))
+            if args.RGB:
+                save_image(crop_to_size(observed, original_size), output_dir / Path(relative).with_name(Path(relative).stem + "_noisy_RGB.png"))
+            else:
+                save_image(crop_to_size(observed, original_size), output_dir / Path(relative).with_name(Path(relative).stem + "_noisy_Gray.png"))
         else:
             observed = padded
 
@@ -103,8 +112,12 @@ def main() -> None:
         sample = crop_to_size(sample, original_size)
 
         relative = image_path.name if source.is_file() else image_path.relative_to(source)
-        save_image(sample, output_dir / Path(relative).with_name(Path(relative).stem + "_denoised.png"))
-        print(f"saved={output_dir / Path(relative).with_name(Path(relative).stem + '_denoised.png')}")
+        if args.RGB:
+            save_image(sample, output_dir / Path(relative).with_name(Path(relative).stem + "_denoised_RGB.png"))
+            print(f"saved={output_dir / Path(relative).with_name(Path(relative).stem + '_denoised_RGB.png')}")
+        else:
+            save_image(sample, output_dir / Path(relative).with_name(Path(relative).stem + "_denoised_Gray.png"))
+            print(f"saved={output_dir / Path(relative).with_name(Path(relative).stem + '_denoised_Gray.png')}")
 
 
 if __name__ == "__main__":

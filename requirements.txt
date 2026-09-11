@@ -12,7 +12,7 @@ fsspec==2025.10.0
 gdown==5.2.2
 h5py==3.14.0
 idna==3.19
-ImageIO==2.37.4
+ImageIO==2.37.2
 Jinja2==3.1.6
 kiwisolver==1.4.7
 lazy-loader==0.5

@@ -8,7 +8,7 @@
 #SBATCH --gres=gpu:1                             # 1 GPU
 #SBATCH --cpus-per-task=4                        # 4 CPU (per il num_workers=4)
 #SBATCH --mem=32G                                # Memoria RAM
-#SBATCH --time=00:20:00                          # Tempo limite
+#SBATCH --time=00:05:00                          # Tempo limite
 
 
 echo "Job ID: $SLURM_JOB_ID"
@@ -21,5 +21,5 @@ source ../projenv/bin/activate
 # module load python/3.10
 echo "Starting"
 # python -u download_coco.py
-python -u inference.py --checkpoint checkpoints/model_final.pt --input ../Testing/Kodak --output-dir TEST/Kodak #--deterministic # --already_noisy
+python -u inference.py --checkpoint checkpoints/val_best.pt --input ../Testing/Kodak --output-dir TEST/Kodak --RGB  #--deterministic # --already_noisy
 
