@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.18.0 (TeX Live 2024)  (format=lualatex 2025.3.4)  11 SEP 2026 17:19
+This is LuaHBTeX, Version 1.18.0 (TeX Live 2024)  (format=lualatex 2025.3.4)  11 SEP 2026 18:13
  restricted system commands enabled.
  file:line:error style messages enabled.
 **/Users/matteoliotta/Desktop/GID-via-DM/Slides/slides
@@ -1949,9 +1949,32 @@ Package luatex.def Info: ../Testing resultRGB/kodim01_denoised_RGB.png  used on 
 (luatex.def)             Requested size: 102.42987pt x 68.2862pt.
  [27
 
-<../Testing/Kodak/kodim08.png><../Testing resultRGB/kodim08_noisy_RGB.png><../Testing resultRGB/kodim08_denoised_RGB.png><../Testing/Kodak/kodim21.png><../Testing resultRGB/kodim21_noisy_RGB.png><../Testing resultRGB/kodim21_denoised_RGB.png><../Testing/Kodak/kodim01.png><../Testing resultRGB/kodim01_noisy_RGB.png><../Testing resultRGB/kodim01_denoised_RGB.png>] [28
+<../Testing/Kodak/kodim08.png><../Testing resultRGB/kodim08_noisy_RGB.png><../Testing resultRGB/kodim08_denoised_RGB.png><../Testing/Kodak/kodim21.png><../Testing resultRGB/kodim21_noisy_RGB.png><../Testing resultRGB/kodim21_denoised_RGB.png><../Testing/Kodak/kodim01.png><../Testing resultRGB/kodim01_noisy_RGB.png><../Testing resultRGB/kodim01_denoised_RGB.png>]
+<./images/IMM009.JPG, id=212, 3083.52pt x 2055.68pt>
+File: ./images/IMM009.JPG Graphic file (type jpg)
+<use ./images/IMM009.JPG>
+Package luatex.def Info: ./images/IMM009.JPG  used on input line 1055.
+(luatex.def)             Requested size: 3083.51251pt x 2055.675pt.
+<../Testing resultRW/IMM009_resized_denoised_RGB_10.png, id=213, 616.3025pt x 411.5375pt>
+File: ../Testing resultRW/IMM009_resized_denoised_RGB_10.png Graphic file (type png)
+<use ../Testing resultRW/IMM009_resized_denoised_RGB_10.png>
+Package luatex.def Info: ../Testing resultRW/IMM009_resized_denoised_RGB_10.png  used on input line 1055.
+(luatex.def)             Requested size: 616.301pt x 411.5365pt.
+<../Testing resultRW/IMM009_resized_denoised_RGB_20.png, id=214, 616.3025pt x 411.5375pt>
+File: ../Testing resultRW/IMM009_resized_denoised_RGB_20.png Graphic file (type png)
+<use ../Testing resultRW/IMM009_resized_denoised_RGB_20.png>
+Package luatex.def Info: ../Testing resultRW/IMM009_resized_denoised_RGB_20.png  used on input line 1055.
+(luatex.def)             Requested size: 616.301pt x 411.5365pt.
+<../Testing resultRW/IMM009_resized_denoised_RGB_30.png, id=215, 616.3025pt x 411.5375pt>
+File: ../Testing resultRW/IMM009_resized_denoised_RGB_30.png Graphic file (type png)
+<use ../Testing resultRW/IMM009_resized_denoised_RGB_30.png>
+Package luatex.def Info: ../Testing resultRW/IMM009_resized_denoised_RGB_30.png  used on input line 1055.
+(luatex.def)             Requested size: 616.301pt x 411.5365pt.
+ [28
 
-] (./slides.bbl) [29
+<./images/IMM009.JPG><../Testing resultRW/IMM009_resized_denoised_RGB_10.png><../Testing resultRW/IMM009_resized_denoised_RGB_20.png><../Testing resultRW/IMM009_resized_denoised_RGB_30.png>] [29
+
+] (./slides.bbl) [30
 
 ]
 \tf@nav=\write6
@@ -1973,19 +1996,19 @@ Package rerunfilecheck Info: File `slides.out' has not changed.
 )
 
 Here is how much of LuaTeX's memory you used:
- 36844 strings out of 476447
+ 36888 strings out of 476447
  100000,1977958 words of node,token memory allocated
  9665 words of node memory still in use:
    57 hlist, 7 vlist, 2 rule, 53 disc, 13 local_par, 2 math, 196 glue, 109 kern, 43 penalty, 727 glyph, 151 attribute, 65 glue_spec, 151 attribute_list, 4 write, 1 pdf_start_link, 1 pdf_end_link, 4 pdf_dest, 1 pdf_action, 50 pdf_colorstack nodes
    avail lists: 2:987,3:841,4:284,5:250,6:44,7:2136,8:134,9:505,10:22,11:110
- 57831 multiletter control sequences out of 65536+600000
- 172 fonts using 73803279 bytes
+ 57861 multiletter control sequences out of 65536+600000
+ 172 fonts using 73803791 bytes
  128i,15n,128p,422b,874s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm/lmmono8-regular.otf></usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm/lmroman10-bold.otf></usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm/lmroman10-regular.otf></usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm/lmmono9-regular.otf></usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf><./fonts/GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf><./fonts/GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf><./fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf><./fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf>
-Output written on slides.pdf (29 pages, 15500599 bytes).
+Output written on slides.pdf (30 pages, 25124148 bytes).
 
-PDF statistics: 299 PDF objects out of 1000 (max. 8388607)
- 192 compressed objects within 2 object streams
- 63 named destinations out of 1000 (max. 131072)
+PDF statistics: 309 PDF objects out of 1000 (max. 8388607)
+ 197 compressed objects within 2 object streams
+ 65 named destinations out of 1000 (max. 131072)
  16 words of extra memory for PDF output out of 10000 (max. 100000000)
 
