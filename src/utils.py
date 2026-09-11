@@ -38,6 +38,11 @@ def save_image(image: torch.Tensor, path: str | Path) -> None:
         ).save(path)
 
 
+def crop_to_size(image: torch.Tensor, size: tuple[int, int]) -> torch.Tensor:
+    height, width = size
+    return image[..., :height, :width]
+
+
 def per_image_mse(prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
     return (prediction.float() - target.float()).square().flatten(1).mean(1)
 
@@ -117,3 +122,13 @@ def load_checkpoint(path: str | Path, model: torch.nn.Module, device: torch.devi
     checkpoint = torch.load(path, map_location=device, weights_only=False)
     model.load_state_dict(checkpoint["model"])
     return checkpoint
+
+def pad_to_multiple(image: torch.Tensor, multiple: int) -> tuple[torch.Tensor, tuple[int, int]]:
+    """Pad BCHW on the bottom/right and return the original (height, width)."""
+    height, width = image.shape[-2:]
+    pad_height = (-height) % multiple
+    pad_width = (-width) % multiple
+    if not pad_height and not pad_width:
+        return image, (height, width)
+    mode = "reflect" if height > pad_height and width > pad_width else "replicate"
+    return F.pad(image, (0, pad_width, 0, pad_height), mode=mode), (height, width)

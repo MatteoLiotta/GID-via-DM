@@ -18,7 +18,7 @@ from src.dataset import IMAGE_EXTENSIONS, find_images
 from src.diffusion import GaussianDiffusion
 from src.model import TimeConditionedUNet, UNetConfig
 from src.noise_scheduler import LinearGaussianSchedule
-from src.utils import load_checkpoint, save_image
+from src.utils import load_checkpoint, save_image, pad_to_multiple, crop_to_size
 
 
 def resolve_device(name: str) -> torch.device:
@@ -49,6 +49,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--deterministic", action="store_true")
     parser.add_argument("--device", default="auto")
     parser.add_argument("--already_noisy", action="store_true")
+    parser.add_argument("--step", type=int, default=-1)
     return parser
 
 
@@ -62,11 +63,8 @@ def main() -> None:
     model = TimeConditionedUNet(UNetConfig()).to(device)
     checkpoint = load_checkpoint(args.checkpoint, model, device)
     metadata = checkpoint.get("config", {})
-    schedule = LinearGaussianSchedule(metadata.get("steps", 40), metadata.get("sigma_max", 0.5))
+    schedule = LinearGaussianSchedule(metadata.get("steps"), metadata.get("sigma_max"))
     diffusion = GaussianDiffusion(model, schedule)
-
-    print(f"Loaded sigma_max = {schedule.sigma_max}")
-    print(f"Equivalent paper sigma = {schedule.sigma_max * 127.5:.2f}")
 
     source = Path(args.input)
     images = [source] if source.is_file() else find_images(source)
@@ -74,29 +72,38 @@ def main() -> None:
         raise FileNotFoundError(f"No supported images found in {source}")
     output_dir = Path(args.output_dir)
 
-    for image_path in images:
+    noise_step = args.step if args.step >= 0 else schedule.steps
+    for image_index, image_path in enumerate(images):
         # Load the image and convert it to a tensor
-        noisy = load_grayscale(image_path).unsqueeze(0).to(device)
+        loaded = load_grayscale(image_path).unsqueeze(0).to(device)
+        padded, original_size = pad_to_multiple(loaded, model.spatial_multiple)
 
         if not ALREADYNOISY:
-            # Forcefully set the maximum noise level 
-            timesteps = torch.full(
-            (noisy.shape[0],),
-            schedule.steps,
-            device=device,
-            dtype=torch.long,
+            timestep = torch.full((1,), noise_step, device=device, dtype=torch.long)
+            corruption_generator = torch.Generator(device=device).manual_seed(
+                image_index * 49
             )
-
-            # Give the timestep N to the scheduler
-            noisy, _ = schedule.add_noise(noisy, timesteps)
+            observed, timestep = schedule.add_noise(padded, timestep, corruption_generator)
+            
             relative = image_path.name if source.is_file() else image_path.relative_to(source)
-            save_image(noisy, output_dir / Path(relative).with_name(Path(relative).stem + "_noisy.png"))
+            save_image(crop_to_size(observed, original_size), output_dir / Path(relative).with_name(Path(relative).stem + "_noisy.png"))
+        else:
+            observed = padded
 
-        # Denoise the image from timestep N to timestep 0   
-        clean = diffusion.sample(noisy, stochastic=not args.deterministic)
+        sample_generator = torch.Generator(device=device).manual_seed(
+            image_index * 49            
+        )
+        sample = diffusion.sample(
+            observed,
+            start_step=noise_step,
+            stochastic=not args.deterministic,
+            generator=sample_generator
+        )
+
+        sample = crop_to_size(sample, original_size)
 
         relative = image_path.name if source.is_file() else image_path.relative_to(source)
-        save_image(clean, output_dir / Path(relative).with_name(Path(relative).stem + "_denoised.png"))
+        save_image(sample, output_dir / Path(relative).with_name(Path(relative).stem + "_denoised.png"))
         print(f"saved={output_dir / Path(relative).with_name(Path(relative).stem + '_denoised.png')}")
 
 
