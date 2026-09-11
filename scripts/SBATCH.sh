@@ -21,4 +21,4 @@ source ../projenv/bin/activate
 # module load python/3.10
 echo "Starting"
 # python -u download_coco.py
-python -u train.py
+python -u train.py --RGB

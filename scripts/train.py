@@ -16,12 +16,11 @@ from pathlib import Path
 
 import torch
 from torch.utils.data import DataLoader
-from src.dataset import ImagePatchDatasetGray, ImagePatchDatasetRGB, split_image_paths
 
 # This command move the execution path from ./src/scripts/train.py to ./src so that the sibling src package can be resolved.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.dataset import ImagePatchDatasetGray, split_image_paths
+from src.dataset import ImagePatchDatasetGray, split_image_paths, ImagePatchDatasetRGB
 from src.diffusion import GaussianDiffusion
 from src.model import TimeConditionedUNet, UNetConfig
 from src.noise_scheduler import LinearGaussianSchedule
