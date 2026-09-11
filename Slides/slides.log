@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.18.0 (TeX Live 2024)  (format=lualatex 2025.3.4)  10 SEP 2026 20:48
+This is LuaHBTeX, Version 1.18.0 (TeX Live 2024)  (format=lualatex 2025.3.4)  11 SEP 2026 14:14
  restricted system commands enabled.
  file:line:error style messages enabled.
 **/Users/matteoliotta/Desktop/GID-via-DM/Slides/slides
@@ -1790,203 +1790,171 @@ Package luatex.def Info: images/timeemb.png  used on input line 683.
 (luatex.def)             Requested size: 245.8342pt x 73.74985pt.
  [21
 
-<./images/timeemb.png>]
-<images/imageUNET.png, id=150, 1445.4pt x 602.25pt>
-File: images/imageUNET.png Graphic file (type png)
-<use images/imageUNET.png>
-Package luatex.def Info: images/imageUNET.png  used on input line 697.
-(luatex.def)             Requested size: 450.69395pt x 187.78912pt.
-
-Overfull \vbox (6.3996pt too high) detected at line 697
- []
-
-[22
-
-<./images/imageUNET.png>] [23
-
-] [24
+<./images/timeemb.png>] [22
 
 ]
-<../Testing/KodakBN/bn/kodim08.png, id=167, 770.88pt x 513.92pt>
+<images/imageUNET.png, id=157, 1445.4pt x 602.25pt>
+File: images/imageUNET.png Graphic file (type png)
+<use images/imageUNET.png>
+Package luatex.def Info: images/imageUNET.png  used on input line 716.
+(luatex.def)             Requested size: 450.69395pt x 187.78912pt.
+
+Overfull \vbox (6.3996pt too high) detected at line 716
+ []
+
+[23
+
+<./images/imageUNET.png>] [24
+
+] [25
+
+]
+<../Testing/KodakBN/bn/kodim08.png, id=174, 770.88pt x 513.92pt>
 File: ../Testing/KodakBN/bn/kodim08.png Graphic file (type png)
 <use ../Testing/KodakBN/bn/kodim08.png>
-Package luatex.def Info: ../Testing/KodakBN/bn/kodim08.png  used on input line 808.
+Package luatex.def Info: ../Testing/KodakBN/bn/kodim08.png  used on input line 831.
 (luatex.def)             Requested size: 101.42987pt x 67.61964pt.
-<../Testing result/kodim08_noisy.png, id=168, 770.88pt x 513.92pt>
+<../Testing result/kodim08_noisy.png, id=175, 770.88pt x 513.92pt>
 File: ../Testing result/kodim08_noisy.png Graphic file (type png)
 <use ../Testing result/kodim08_noisy.png>
-Package luatex.def Info: ../Testing result/kodim08_noisy.png  used on input line 808.
+Package luatex.def Info: ../Testing result/kodim08_noisy.png  used on input line 831.
 (luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-<../Testing result/kodim08_denoised.png, id=169, 770.88pt x 513.92pt>
+<../Testing result/kodim08_denoised.png, id=176, 770.88pt x 513.92pt>
 File: ../Testing result/kodim08_denoised.png Graphic file (type png)
 <use ../Testing result/kodim08_denoised.png>
-Package luatex.def Info: ../Testing result/kodim08_denoised.png  used on input line 808.
+Package luatex.def Info: ../Testing result/kodim08_denoised.png  used on input line 831.
 (luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-File: ../Testing result/kodim08_denoised.png Graphic file (type png)
-<use ../Testing result/kodim08_denoised.png>
-Package luatex.def Info: ../Testing result/kodim08_denoised.png  used on input line 808.
-(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-<../Testing/KodakBN/bn/kodim21.png, id=170, 770.88pt x 513.92pt>
+<../Testing/KodakBN/bn/kodim21.png, id=177, 770.88pt x 513.92pt>
 File: ../Testing/KodakBN/bn/kodim21.png Graphic file (type png)
 <use ../Testing/KodakBN/bn/kodim21.png>
-Package luatex.def Info: ../Testing/KodakBN/bn/kodim21.png  used on input line 808.
+Package luatex.def Info: ../Testing/KodakBN/bn/kodim21.png  used on input line 831.
 (luatex.def)             Requested size: 101.42987pt x 67.61964pt.
-<../Testing result/kodim21_noisy.png, id=171, 770.88pt x 513.92pt>
+<../Testing result/kodim21_noisy.png, id=178, 770.88pt x 513.92pt>
 File: ../Testing result/kodim21_noisy.png Graphic file (type png)
 <use ../Testing result/kodim21_noisy.png>
-Package luatex.def Info: ../Testing result/kodim21_noisy.png  used on input line 808.
+Package luatex.def Info: ../Testing result/kodim21_noisy.png  used on input line 831.
 (luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-<../Testing result/kodim21_denoised.png, id=172, 770.88pt x 513.92pt>
+<../Testing result/kodim21_denoised.png, id=179, 770.88pt x 513.92pt>
 File: ../Testing result/kodim21_denoised.png Graphic file (type png)
 <use ../Testing result/kodim21_denoised.png>
-Package luatex.def Info: ../Testing result/kodim21_denoised.png  used on input line 808.
+Package luatex.def Info: ../Testing result/kodim21_denoised.png  used on input line 831.
 (luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-File: ../Testing result/kodim21_denoised.png Graphic file (type png)
-<use ../Testing result/kodim21_denoised.png>
-Package luatex.def Info: ../Testing result/kodim21_denoised.png  used on input line 808.
-(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-<../Testing/KodakBN/bn/kodim01.png, id=173, 770.88pt x 513.92pt>
+<../Testing/KodakBN/bn/kodim01.png, id=180, 770.88pt x 513.92pt>
 File: ../Testing/KodakBN/bn/kodim01.png Graphic file (type png)
 <use ../Testing/KodakBN/bn/kodim01.png>
-Package luatex.def Info: ../Testing/KodakBN/bn/kodim01.png  used on input line 808.
+Package luatex.def Info: ../Testing/KodakBN/bn/kodim01.png  used on input line 831.
 (luatex.def)             Requested size: 101.42987pt x 67.61964pt.
-<../Testing result/kodim01_noisy.png, id=174, 770.88pt x 513.92pt>
+<../Testing result/kodim01_noisy.png, id=181, 770.88pt x 513.92pt>
 File: ../Testing result/kodim01_noisy.png Graphic file (type png)
 <use ../Testing result/kodim01_noisy.png>
-Package luatex.def Info: ../Testing result/kodim01_noisy.png  used on input line 808.
+Package luatex.def Info: ../Testing result/kodim01_noisy.png  used on input line 831.
 (luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-<../Testing result/kodim01_denoised.png, id=175, 770.88pt x 513.92pt>
+<../Testing result/kodim01_denoised.png, id=182, 770.88pt x 513.92pt>
 File: ../Testing result/kodim01_denoised.png Graphic file (type png)
 <use ../Testing result/kodim01_denoised.png>
-Package luatex.def Info: ../Testing result/kodim01_denoised.png  used on input line 808.
-(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-File: ../Testing result/kodim01_denoised.png Graphic file (type png)
-<use ../Testing result/kodim01_denoised.png>
-Package luatex.def Info: ../Testing result/kodim01_denoised.png  used on input line 808.
-(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
- [25
-
-<../Testing/KodakBN/bn/kodim08.png><../Testing result/kodim08_noisy.png><../Testing result/kodim08_denoised.png><../Testing/KodakBN/bn/kodim21.png><../Testing result/kodim21_noisy.png><../Testing result/kodim21_denoised.png><../Testing/KodakBN/bn/kodim01.png><../Testing result/kodim01_noisy.png><../Testing result/kodim01_denoised.png>]
-<../Testing/KodakBN/bn/kodim06.png, id=181, 770.88pt x 513.92pt>
-File: ../Testing/KodakBN/bn/kodim06.png Graphic file (type png)
-<use ../Testing/KodakBN/bn/kodim06.png>
-Package luatex.def Info: ../Testing/KodakBN/bn/kodim06.png  used on input line 889.
-(luatex.def)             Requested size: 101.42987pt x 67.61964pt.
-<../Testing result/kodim06_noisy.png, id=182, 770.88pt x 513.92pt>
-File: ../Testing result/kodim06_noisy.png Graphic file (type png)
-<use ../Testing result/kodim06_noisy.png>
-Package luatex.def Info: ../Testing result/kodim06_noisy.png  used on input line 889.
-(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-<../Testing result/kodim06_denoised.png, id=183, 770.88pt x 513.92pt>
-File: ../Testing result/kodim06_denoised.png Graphic file (type png)
-<use ../Testing result/kodim06_denoised.png>
-Package luatex.def Info: ../Testing result/kodim06_denoised.png  used on input line 889.
-(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-File: ../Testing result/kodim06_denoised.png Graphic file (type png)
-<use ../Testing result/kodim06_denoised.png>
-Package luatex.def Info: ../Testing result/kodim06_denoised.png  used on input line 889.
-(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-<../Testing/KodakBN/bn/kodim13.png, id=184, 770.88pt x 513.92pt>
-File: ../Testing/KodakBN/bn/kodim13.png Graphic file (type png)
-<use ../Testing/KodakBN/bn/kodim13.png>
-Package luatex.def Info: ../Testing/KodakBN/bn/kodim13.png  used on input line 889.
-(luatex.def)             Requested size: 101.42987pt x 67.61964pt.
-<../Testing result/kodim13_noisy.png, id=185, 770.88pt x 513.92pt>
-File: ../Testing result/kodim13_noisy.png Graphic file (type png)
-<use ../Testing result/kodim13_noisy.png>
-Package luatex.def Info: ../Testing result/kodim13_noisy.png  used on input line 889.
-(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-<../Testing result/kodim13_denoised.png, id=186, 770.88pt x 513.92pt>
-File: ../Testing result/kodim13_denoised.png Graphic file (type png)
-<use ../Testing result/kodim13_denoised.png>
-Package luatex.def Info: ../Testing result/kodim13_denoised.png  used on input line 889.
-(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-File: ../Testing result/kodim13_denoised.png Graphic file (type png)
-<use ../Testing result/kodim13_denoised.png>
-Package luatex.def Info: ../Testing result/kodim13_denoised.png  used on input line 889.
-(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-<../Testing/KodakBN/bn/kodim05.png, id=187, 770.88pt x 513.92pt>
-File: ../Testing/KodakBN/bn/kodim05.png Graphic file (type png)
-<use ../Testing/KodakBN/bn/kodim05.png>
-Package luatex.def Info: ../Testing/KodakBN/bn/kodim05.png  used on input line 889.
-(luatex.def)             Requested size: 101.42987pt x 67.61964pt.
-<../Testing result/kodim05_noisy.png, id=188, 770.88pt x 513.92pt>
-File: ../Testing result/kodim05_noisy.png Graphic file (type png)
-<use ../Testing result/kodim05_noisy.png>
-Package luatex.def Info: ../Testing result/kodim05_noisy.png  used on input line 889.
-(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-<../Testing result/kodim05_denoised.png, id=189, 770.88pt x 513.92pt>
-File: ../Testing result/kodim05_denoised.png Graphic file (type png)
-<use ../Testing result/kodim05_denoised.png>
-Package luatex.def Info: ../Testing result/kodim05_denoised.png  used on input line 889.
-(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-File: ../Testing result/kodim05_denoised.png Graphic file (type png)
-<use ../Testing result/kodim05_denoised.png>
-Package luatex.def Info: ../Testing result/kodim05_denoised.png  used on input line 889.
+Package luatex.def Info: ../Testing result/kodim01_denoised.png  used on input line 831.
 (luatex.def)             Requested size: 102.42987pt x 68.2862pt.
  [26
 
-<../Testing/KodakBN/bn/kodim06.png><../Testing result/kodim06_noisy.png><../Testing result/kodim06_denoised.png><../Testing/KodakBN/bn/kodim13.png><../Testing result/kodim13_noisy.png><../Testing result/kodim13_denoised.png><../Testing/KodakBN/bn/kodim05.png><../Testing result/kodim05_noisy.png><../Testing result/kodim05_denoised.png>]
-<../Testing/Kodak/kodim08.png, id=195, 770.88pt x 513.92pt>
-File: ../Testing/Kodak/kodim08.png Graphic file (type png)
-<use ../Testing/Kodak/kodim08.png>
-Package luatex.def Info: ../Testing/Kodak/kodim08.png  used on input line 971.
+<../Testing/KodakBN/bn/kodim08.png><../Testing result/kodim08_noisy.png><../Testing result/kodim08_denoised.png><../Testing/KodakBN/bn/kodim21.png><../Testing result/kodim21_noisy.png><../Testing result/kodim21_denoised.png><../Testing/KodakBN/bn/kodim01.png><../Testing result/kodim01_noisy.png><../Testing result/kodim01_denoised.png>]
+<../Testing/KodakBN/bn/kodim06.png, id=188, 770.88pt x 513.92pt>
+File: ../Testing/KodakBN/bn/kodim06.png Graphic file (type png)
+<use ../Testing/KodakBN/bn/kodim06.png>
+Package luatex.def Info: ../Testing/KodakBN/bn/kodim06.png  used on input line 916.
 (luatex.def)             Requested size: 101.42987pt x 67.61964pt.
-<../Testing resultRGB/kodim08_noisy.png, id=196, 770.88pt x 513.92pt>
-File: ../Testing resultRGB/kodim08_noisy.png Graphic file (type png)
-<use ../Testing resultRGB/kodim08_noisy.png>
-Package luatex.def Info: ../Testing resultRGB/kodim08_noisy.png  used on input line 971.
+<../Testing result/kodim06_noisy.png, id=189, 770.88pt x 513.92pt>
+File: ../Testing result/kodim06_noisy.png Graphic file (type png)
+<use ../Testing result/kodim06_noisy.png>
+Package luatex.def Info: ../Testing result/kodim06_noisy.png  used on input line 916.
 (luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-<../Testing resultRGB/kodim08_denoised.png, id=197, 770.88pt x 513.92pt>
-File: ../Testing resultRGB/kodim08_denoised.png Graphic file (type png)
-<use ../Testing resultRGB/kodim08_denoised.png>
-Package luatex.def Info: ../Testing resultRGB/kodim08_denoised.png  used on input line 971.
+<../Testing result/kodim06_denoised.png, id=190, 770.88pt x 513.92pt>
+File: ../Testing result/kodim06_denoised.png Graphic file (type png)
+<use ../Testing result/kodim06_denoised.png>
+Package luatex.def Info: ../Testing result/kodim06_denoised.png  used on input line 916.
 (luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-File: ../Testing resultRGB/kodim08_denoised.png Graphic file (type png)
-<use ../Testing resultRGB/kodim08_denoised.png>
-Package luatex.def Info: ../Testing resultRGB/kodim08_denoised.png  used on input line 971.
-(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-<../Testing/Kodak/kodim21.png, id=198, 770.88pt x 513.92pt>
-File: ../Testing/Kodak/kodim21.png Graphic file (type png)
-<use ../Testing/Kodak/kodim21.png>
-Package luatex.def Info: ../Testing/Kodak/kodim21.png  used on input line 971.
+<../Testing/KodakBN/bn/kodim13.png, id=191, 770.88pt x 513.92pt>
+File: ../Testing/KodakBN/bn/kodim13.png Graphic file (type png)
+<use ../Testing/KodakBN/bn/kodim13.png>
+Package luatex.def Info: ../Testing/KodakBN/bn/kodim13.png  used on input line 916.
 (luatex.def)             Requested size: 101.42987pt x 67.61964pt.
-<../Testing resultRGB/kodim21_noisy.png, id=199, 770.88pt x 513.92pt>
-File: ../Testing resultRGB/kodim21_noisy.png Graphic file (type png)
-<use ../Testing resultRGB/kodim21_noisy.png>
-Package luatex.def Info: ../Testing resultRGB/kodim21_noisy.png  used on input line 971.
+<../Testing result/kodim13_noisy.png, id=192, 770.88pt x 513.92pt>
+File: ../Testing result/kodim13_noisy.png Graphic file (type png)
+<use ../Testing result/kodim13_noisy.png>
+Package luatex.def Info: ../Testing result/kodim13_noisy.png  used on input line 916.
 (luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-<../Testing resultRGB/kodim21_denoised.png, id=200, 770.88pt x 513.92pt>
-File: ../Testing resultRGB/kodim21_denoised.png Graphic file (type png)
-<use ../Testing resultRGB/kodim21_denoised.png>
-Package luatex.def Info: ../Testing resultRGB/kodim21_denoised.png  used on input line 971.
+<../Testing result/kodim13_denoised.png, id=193, 770.88pt x 513.92pt>
+File: ../Testing result/kodim13_denoised.png Graphic file (type png)
+<use ../Testing result/kodim13_denoised.png>
+Package luatex.def Info: ../Testing result/kodim13_denoised.png  used on input line 916.
 (luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-File: ../Testing resultRGB/kodim21_denoised.png Graphic file (type png)
-<use ../Testing resultRGB/kodim21_denoised.png>
-Package luatex.def Info: ../Testing resultRGB/kodim21_denoised.png  used on input line 971.
-(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-<../Testing/Kodak/kodim01.png, id=201, 770.88pt x 513.92pt>
-File: ../Testing/Kodak/kodim01.png Graphic file (type png)
-<use ../Testing/Kodak/kodim01.png>
-Package luatex.def Info: ../Testing/Kodak/kodim01.png  used on input line 971.
+<../Testing/KodakBN/bn/kodim05.png, id=194, 770.88pt x 513.92pt>
+File: ../Testing/KodakBN/bn/kodim05.png Graphic file (type png)
+<use ../Testing/KodakBN/bn/kodim05.png>
+Package luatex.def Info: ../Testing/KodakBN/bn/kodim05.png  used on input line 916.
 (luatex.def)             Requested size: 101.42987pt x 67.61964pt.
-<../Testing resultRGB/kodim01_noisy.png, id=202, 770.88pt x 513.92pt>
-File: ../Testing resultRGB/kodim01_noisy.png Graphic file (type png)
-<use ../Testing resultRGB/kodim01_noisy.png>
-Package luatex.def Info: ../Testing resultRGB/kodim01_noisy.png  used on input line 971.
+<../Testing result/kodim05_noisy.png, id=195, 770.88pt x 513.92pt>
+File: ../Testing result/kodim05_noisy.png Graphic file (type png)
+<use ../Testing result/kodim05_noisy.png>
+Package luatex.def Info: ../Testing result/kodim05_noisy.png  used on input line 916.
 (luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-<../Testing resultRGB/kodim01_denoised.png, id=203, 770.88pt x 513.92pt>
-File: ../Testing resultRGB/kodim01_denoised.png Graphic file (type png)
-<use ../Testing resultRGB/kodim01_denoised.png>
-Package luatex.def Info: ../Testing resultRGB/kodim01_denoised.png  used on input line 971.
-(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
-File: ../Testing resultRGB/kodim01_denoised.png Graphic file (type png)
-<use ../Testing resultRGB/kodim01_denoised.png>
-Package luatex.def Info: ../Testing resultRGB/kodim01_denoised.png  used on input line 971.
+<../Testing result/kodim05_denoised.png, id=196, 770.88pt x 513.92pt>
+File: ../Testing result/kodim05_denoised.png Graphic file (type png)
+<use ../Testing result/kodim05_denoised.png>
+Package luatex.def Info: ../Testing result/kodim05_denoised.png  used on input line 916.
 (luatex.def)             Requested size: 102.42987pt x 68.2862pt.
  [27
 
-<../Testing/Kodak/kodim08.png><../Testing resultRGB/kodim08_noisy.png><../Testing resultRGB/kodim08_denoised.png><../Testing/Kodak/kodim21.png><../Testing resultRGB/kodim21_noisy.png><../Testing resultRGB/kodim21_denoised.png><../Testing/Kodak/kodim01.png><../Testing resultRGB/kodim01_noisy.png><../Testing resultRGB/kodim01_denoised.png>] (./slides.bbl) [28
+<../Testing/KodakBN/bn/kodim06.png><../Testing result/kodim06_noisy.png><../Testing result/kodim06_denoised.png><../Testing/KodakBN/bn/kodim13.png><../Testing result/kodim13_noisy.png><../Testing result/kodim13_denoised.png><../Testing/KodakBN/bn/kodim05.png><../Testing result/kodim05_noisy.png><../Testing result/kodim05_denoised.png>]
+<../Testing/Kodak/kodim08.png, id=202, 770.88pt x 513.92pt>
+File: ../Testing/Kodak/kodim08.png Graphic file (type png)
+<use ../Testing/Kodak/kodim08.png>
+Package luatex.def Info: ../Testing/Kodak/kodim08.png  used on input line 1002.
+(luatex.def)             Requested size: 101.42987pt x 67.61964pt.
+<../Testing resultRGB/kodim08_noisy_RGB.png, id=203, 770.88pt x 513.92pt>
+File: ../Testing resultRGB/kodim08_noisy_RGB.png Graphic file (type png)
+<use ../Testing resultRGB/kodim08_noisy_RGB.png>
+Package luatex.def Info: ../Testing resultRGB/kodim08_noisy_RGB.png  used on input line 1002.
+(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
+<../Testing resultRGB/kodim08_denoised_RGB.png, id=204, 770.88pt x 513.92pt>
+File: ../Testing resultRGB/kodim08_denoised_RGB.png Graphic file (type png)
+<use ../Testing resultRGB/kodim08_denoised_RGB.png>
+Package luatex.def Info: ../Testing resultRGB/kodim08_denoised_RGB.png  used on input line 1002.
+(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
+<../Testing/Kodak/kodim21.png, id=205, 770.88pt x 513.92pt>
+File: ../Testing/Kodak/kodim21.png Graphic file (type png)
+<use ../Testing/Kodak/kodim21.png>
+Package luatex.def Info: ../Testing/Kodak/kodim21.png  used on input line 1002.
+(luatex.def)             Requested size: 101.42987pt x 67.61964pt.
+<../Testing resultRGB/kodim21_noisy_RGB.png, id=206, 770.88pt x 513.92pt>
+File: ../Testing resultRGB/kodim21_noisy_RGB.png Graphic file (type png)
+<use ../Testing resultRGB/kodim21_noisy_RGB.png>
+Package luatex.def Info: ../Testing resultRGB/kodim21_noisy_RGB.png  used on input line 1002.
+(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
+<../Testing resultRGB/kodim21_denoised_RGB.png, id=207, 770.88pt x 513.92pt>
+File: ../Testing resultRGB/kodim21_denoised_RGB.png Graphic file (type png)
+<use ../Testing resultRGB/kodim21_denoised_RGB.png>
+Package luatex.def Info: ../Testing resultRGB/kodim21_denoised_RGB.png  used on input line 1002.
+(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
+<../Testing/Kodak/kodim01.png, id=208, 770.88pt x 513.92pt>
+File: ../Testing/Kodak/kodim01.png Graphic file (type png)
+<use ../Testing/Kodak/kodim01.png>
+Package luatex.def Info: ../Testing/Kodak/kodim01.png  used on input line 1002.
+(luatex.def)             Requested size: 101.42987pt x 67.61964pt.
+<../Testing resultRGB/kodim01_noisy_RGB.png, id=209, 770.88pt x 513.92pt>
+File: ../Testing resultRGB/kodim01_noisy_RGB.png Graphic file (type png)
+<use ../Testing resultRGB/kodim01_noisy_RGB.png>
+Package luatex.def Info: ../Testing resultRGB/kodim01_noisy_RGB.png  used on input line 1002.
+(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
+<../Testing resultRGB/kodim01_denoised_RGB.png, id=210, 770.88pt x 513.92pt>
+File: ../Testing resultRGB/kodim01_denoised_RGB.png Graphic file (type png)
+<use ../Testing resultRGB/kodim01_denoised_RGB.png>
+Package luatex.def Info: ../Testing resultRGB/kodim01_denoised_RGB.png  used on input line 1002.
+(luatex.def)             Requested size: 102.42987pt x 68.2862pt.
+ [28
+
+<../Testing/Kodak/kodim08.png><../Testing resultRGB/kodim08_noisy_RGB.png><../Testing resultRGB/kodim08_denoised_RGB.png><../Testing/Kodak/kodim21.png><../Testing resultRGB/kodim21_noisy_RGB.png><../Testing resultRGB/kodim21_denoised_RGB.png><../Testing/Kodak/kodim01.png><../Testing resultRGB/kodim01_noisy_RGB.png><../Testing resultRGB/kodim01_denoised_RGB.png>] [29
+
+] (./slides.bbl) [30
 
 ]
 \tf@nav=\write6
@@ -2008,19 +1976,19 @@ Package rerunfilecheck Info: File `slides.out' has not changed.
 )
 
 Here is how much of LuaTeX's memory you used:
- 36857 strings out of 476447
+ 36835 strings out of 476447
  100000,1977958 words of node,token memory allocated
- 9673 words of node memory still in use:
-   57 hlist, 7 vlist, 2 rule, 53 disc, 13 local_par, 2 math, 196 glue, 109 kern, 43 penalty, 727 glyph, 153 attribute, 65 glue_spec, 153 attribute_list, 4 write, 1 pdf_start_link, 1 pdf_end_link, 4 pdf_dest, 1 pdf_action, 50 pdf_colorstack nodes
-   avail lists: 2:1195,3:740,4:284,5:250,6:44,7:2136,8:134,9:646,10:22,11:143
- 57819 multiletter control sequences out of 65536+600000
- 171 fonts using 72599751 bytes
+ 9677 words of node memory still in use:
+   57 hlist, 7 vlist, 2 rule, 53 disc, 13 local_par, 2 math, 196 glue, 109 kern, 43 penalty, 727 glyph, 154 attribute, 65 glue_spec, 154 attribute_list, 4 write, 1 pdf_start_link, 1 pdf_end_link, 4 pdf_dest, 1 pdf_action, 50 pdf_colorstack nodes
+   avail lists: 2:1039,3:740,4:284,5:250,6:44,7:2136,8:134,9:505,10:22,11:143
+ 57820 multiletter control sequences out of 65536+600000
+ 171 fonts using 72599879 bytes
  128i,15n,128p,422b,874s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm/lmmono8-regular.otf></usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm/lmroman10-bold.otf></usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm/lmroman10-regular.otf></usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm/lmmono9-regular.otf></usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf></usr/local/texlive/2024/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf><./fonts/GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf><./fonts/GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf><./fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf><./fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf>
-Output written on slides.pdf (28 pages, 12274323 bytes).
+Output written on slides.pdf (30 pages, 15821845 bytes).
 
-PDF statistics: 291 PDF objects out of 1000 (max. 8388607)
- 184 compressed objects within 2 object streams
- 61 named destinations out of 1000 (max. 131072)
+PDF statistics: 304 PDF objects out of 1000 (max. 8388607)
+ 195 compressed objects within 2 object streams
+ 65 named destinations out of 1000 (max. 131072)
  16 words of extra memory for PDF output out of 10000 (max. 100000000)
 

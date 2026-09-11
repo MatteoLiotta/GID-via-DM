@@ -637,8 +637,8 @@ $$f(x_{t+1}, t+1; \theta) \approx \mathbf{E}[x_0 | x_{t+1}]$$
 
 \vspace{0.5cm}We used a \boxedblue{U-Net} with 
 \begin{itemize}
-\item 4 downsampling blocks.
-\item 4 upsampling blocks.
+\item 4x2 downsampling blocks.
+\item 4x2 upsampling blocks.
 \item skip connections between corresponding blocks.
 \item Alongside channel progression, we include \boxedblue{time embedding} \cite{apxml_diffusion_unet}.
 \end{itemize} 
@@ -682,9 +682,28 @@ $$e_{2i}(t)=sin(\omega_i t),\ e_{2i+1}(t)=cos(\omega_i t),\quad\quad i\in \left\
 
 \end{frame}
 
+
 % ---------- Slide ----------
 \vspace{0.1cm}
-\begin{frame}{\color{Muted} The model $f$: using a UNET \hfill {\footnotesize \textit{\boxedgray{Model}}}}
+\begin{frame}{\color{Muted} Introducing Attention \hfill {\footnotesize \textit{\boxedgray{Model}}}}
+\footnotesize
+
+\vspace{0.5cm}
+Finally, in the bottleneck section we also have introduced \boxedblue{attention} \cite{apxml_diffusion_unet}, because while convolutional layers excel at capturing local patterns, they can struggle with long-range dependencies.
+\vspace{0.5cm}
+
+Self attention allow different spatial locations in the feature maps to attend to each other: this enables \boxedblue{long-range dependencies}, between distant parts of the image.
+\vspace{0.5cm}
+
+Given $x\in \mathbb{R}$ we compute $Q,K,V$ matrices and therefore:
+$$Attention(Q,K,V) = softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$
+with $d_k$ being the dimension of the key vectors.
+
+\end{frame}
+
+% ---------- Slide ----------
+\vspace{0.1cm}
+\begin{frame}{\color{Muted} The model $f$: using a U-Net \hfill {\footnotesize \textit{\boxedgray{Model}}}}
 \small
 
 \begin{figure}
@@ -736,9 +755,10 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
     \centering
 
     \makebox[0.25\linewidth][c]{\tiny \textcolor{red}{$Original$}}%
-    \makebox[0.25\linewidth][c]{\tiny \boxedblue{$Noise\ \sigma=25$}}%
-    \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 1$}}}%
-    \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 2$}}}%
+    \makebox[0.25\linewidth][c]{\tiny {$Noise\ \sigma=25$}}%
+    \quad
+    \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample$}}}%
+    %\makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 2$}}}%
 
     \begin{subfigure}{0.25\linewidth}
         \setlength{\fboxsep}{0pt}
@@ -750,12 +770,13 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim08_noisy.png}
     \end{subfigure}%
+    \quad
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim08_denoised.png}
     \end{subfigure}%
-    \begin{subfigure}{0.25\linewidth}
-        \includegraphics[width=\linewidth]{../Testing result/kodim08_denoised.png}
-    \end{subfigure}
+    %\begin{subfigure}{0.25\linewidth}
+    %    \includegraphics[width=\linewidth]{../Testing result/kodim08_denoised.png}
+    %\end{subfigure}
 
 \end{figure}
 \vspace{-0.7cm}
@@ -773,12 +794,13 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim21_noisy.png}
     \end{subfigure}%
+    \quad
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim21_denoised.png}
     \end{subfigure}%
-    \begin{subfigure}{0.25\linewidth}
-        \includegraphics[width=\linewidth]{../Testing result/kodim21_denoised.png}
-    \end{subfigure}
+    %\begin{subfigure}{0.25\linewidth}
+    %    \includegraphics[width=\linewidth]{../Testing result/kodim21_denoised.png}
+    %\end{subfigure}
 
 \end{figure}
 
@@ -796,12 +818,13 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim01_noisy.png}
     \end{subfigure}%
+    \quad
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim01_denoised.png}
     \end{subfigure}%
-    \begin{subfigure}{0.25\linewidth}
-        \includegraphics[width=\linewidth]{../Testing result/kodim01_denoised.png}
-    \end{subfigure}
+    %\begin{subfigure}{0.25\linewidth}
+    %    \includegraphics[width=\linewidth]{../Testing result/kodim01_denoised.png}
+    %\end{subfigure}
 
 \end{figure}
 
@@ -817,9 +840,10 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
     \centering
 
     \makebox[0.25\linewidth][c]{\tiny \textcolor{red}{$Original$}}%
-    \makebox[0.25\linewidth][c]{\tiny \boxedblue{$Noise\ \sigma=25$}}%
-    \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 1$}}}%
-    \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 2$}}}%
+    \makebox[0.25\linewidth][c]{\tiny {$Noise\ \sigma=25$}}%
+    \quad
+    \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample$}}}%
+    %\makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 2$}}}%
 
     \begin{subfigure}{0.25\linewidth}
         \setlength{\fboxsep}{0pt}
@@ -831,12 +855,13 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim06_noisy.png}
     \end{subfigure}%
+    \quad
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim06_denoised.png}
     \end{subfigure}%
-    \begin{subfigure}{0.25\linewidth}
-        \includegraphics[width=\linewidth]{../Testing result/kodim06_denoised.png}
-    \end{subfigure}
+    %\begin{subfigure}{0.25\linewidth}
+    %    \includegraphics[width=\linewidth]{../Testing result/kodim06_denoised.png}
+    %\end{subfigure}
 
 \end{figure}
 \vspace{-0.7cm}
@@ -854,12 +879,13 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim13_noisy.png}
     \end{subfigure}%
+    \quad
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim13_denoised.png}
     \end{subfigure}%
-    \begin{subfigure}{0.25\linewidth}
-        \includegraphics[width=\linewidth]{../Testing result/kodim13_denoised.png}
-    \end{subfigure}
+    %\begin{subfigure}{0.25\linewidth}
+    %    \includegraphics[width=\linewidth]{../Testing result/kodim13_denoised.png}
+    %\end{subfigure}
 
 \end{figure}
 
@@ -877,12 +903,13 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim05_noisy.png}
     \end{subfigure}%
+    \quad
     \begin{subfigure}{0.25\linewidth}
         \includegraphics[width=\linewidth]{../Testing result/kodim05_denoised.png}
     \end{subfigure}%
-    \begin{subfigure}{0.25\linewidth}
-        \includegraphics[width=\linewidth]{../Testing result/kodim05_denoised.png}
-    \end{subfigure}
+    %\begin{subfigure}{0.25\linewidth}
+    %    \includegraphics[width=\linewidth]{../Testing result/kodim05_denoised.png}
+    %\end{subfigure}
 
 \end{figure}
 
@@ -898,9 +925,10 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
     \centering
 
     \makebox[0.25\linewidth][c]{\tiny \textcolor{red}{$Original$}}%
-    \makebox[0.25\linewidth][c]{\tiny \boxedblue{$Noise\ \sigma=25$}}%
-    \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 1$}}}%
-    \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 2$}}}%
+    \makebox[0.25\linewidth][c]{\tiny {$Noise\ \sigma=25$}}%
+    \quad
+    \makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample$}}}%
+    %\makebox[0.25\linewidth][c]{\tiny \textcolor{Muted}{\boxedblue{$Sample\ 2$}}}%
 
     \begin{subfigure}{0.25\linewidth}
         \setlength{\fboxsep}{0pt}
@@ -910,14 +938,15 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
         ]{../Testing/Kodak/kodim08.png}}
     \end{subfigure}%
     \begin{subfigure}{0.25\linewidth}
-        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim08_noisy.png}
+        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim08_noisy_RGB.png}
     \end{subfigure}%
+    \quad
     \begin{subfigure}{0.25\linewidth}
-        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim08_denoised.png}
+        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim08_denoised_RGB.png}
     \end{subfigure}%
-    \begin{subfigure}{0.25\linewidth}
-        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim08_denoised.png}
-    \end{subfigure}
+    %\begin{subfigure}{0.25\linewidth}
+    %    \includegraphics[width=\linewidth]{../Testing resultRGB/kodim08_denoised_RGB.png}
+    %\end{subfigure}
 
 \end{figure}
 \vspace{-0.7cm}
@@ -933,14 +962,15 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
         ]{../Testing/Kodak/kodim21.png}}
     \end{subfigure}%
     \begin{subfigure}{0.25\linewidth}
-        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim21_noisy.png}
+        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim21_noisy_RGB.png}
     \end{subfigure}%
+    \quad
     \begin{subfigure}{0.25\linewidth}
-        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim21_denoised.png}
+        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim21_denoised_RGB.png}
     \end{subfigure}%
-    \begin{subfigure}{0.25\linewidth}
-        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim21_denoised.png}
-    \end{subfigure}
+    %\begin{subfigure}{0.25\linewidth}
+    %    \includegraphics[width=\linewidth]{../Testing resultRGB/kodim21_denoised_RGB.png}
+    %\end{subfigure}
 
 \end{figure}
 
@@ -956,16 +986,38 @@ Finally, we try to see also how the model reacts to \boxedblue{real world noisy 
         ]{../Testing/Kodak/kodim01.png}}
     \end{subfigure}%
     \begin{subfigure}{0.25\linewidth}
-        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim01_noisy.png}
+        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim01_noisy_RGB.png}
     \end{subfigure}%
+    \quad
     \begin{subfigure}{0.25\linewidth}
-        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim01_denoised.png}
+        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim01_denoised_RGB.png}
     \end{subfigure}%
-    \begin{subfigure}{0.25\linewidth}
-        \includegraphics[width=\linewidth]{../Testing resultRGB/kodim01_denoised.png}
-    \end{subfigure}
+    %\begin{subfigure}{0.25\linewidth}
+    %    \includegraphics[width=\linewidth]{../Testing resultRGB/kodim01_denoised_RGB.png}
+    %\end{subfigure}
 
 \end{figure}
+
+
+\end{frame}
+
+
+% ---------- Slide ----------
+\vspace{0.1cm}
+\begin{frame}{\color{Muted} Conclusions }
+\small
+
+\vspace{0.5cm}
+The proposed method is able to denoise images with a Gaussian Noise Model, and the results are visually appealing.
+
+\vspace{0.5cm}
+
+There's still space for improvements:
+\begin{itemize}
+    \item \boxedblue{Different Noise models} can be introduced and tried
+    \item The NN structure can be \textbf{enhanced}, e.g by adding \textbf{more} attention layers, blocks and more...
+    \item ...But limitations are present: higher parameters requires more computational power, time etc.
+\end{itemize}
 
 
 \end{frame}
