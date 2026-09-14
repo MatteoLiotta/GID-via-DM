@@ -1,5 +1,8 @@
 ## Generative Image Denoising via Diffusion Models
 
+Generative model for image denoising, with Gaussian Noise model and RGB paper extension.
+
+
 </br> 
 
 <table>
@@ -18,14 +21,10 @@
 
 ### Project Outline 
 
-- [ ] Project introduction
-- [ ] Dataset, available images and test-set construction
-  - [ ] Dataset and avaiable images as a reference, to train the DDM
-  - [ ] Introduce (parametric) non-gaussian noise for testing performances OOD
-- [ ] Model construction
-- [ ] Model training
-- [ ] Recovering the Image Denoiser
-- [ ] Performances over the test-set with different noises
+Image denoising is a fundamental task in image processing and computer vision. The aiming is to remove the noise out of a real world image. We consider the problem in a generative manner, where underlying assumption is **we're observing the noisy realization** of a **process** which has corrupted our image.
+
+Consequently, any *real world image* (*footnotesize e.g. a 35mm shooted picture*) is a good input candidate for this problem.
+
 
 </br> 
 </br> 
