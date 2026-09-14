@@ -23,7 +23,17 @@ Generative model for image denoising, with Gaussian Noise model and RGB paper ex
 
 Image denoising is a fundamental task in image processing and computer vision. The aiming is to remove the noise out of a real world image. We consider the problem in a generative manner, where underlying assumption is **we're observing the noisy realization** of a **process** which has corrupted our image.
 
-Consequently, any *real world image* (*footnotesize e.g. a 35mm shooted picture*) is a good input candidate for this problem.
+Consequently, any *real world image* (*footnotesize e.g. a 35mm shooted picture*) is a good input candidate for this problem; the target is to start from a noisy image and be able to reconstruct the (assumed) unknown clean original.
+
+
+<p align="center">
+  <img src="Testing%20(result)/Testing%20resultBW/kodim21_noisy.png" width="300">
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="Testing/KodakBN/kodim21.png" width="300">
+  <br>
+  <sub><b>Figure. The noisy image and the real original we assume to exists in our process. Therefore, generalization phase, we deal only with noisy counterparts.</b></sub>
+</p>
+
 
 
 </br> 
