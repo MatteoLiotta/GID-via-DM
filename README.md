@@ -1,6 +1,5 @@
 ## Generative Image Denoising via Diffusion Models
 
-Generative model for image denoising, with Gaussian Noise model and RGB paper extension.
 
 
 </br> 
@@ -9,15 +8,18 @@ Generative model for image denoising, with Gaussian Noise model and RGB paper ex
   <tr>
   <td bgcolor="#f6f8fa">
     <h3>Project Abstract</h3>
-    The project starts from the classical theory about the generative purposes of diffusion models ( noise injection + reverse process ) to extend it's purpose to the specific case of noise reduction on real world noisy images.    
+    Generative model for image denoising, with Gaussian Noise model and RGB paper extension. The project starts from the classical theory about the generative purposes of diffusion models, noise injection and reverse process, to extend it's purpose to the specific case of noise reduction on real world noisy images.    
     <br><br>
     Despite the classical conditioning to both <b>clear</b> and <b>noisy</b> image, in this case we can only condition to the noisy image to then reconstruct the clear correspondent cleared image. Different kind of noise considered.
+    <br><br>
+    We extended the original code so to handle colored (RGB) images and real world instances, assuming an underlying gaussian curruption process.
     <br><br>
     </td>
   </tr>
 </table>
 
 </br>
+
 
 ### Project Overview
 
@@ -53,6 +55,9 @@ $$y=NoiseModel(x_0; z, \theta) = x_0 + \sigma_t z,\quad z\sim N(0, I)$$
 
 #### Model (U-Net)
 
+The model $f$ is a **U-Net** architecture, which takes as input the noisy image at step *t* and outputs the **extimate** of the **original image**:
+
+$$f(x_{t+1}, t+1; \theta) \approx \mathbf{E}[x_0 | x_{t+1}]$$
 
 <p align="center">
   <img src="Slides/images/Model_transparent.png" width="1000">
@@ -63,6 +68,17 @@ $$y=NoiseModel(x_0; z, \theta) = x_0 + \sigma_t z,\quad z\sim N(0, I)$$
 </br> 
 </br> 
 
+We used a **U-Net** with:
+
+* 4x2 downsampling blocks.
+* 4x2 upsampling blocks.
+* Skip connections between corresponding blocks.
+* (self) Attention in bottleneck node
+* Alongside channel progression, we include time embedding.
+
+
+</br> 
+</br> 
 
 #### Results and visualizations
 
@@ -153,13 +169,14 @@ Notice that the model is a function which accepts the tuple of both noisy image 
 </br> 
 </br> 
 
-#### Project Structure
+### Project Structure
 
 ```text
 .
 ├── scripts/
 │   └── inference.py
 │   └── train.py
+│   └── requirements.txt
 ├── src/
 │   └── __init__.py
 │   └── dataset.py
