@@ -19,7 +19,7 @@ Generative model for image denoising, with Gaussian Noise model and RGB paper ex
 
 </br>
 
-### Project Outline 
+### Project Overview
 
 Image denoising is a fundamental task in image processing and computer vision. The aiming is to remove the noise out of a real world image. We consider the problem in a generative manner, where underlying assumption is **we're observing the noisy realization** of a **process** which has corrupted our image.
 
@@ -34,14 +34,27 @@ Consequently, any *real world image* (*footnotesize e.g. a 35mm shooted picture*
   <sub><b>Figure. The noisy image and the real original we assume to exists in our process. Therefore, generalization phase, we deal only with noisy counterparts.</b></sub>
 </p>
 
+</br> 
 
+Given a real image $x_0$, we assume to be working with only $y$, the noisy image out of the original.
+
+$$y \gets NoiseModel(x_0; z,\theta )$$
+
+However, the underlying noise model is **unknown**. We can try to learn specific cases, as the *gaussian Noise Model*:
+
+$$y=NoiseModel(x_0; z, \theta) = x_0 + \sigma_t z,\quad z\sim N(0, I)$$
 
 </br> 
 </br> 
 
----
+#### Results and visualizations
 
-### Project Structure
+By using the Diffusion Model theory and by following the Paper Derivation, we implemented the image denoising network, specialized over Gaussian Noise onto images. By modifying also the network to be able to react to **RBG** images, we also trained it over colored, noisy instances, obtaining visually appealing results.
+
+</br> 
+</br> 
+
+#### Project Structure
 
 ```text
 .
@@ -59,7 +72,8 @@ Consequently, any *real world image* (*footnotesize e.g. a 35mm shooted picture*
 └── requirements.txt
 ```
 
----
+</br> 
+</br> 
 
 ### References
 
