@@ -50,8 +50,15 @@ $$y=NoiseModel(x_0; z, \theta) = x_0 + \sigma_t z,\quad z\sim N(0, I)$$
 </br> 
 </br> 
 
+
 #### Model (U-Net)
 
+
+<p align="center">
+  <img src="Slides/images/Model_transparent.png" width="1000">
+  <br>
+  <sub><b>Figure.</b> Simple visualization of the model used, a U-Net with attention.</sub>
+</p>
 
 </br> 
 </br> 
