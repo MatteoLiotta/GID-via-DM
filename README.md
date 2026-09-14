@@ -117,7 +117,7 @@ In the following table, some examples of results out of the model denoiser in th
 
 </br> 
 
-In the following table, an example examples of results over a real world (personal) image.
+Notice that the model is a function which accepts the tuple of both noisy image and $t$ step of noise. If not provided, as theory suggests, the model **assumes** image being the noise realization out of $T$ forward steps. Therefore, by allowing for this specific input we can **choose** the amount of noise we expect/want to be removed by simulating a decided-by-us length of the process. This fits the real world image final case, where, in fact, we can expect lower noise level. In the following table, an example examples of results over a real world (personal) image. 
 
 <table align="center">
   <tr>
