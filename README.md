@@ -174,18 +174,19 @@ Notice that the model is a function which accepts the tuple of both noisy image 
 ```text
 .
 ├── scripts/
-│   └── inference.py
-│   └── train.py
-│   └── requirements.txt
+│   ├── inference.py          # Runs inference using the trained diffusion model
+│   ├── train.py              # Trains the diffusion model
+│   └── requirements.txt      # Python dependencies required to run the project
+│
 ├── src/
-│   └── __init__.py
-│   └── dataset.py
-│   └── diffusion.py
-│   └── model.py
-│   └── noise_scheduler.py
-│   └── utils.py
-├── README.md
-└── requirements.txt
+│   ├── __init__.py            # Initializes the source package
+│   ├── dataset.py             # Handles dataset loading and preprocessing
+│   ├── diffusion.py           # Implements the diffusion and denoising process
+│   ├── model.py               # Defines the neural network architecture
+│   ├── noise_scheduler.py     # Defines the noise schedule used during diffusion
+│   └── utils.py               # Utility functions shared across the project
+│
+└── README.md                  # Project documentation and usage instructions
 ```
 
 </br> 
