@@ -25,15 +25,18 @@ Image denoising is a fundamental task in image processing and computer vision. T
 
 Consequently, any *real world image* (*footnotesize e.g. a 35mm shooted picture*) is a good input candidate for this problem; the target is to start from a noisy image and be able to reconstruct the (assumed) unknown clean original.
 
+</br>
+</br>
 
 <p align="center">
   <img src="Testing%20(result)/Testing%20resultBW/kodim21_noisy.png" width="300">
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="Testing/KodakBN/kodim21.png" width="300">
-  <br>
-  <sub><b>Figure. The noisy image and the real original we assume to exists in our process. Therefore, generalization phase, we deal only with noisy counterparts.</b></sub>
+  </br>
+  <sub><b>Figure.</b> The noisy image and the real original we assume to exists in our process.
 </p>
 
+</br>
 </br> 
 
 Given a real image $x_0$, we assume to be working with only $y$, the noisy image out of the original.
@@ -47,9 +50,74 @@ $$y=NoiseModel(x_0; z, \theta) = x_0 + \sigma_t z,\quad z\sim N(0, I)$$
 </br> 
 </br> 
 
+#### Model (U-Net)
+
+
+</br> 
+</br> 
+
+
 #### Results and visualizations
 
 By using the Diffusion Model theory and by following the Paper Derivation, we implemented the image denoising network, specialized over Gaussian Noise onto images. By modifying also the network to be able to react to **RBG** images, we also trained it over colored, noisy instances, obtaining visually appealing results.
+
+</br> 
+
+In the following table, some examples of results out of the model denoiser in the B/W case.
+
+<table align="center">
+  <tr>
+    <th align="center">Original</th>
+    <th align="center">Noise σ=50</th>
+    <th align="center"><code>Sample</code></th>
+  </tr>
+  <tr>
+    <td><img src="Testing/KodakBN/kodim08.png" width="250"></td>
+    <td><img src="Testing%20(result)/Testing%20resultBW/kodim08_noisy.png" width="250"></td>
+    <td><img src="Testing%20(result)/Testing%20resultBW/kodim08_denoised.png" width="250"></td>
+  </tr>
+  <tr>
+    <td><img src="Testing/KodakBN/kodim01.png" width="250"></td>
+    <td><img src="Testing%20(result)/Testing%20resultBW/kodim01_noisy.png" width="250"></td>
+    <td><img src="Testing%20(result)/Testing%20resultBW/kodim01_denoised.png" width="250"></td>
+  </tr>
+  <tr>
+    <td><img src="Testing/KodakBN/kodim06.png" width="250"></td>
+    <td><img src="Testing%20(result)/Testing%20resultBW/kodim06_noisy.png" width="250"></td>
+    <td><img src="Testing%20(result)/Testing%20resultBW/kodim06_denoised.png" width="250"></td>
+  </tr>
+</table>
+
+</br> 
+
+In the following table, some examples of results out of the model denoiser in the RGB case.
+
+<table align="center">
+  <tr>
+    <th align="center">Original</th>
+    <th align="center">Noise σ=50</th>
+    <th align="center"><code>Sample</code></th>
+  </tr>
+  <tr>
+    <td><img src="Testing/Kodak/kodim08.png" width="250"></td>
+    <td><img src="Testing%20(result)/Testing%20resultRGB/kodim08_noisy_RGB.png" width="250"></td>
+    <td><img src="Testing%20(result)/Testing%20resultRGB/kodim08_denoised_RGB.png" width="250"></td>
+  </tr>
+  <tr>
+    <td><img src="Testing/Kodak/kodim01.png" width="250"></td>
+    <td><img src="Testing%20(result)/Testing%20resultRGB/kodim01_noisy_RGB.png" width="250"></td>
+    <td><img src="Testing%20(result)/Testing%20resultRGB/kodim01_denoised_RGB.png" width="250"></td>
+  </tr>
+  <tr>
+    <td><img src="Testing/Kodak/kodim06.png" width="250"></td>
+    <td><img src="Testing%20(result)/Testing%20resultRGB/kodim06_noisy_RGB.png" width="250"></td>
+    <td><img src="Testing%20(result)/Testing%20resultRGB/kodim06_denoised_RGB.png" width="250"></td>
+  </tr>
+</table>
+
+</br> 
+
+In the following table, an example examples of results over a real world (personal) image.
 
 </br> 
 </br> 
