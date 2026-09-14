@@ -128,16 +128,16 @@ In the following table, an example examples of results over a real world (person
   </tr>
   <tr>
     <td align="center">
-      <img src="Testing%20(result)/Testing%20resultRW/IMM009.JPG" width="200">
+      <img src="Testing%20(result)/Testing%20resultRW/IMM009_rotated.JPG" width="200">
     </td>
     <td align="center">
-      <img src="Testing%20(result)/Testing%20resultRW/IMM009_resized_denoised_RGB_10.png" width="200">
+      <img src="Testing%20(result)/Testing%20resultRW/IMM009_resized_denoised_RGB_10_rotated.png" width="200">
     </td>
     <td align="center">
-      <img src="Testing%20(result)/Testing%20resultRW/IMM009_resized_denoised_RGB_20.png" width="200">
+      <img src="Testing%20(result)/Testing%20resultRW/IMM009_resized_denoised_RGB_20_rotated.png" width="200">
     </td>
     <td align="center">
-      <img src="Testing%20(result)/Testing%20resultRW/IMM009_resized_denoised_RGB_30.png" width="200">
+      <img src="Testing%20(result)/Testing%20resultRW/IMM009_resized_denoised_RGB_30_rotated.png" width="200">
     </td>
   </tr>
 </table>
