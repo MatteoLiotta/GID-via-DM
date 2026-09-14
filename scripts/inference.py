@@ -27,18 +27,20 @@ def resolve_device(name: str) -> torch.device:
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
-def load_rgb(path: Path) -> torch.Tensor:
-    # Convert RGB image to CHW tensor normalized to [-1, 1]
-    with Image.open(path) as source:
-        image = source.convert("RGB")
-        return torch.from_numpy(np.array(image)).permute(2, 0, 1).float().div(127.5).sub(1.0)
-
-
 def load_grayscale(path: Path) -> torch.Tensor:
     # Convert grayscale image to CHW tensor normalized to [-1, 1]
     with Image.open(path) as source:
         image = source.convert("L")
         return torch.from_numpy(np.array(image)).unsqueeze(0).float().div(127.5).sub(1.0)
+
+
+def load_rgb(path: Path) -> torch.Tensor:
+    # Convert RGB image to CHW tensor normalized to [-1, 1]
+    with Image.open(path) as source:
+        image = source.convert("RGB")
+        return torch.from_numpy(np.array(image)).permute(2, 0, 1).float().div(127.5).sub(1.0)
+    # This is different from grayscale because we need to permute the channels to be in CHW format instead of HWC.
+    # Model expects input to be in [C,H,W] format, but we have initially [H,W,C]
 
 
 def build_parser() -> argparse.ArgumentParser:

@@ -28,10 +28,18 @@ def _group_count(channels: int, requested: int) -> int:
     return groups
 
 class _TimeEmbedding(nn.Module):    
-    '''Sinusoidal time embedding that transform the timestep into a vector.
-    
-       This allow the U-Net to understand at what point of the chain is and how much noise have to remove. 
     '''
+        Sinusoidal time embedding that transform the timestep into a vector.
+        This allow the U-Net to understand at what point of the chain is and how much noise have to remove. 
+        The formula:
+            
+            * P_emb(pos, 2i) = sin( pos / 10000^(2i/d_model) )
+            * P_emb(pos, 2i+1) = cos( pos / 10000^(2i/d_model) )
+
+        where pos is the timestep and d_model is the dimension of the embedding.
+
+    '''
+
     def __init__(self, dimension: int) -> None:
         super().__init__()
         self.dimension = dimension
@@ -69,7 +77,10 @@ class _TimeEmbedding(nn.Module):
 
 
 class _ResidualBlock(nn.Module):
-    '''Convolutional class of the U-Net'''
+
+    '''
+    Convolutional class of the U-Net
+    '''
 
     def __init__(self, 
                  input_channels: int, 
@@ -112,17 +123,21 @@ class _ResidualBlock(nn.Module):
         # image ───────────┤                                         + ─── output
         #                  └────────────> self.skip ─────────────────┘
         #
-        # It takes a feature map of the image (first) and sum it with tensor that contains 
-        # the information on timestep (time).
-        # Then it makes a second feature map (skip) that we sum with another transformation 
-        # of the first feature map (second).
+        # 
+        # * It takes a feature map of the image (first) and sum it with tensor that contains 
+        #   the information on timestep (time).
+        # * Then it makes a second feature map (skip) that we sum with another transformation 
+        #   of the first feature map (second).
+        # 
         # In this way the newtork doesn't have to model a complete new image, but it adds some 
         # changes to the old one.
-        hidden = self.conv1(self.act1(self.norm1(image)))
 
+        hidden = self.conv1(self.act1(self.norm1(image)))
         hidden = hidden + self.time(self.act1(time))[:, :, None, None]
         hidden = self.conv2(self.dropout(self.act2(self.norm2(hidden))))
+
         return self.skip(image) + hidden
+
 
 
 class _AttentionBlock(nn.Module):

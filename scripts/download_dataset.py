@@ -1,3 +1,6 @@
+# Download the COCO-2017 dataset using FiftyOne's dataset zoo
+# 5000 instances, are enough for our purposes, since we take different 128x128 crops each time.
+
 import fiftyone as fo
 import fiftyone.zoo as foz
 

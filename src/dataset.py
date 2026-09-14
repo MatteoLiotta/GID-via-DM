@@ -16,6 +16,7 @@ IMAGE_EXTENSIONS = {".bmp", ".jpeg", ".jpg", ".png", ".tif", ".tiff", ".webp"}
 
 def find_images(roots: str | Path | Sequence[str | Path]) -> list[Path]:
     """Recursively find supported images"""
+
     if isinstance(roots, (str, Path)):
         roots = [roots] # This make go throw different code path
     files: list[Path] = [] # Make a list of Path objects to store the found image files
@@ -39,7 +40,11 @@ def split_image_paths(
     validation_fraction: float = 0.15,
     seed: int = 1234,
 ) -> tuple[list[Path], list[Path]]:
-    """Split source images into train and validation sets without patch leakage."""
+
+    """
+    Split source images into train and validation sets without patch leakage.
+    """
+
     images = find_images(roots)
     generator = random.Random(seed)
     generator.shuffle(images)
@@ -51,7 +56,9 @@ def split_image_paths(
 
 
 class ImagePatchDatasetGray(Dataset[torch.Tensor]):
-    """Return grayscale pathces normalized from ``[0, 255]`` to ``[-1, 1]``."""
+    """
+    Return grayscale pathces normalized from ``[0, 255]`` to ``[-1, 1]``.
+    """
 
     def __init__(
         self,
@@ -135,6 +142,9 @@ class ImagePatchDatasetGray(Dataset[torch.Tensor]):
 
         # image -> tensor in [0,1] -> tensor in [-1,1]
         return TF.to_tensor(image).mul(2.0).sub(1.0)    
+
+
+
     
 class ImagePatchDatasetRGB(Dataset[torch.Tensor]):
     """Return RGB patches normalized from ``[0, 255]`` to ``[-1, 1]``."""

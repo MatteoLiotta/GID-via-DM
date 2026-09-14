@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train the grayscale Gaussian denoiser."""
+"""Train the grayscale Gaussian denoiser"""
 
 # Sistemare csv
 # Salvare qualche imamgine di validation ogni tot
@@ -27,6 +27,12 @@ from src.noise_scheduler import LinearGaussianSchedule
 from src.utils import save_checkpoint, psnr, structural_similarity, per_image_mse
 
 def resolve_device(name: str) -> torch.device:
+
+    """
+    Resolve the device name to a torch.device object. 
+    If the name is "auto", it will return "cuda" if available, otherwise "cpu".
+    """
+    
     if name != "auto":
         return torch.device(name)
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -47,31 +53,51 @@ def validate(
     total_ssim = 0.0
     total_items = 0
 
+    """ 
+    Validate the model on a given dataset, used to compute the validation loss and metrics, so to
+    eventually monitor and save the current best model (without touching the test set).
+    """
+
     try:
+        # Given a dataloader, compute the average loss and metrics on the whole dataset.
         for batch_index, clean in enumerate(loader):
+            
             clean = clean.to(device, non_blocking=True)
             batch = clean.shape[0]
             offset = batch_index * loader.batch_size
+
             timesteps = (
                 torch.arange(offset, offset + batch, device=device) % diffusion.schedule.steps
             ) + 1
+
             with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=amp_enabled):
                 _, prediction, _, _ = diffusion.training_loss(clean, timesteps, generator)
+
+            # Convert predictions and clean images to float for metric calculations
             prediction = prediction.float()
             clean = clean.float()
+
+            # Compute metrics for the current batch and accumulate them
             total_mse += per_image_mse(prediction, clean).sum().item()
             total_psnr += psnr(prediction, clean).sum().item()
             total_ssim += structural_similarity(
                 prediction.clamp(-1.0, 1.0), clean
             ).sum().item()
+
             total_items += batch
     finally:
+        # Restore the model's training state after validation
         diffusion.model.train(was_training)
 
-    denominator = max(total_items, 1)
+    denominator = max(total_items, 1) # Denominator of the average.
     return total_mse / denominator, total_psnr / denominator, total_ssim / denominator
 
 def build_parser() -> argparse.ArgumentParser:
+
+    """
+    Build the argument parser for the training script (for command line arguments)
+    """
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", default="data/Dataset")
     parser.add_argument("--patch-size", type=int, default=128)
@@ -165,7 +191,7 @@ def main() -> None:
         model.load_state_dict(checkpoint["model"])
         optimizer.load_state_dict(checkpoint["optimizer"])
     
-        if "scaler" in checkpoint:
+        if "scaler" in checkpoint: # Load the scaler state if it exists in the checkpoint
             scaler.load_state_dict(checkpoint["scaler"])
     
         # Automatically continue from checkpoint unless manually specified
@@ -191,16 +217,19 @@ def main() -> None:
     epochs_without_improvement = 0
 
     start = time()
+
     with open("loss.csv", "w", newline="",  buffering=1) as f:
+        # Create a CSV writer to log training and validation metrics
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()   
 
-        model.train()     
-        #for step in range(1, args.iterations + 1):
+        model.train()
+
+        ## Iterate over the training steps, performing training and validation as specified
         for step in range(start_step, args.iterations + 1):
 
             try:
-                clean = next(iterator)
+                clean = next(iterator) # Get the next batch of clean images from the training data iterator
             except StopIteration:
                 iterator = iter(train_loader)
                 clean = next(iterator)
@@ -216,6 +245,7 @@ def main() -> None:
                             ):
                                 loss, prediction, _, _ = diffusion.training_loss(clean)
 
+            # Backpropagate the gradients and update the model parameters
             scaler.scale(loss).backward()
             scaler.unscale_(optimizer)
 
@@ -224,6 +254,7 @@ def main() -> None:
             scaler.update()
 
             with torch.no_grad():
+                ## psnr & ssim: Compute the Peak Signal-to-Noise Ratio and Structural Similarity Index
                 psnr_value = psnr(prediction.float(), clean.float()).mean().item()
                 ssmi_value = structural_similarity(
                     prediction.float().clamp(-1.0, 1.0),

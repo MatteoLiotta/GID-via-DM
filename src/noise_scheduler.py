@@ -1,4 +1,7 @@
-"""Linear Gaussian forward-process schedule."""
+"""
+Linear Gaussian forward-process schedule.
+The noise scheduler defines how much Gaussian noise corresponds to each diffusion timestep.
+"""
 
 from __future__ import annotations
 
@@ -7,7 +10,9 @@ from typing import Any, Optional
 
 
 class LinearGaussianSchedule:
-    """Linearly increase the noise standard deviation from zero to sigma_max."""
+    """
+    Linearly increase the noise standard deviation from zero to sigma_max.
+    """
 
     def __init__(self, steps: int = 40, sigma_max: float = 0.5) -> None:
 
@@ -20,6 +25,7 @@ class LinearGaussianSchedule:
     def sigmas(self, device: torch.device | str = "cpu") -> torch.Tensor:
         """Return the noise standard deviations for each timestep."""
         return torch.linspace(0.0, self.sigma_max, self.steps + 1, device=device)
+        # Linearly, because linearly spaced between 0 and sigma_max
 
     def add_noise(
         self, clean: torch.Tensor, timesteps: torch.Tensor | None = None, generator: Optional[torch.Generator] = None,
